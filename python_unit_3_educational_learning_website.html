@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Unit 3 – Educational Learning Website</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            petal: {
+              bg: '#E6D7C3',
+              deep: '#DFCBB5',
+              border: '#CDB79E'
+            },
+            cream: {
+              card: '#FAF6F0',
+              soft: '#FFFDF9',
+              code: '#F3ECE2'
+            },
+            sage: {
+              DEFAULT: '#4E6E58',
+              light: '#6B8E73',
+              dark: '#3B5543',
+              tint: '#EAF0EC'
+            },
+            ink: {
+              DEFAULT: '#1A1A1A',
+              muted: '#4A4640'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #E6D7C3;
+      color: #1A1A1A;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #DFCBB5; }
+    ::-webkit-scrollbar-thumb { background: #6B8E73; border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4E6E58; }
+
+    /* Code block styling */
+    pre.code-box {
+      background-color: #1E2521;
+      color: #F4F7F5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      border-radius: 0.75rem;
+      padding: 1rem 1.15rem;
+    }
+    pre.output-box {
+      background-color: #EAF0EC;
+      color: #1A1A1A;
+      border-left: 4px solid #4E6E58;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+    }
+
+    /* Smooth accordion transition */
+    .accordion-content { display: none; }
+    .accordion-content.open { display: block; }
+
+    /* Print-friendly styles */
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      #sidebar, #mobile-header, .no-print, .copy-btn { display: none !important; }
+      #main-wrapper { margin-left: 0 !important; padding: 0 !important; width: 100% !important; }
+      .topic-card, .section-card {
+        break-inside: avoid-page;
+        box-shadow: none !important;
+        border: 1px solid #CCCCCC !important;
+        background: #FFFFFF !important;
+      }
+      .accordion-content { display: block !important; }
+      pre.code-box {
+        background: #F5F5F5 !important;
+        color: #000000 !important;
+        border: 1px solid #BBBBBB !important;
+        white-space: pre-wrap !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sage/20 selection:text-ink">
+
+  <!-- Mobile Top Header -->
+  <header id="mobile-header" class="lg:hidden sticky top-0 z-40 bg-sage-dark text-cream-soft px-4 py-3 shadow-md flex items-center justify-between no-print">
+    <div class="flex items-center gap-2.5">
+      <button id="open-sidebar-btn" aria-label="Open Navigation" class="p-2 rounded-lg bg-sage hover:bg-sage-light transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <div>
+        <h1 class="font-bold text-base leading-tight">Python Unit 3 Hub</h1>
+        <p class="text-xs text-cream-card/80">21 Topics • SQLite • Tkinter • Exam Prep</p>
+      </div>
+    </div>
+    <button onclick="window.print()" class="text-xs font-semibold bg-cream-soft text-sage-dark px-3 py-2 rounded-lg shadow-sm">
+      Print Notes
+    </button>
+  </header>
+
+  <!-- Sidebar Backdrop for Mobile -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden no-print"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-screen w-80 bg-cream-soft border-r border-petal-border shadow-xl flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out no-print">
+    <!-- Brand Header -->
+    <div class="p-5 bg-sage-dark text-cream-soft border-b border-sage">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="inline-block text-[11px] uppercase tracking-wider font-semibold bg-sage-light/30 px-2 py-0.5 rounded-full mb-1">University Syllabus</span>
+          <h2 class="text-xl font-extrabold tracking-tight">Python Unit 3</h2>
+          <p class="text-xs text-cream-card/85 mt-0.5">Complete Theory &amp; Practical Guide</p>
+        </div>
+        <button id="close-sidebar-btn" class="lg:hidden p-2 rounded-lg hover:bg-sage text-cream-soft" aria-label="Close Navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Study Progress Bar -->
+      <div class="mt-4 bg-sage-dark/60 p-2.5 rounded-xl border border-sage-light/30">
+        <div class="flex justify-between text-xs font-semibold mb-1.5">
+          <span>Study Progress</span>
+          <span id="progress-text">0 / 21 Completed</span>
+        </div>
+        <div class="w-full h-2 bg-cream-soft/20 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-cream-soft rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Search Bar -->
+    <div class="p-3.5 border-b border-petal-border bg-cream-card">
+      <div class="relative">
+        <input id="topic-search" type="text" placeholder="Search 21 topics, SQLite, CSV..."
+          class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-petal-border bg-cream-soft text-ink placeholder-ink-muted/70 focus:outline-none focus:ring-2 focus:ring-sage" />
+        <svg class="w-4 h-4 text-sage absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+      </div>
+      <div class="flex gap-2 mt-2.5">
+        <button id="expand-all-btn" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-lg bg-sage text-cream-soft hover:bg-sage-dark transition">Expand All</button>
+        <button id="collapse-all-btn" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-lg bg-petal-bg text-ink hover:bg-petal-deep transition">Collapse All</button>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3.5 space-y-4 text-sm">
+      <!-- Populated dynamically by JS -->
+    </nav>
+
+    <!-- Print Footer -->
+    <div class="p-3 border-t border-petal-border bg-cream-card">
+      <button onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-sage-dark hover:bg-sage text-cream-soft font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+        </svg>
+        Print / Save Study Notes (PDF)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div id="main-wrapper" class="lg:ml-80 min-h-screen">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+      <!-- Hero Banner -->
+      <section class="bg-cream-card border border-petal-border rounded-2xl p-6 sm:p-8 shadow-md">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-sage text-cream-soft">Python Unit 3</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-petal-bg text-ink">21 Complete Topics</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sage-tint text-sage-dark">13-Step SQLite Project</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sage-tint text-sage-dark">Tkinter CRUD App</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-sage-dark tracking-tight">
+          Python Unit 3 – Educational Learning Website
+        </h1>
+        <p class="mt-3 text-ink leading-relaxed text-base sm:text-lg">
+          Welcome to your complete, beginner-friendly study companion for <strong>Python Unit 3</strong>. Every single topic is explained in simple English with clear meaning, purpose, working, syntax, runnable Python code, line-by-line explanations, expected outputs, and university exam key points.
+        </p>
+
+        <!-- Quick Jump Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6 no-print">
+          <a href="#section-a" class="p-4 rounded-xl bg-cream-soft border border-petal-border hover:border-sage transition shadow-sm">
+            <div class="text-xs font-bold text-sage uppercase">Section A</div>
+            <div class="font-bold text-ink mt-0.5">Modules &amp; Packages</div>
+            <div class="text-xs text-ink-muted mt-1">Topics 1 – 8</div>
+          </a>
+          <a href="#section-b" class="p-4 rounded-xl bg-cream-soft border border-petal-border hover:border-sage transition shadow-sm">
+            <div class="text-xs font-bold text-sage uppercase">Section B</div>
+            <div class="font-bold text-ink mt-0.5">SQLite &amp; DB-API</div>
+            <div class="text-xs text-ink-muted mt-1">Topics 9 – 14</div>
+          </a>
+          <a href="#section-c" class="p-4 rounded-xl bg-cream-soft border border-petal-border hover:border-sage transition shadow-sm">
+            <div class="text-xs font-bold text-sage uppercase">Section C</div>
+            <div class="font-bold text-ink mt-0.5">CSV &amp; Transformation</div>
+            <div class="text-xs text-ink-muted mt-1">Topics 15 – 21</div>
+          </a>
+          <a href="#sqlite-practical" class="p-4 rounded-xl bg-sage text-cream-soft hover:bg-sage-dark transition shadow-sm">
+            <div class="text-xs font-bold text-cream-card/85 uppercase">Hands-On Labs</div>
+            <div class="font-bold mt-0.5">SQLite + Tkinter CRUD</div>
+            <div class="text-xs text-cream-card/90 mt-1">13 Steps + GUI + Exam Hub</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION A CONTAINER -->
+      <section id="section-a" class="space-y-6">
+        <div class="bg-sage-dark text-cream-soft rounded-2xl p-5 sm:p-6 shadow-md">
+          <span class="text-xs uppercase tracking-widest font-bold text-cream-card/80">Part 1 of 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Section A: Python Modules and Packages</h2>
+          <p class="text-sm text-cream-card/90 mt-1">Topics 1 to 8 — Organizing code, importing modules, search paths, namespaces, variable scope, LEGB rule, packages, and <code>__init__.py</code>.</p>
+        </div>
+        <div id="section-a-topics" class="space-y-6"></div>
+      </section>
+
+      <!-- SECTION B CONTAINER -->
+      <section id="section-b" class="space-y-6">
+        <div class="bg-sage-dark text-cream-soft rounded-2xl p-5 sm:p-6 shadow-md">
+          <span class="text-xs uppercase tracking-widest font-bold text-cream-card/80">Part 2 of 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Section B: SQLite and Database Connectivity</h2>
+          <p class="text-sm text-cream-card/90 mt-1">Topics 9 to 14 — SQLite fundamentals, features, Python connectivity, <code>sqlite3</code> module, DB-API 2.0 standard, and database backups.</p>
+        </div>
+        <div id="section-b-topics" class="space-y-6"></div>
+      </section>
+
+      <!-- SECTION C CONTAINER -->
+      <section id="section-c" class="space-y-6">
+        <div class="bg-sage-dark text-cream-soft rounded-2xl p-5 sm:p-6 shadow-md">
+          <span class="text-xs uppercase tracking-widest font-bold text-cream-card/80">Part 3 of 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Section C: CSV File Handling and Data Transformation</h2>
+          <p class="text-sm text-cream-card/90 mt-1">Topics 15 to 21 — Reading/writing CSV files, importing/exporting with SQLite, and all 9 Data Transformation techniques using Pandas.</p>
+        </div>
+        <div id="section-c-topics" class="space-y-6"></div>
+      </section>
+
+      <!-- 13-STEP CONNECTED SQLITE PRACTICAL WORKFLOW -->
+      <section id="sqlite-practical" class="space-y-6">
+        <div class="bg-sage-dark text-cream-soft rounded-2xl p-6 shadow-md">
+          <span class="inline-block text-xs uppercase tracking-widest font-bold bg-sage-light/40 px-2.5 py-1 rounded-full mb-2">Connected Hands-On Project</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Complete 13-Step SQLite Practical Tutorial</h2>
+          <p class="text-sm sm:text-base text-cream-card/90 mt-2">
+            One continuous <strong>Student Management Database</strong> project (<code>student_db.db</code> with table <code>students(id, name, course, marks)</code>) connecting Topics 9 to 19. Run these 13 steps in exact order in Jupyter Notebook, Python IDLE, or VS Code.
+          </p>
+        </div>
+        <div id="sqlite-steps-container" class="space-y-5"></div>
+      </section>
+
+      <!-- FINAL PRACTICAL: TKINTER + SQLITE CRUD -->
+      <section id="tkinter-practical" class="space-y-6">
+        <div class="bg-sage-dark text-cream-soft rounded-2xl p-6 shadow-md">
+          <span class="inline-block text-xs uppercase tracking-widest font-bold bg-sage-light/40 px-2.5 py-1 rounded-full mb-2">Final University Practical</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Student Management System Using Python Tkinter and SQLite – CRUD Operations</h2>
+          <p class="text-sm sm:text-base text-cream-card/90 mt-2">
+            A complete, beginner-friendly graphical desktop application using simple functions (no complex classes) that connects a Tkinter GUI to an SQLite database for Create, Read, Update, and Delete operations.
+          </p>
+        </div>
+        <div id="tkinter-container" class="space-y-6"></div>
+      </section>
+
+      <!-- EXAMINATION PREPARATION HUB -->
+      <section id="exam-prep" class="space-y-6">
+        <div class="bg-sage-dark text-cream-soft rounded-2xl p-6 shadow-md">
+          <span class="inline-block text-xs uppercase tracking-widest font-bold bg-sage-light/40 px-2.5 py-1 rounded-full mb-2">External Theory &amp; Practical Exam</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">University Examination Preparation Hub</h2>
+          <p class="text-sm sm:text-base text-cream-card/90 mt-2">
+            Everything you need for revision: all 21 definitions, key differences, syntax cheat sheet, theory questions, 5-mark &amp; 10-mark questions, practical exam programs, viva Q&amp;A, and common mistakes to avoid.
+          </p>
+        </div>
+        <div id="exam-prep-container" class="space-y-6"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center text-sm text-ink-muted py-6 border-t border-petal-border">
+        <p class="font-semibold text-sage-dark">Python Unit 3 – Educational Learning Website</p>
+        <p class="mt-1">Designed for clear understanding and university exam success. Use the Print button to save as PDF notes.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Notification for Copy Code -->
+  <div id="copy-toast" class="fixed bottom-5 right-5 z-50 bg-sage-dark text-cream-soft px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold hidden transition">
+    Copied code to clipboard!
+  </div>
+
+  <!-- =========================================================
+       APPLICATION DATA & RENDERING ENGINE
+  ========================================================== -->
+  <script>
+    /* ---------- HELPER: HTML ESCAPE ---------- */
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ---------- HELPER: COPY CODE (iFrame-safe) ---------- */
+    function copyCodeBlock(btn) {
+      const pre = btn.closest('.code-wrapper').querySelector('pre.code-box');
+      const text = pre.innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const original = btn.innerHTML;
+        btn.innerHTML = '✓ Copied!';
+        btn.classList.add('bg-sage-light');
+        showToast('Code copied to clipboard!');
+        setTimeout(() => {
+          btn.innerHTML = original;
+          btn.classList.remove('bg-sage-light');
+        }, 1800);
+      } catch (err) {
+        showToast('Please select and copy manually.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('copy-toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    /* ---------- SVG FLOWCHARTS ---------- */
+    const DIAGRAMS = {
+      legb: `
+        <div class="my-4 p-4 rounded-xl bg-cream-soft border border-petal-border">
+          <div class="text-xs font-bold uppercase tracking-wider text-sage mb-3 text-center">Visual Flowchart: Python LEGB Scope Resolution Order</div>
+          <svg viewBox="0 0 760 130" class="w-full h-auto max-w-3xl mx-auto" role="img" aria-label="LEGB Rule Flowchart">
+            <defs>
+              <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E6E58"/>
+              </marker>
+            </defs>
+            <!-- L -->
+            <rect x="10" y="20" width="155" height="88" rx="12" fill="#4E6E58"/>
+            <text x="87" y="48" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="14">1. L – Local</text>
+            <text x="87" y="70" text-anchor="middle" fill="#EAF0EC" font-size="11">Inside current</text>
+            <text x="87" y="86" text-anchor="middle" fill="#EAF0EC" font-size="11">function</text>
+            <line x1="165" y1="64" x2="200" y2="64" stroke="#4E6E58" stroke-width="2.5" marker-end="url(#arrow1)"/>
+            <!-- E -->
+            <rect x="205" y="20" width="155" height="88" rx="12" fill="#6B8E73"/>
+            <text x="282" y="48" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="14">2. E – Enclosing</text>
+            <text x="282" y="70" text-anchor="middle" fill="#EAF0EC" font-size="11">Outer (parent)</text>
+            <text x="282" y="86" text-anchor="middle" fill="#EAF0EC" font-size="11">nested function</text>
+            <line x1="360" y1="64" x2="395" y2="64" stroke="#4E6E58" stroke-width="2.5" marker-end="url(#arrow1)"/>
+            <!-- G -->
+            <rect x="400" y="20" width="155" height="88" rx="12" fill="#4E6E58"/>
+            <text x="477" y="48" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="14">3. G – Global</text>
+            <text x="477" y="70" text-anchor="middle" fill="#EAF0EC" font-size="11">Top-level of</text>
+            <text x="477" y="86" text-anchor="middle" fill="#EAF0EC" font-size="11">current script</text>
+            <line x1="555" y1="64" x2="590" y2="64" stroke="#4E6E58" stroke-width="2.5" marker-end="url(#arrow1)"/>
+            <!-- B -->
+            <rect x="595" y="20" width="155" height="88" rx="12" fill="#3B5543"/>
+            <text x="672" y="48" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="14">4. B – Built-in</text>
+            <text x="672" y="70" text-anchor="middle" fill="#EAF0EC" font-size="11">Python built-ins</text>
+            <text x="672" y="86" text-anchor="middle" fill="#EAF0EC" font-size="11">(len, print, sum)</text>
+          </svg>
+          <p class="text-xs text-center text-ink-muted mt-2">If Python cannot find the variable in any of these 4 scopes, it raises a <code>NameError</code>.</p>
+        </div>
+      `,
+      sqliteLifecycle: `
+        <div class="my-4 p-4 rounded-xl bg-cream-soft border border-petal-border">
+          <div class="text-xs font-bold uppercase tracking-wider text-sage mb-3 text-center">Visual Flowchart: SQLite Database Connectivity Lifecycle</div>
+          <svg viewBox="0 0 820 120" class="w-full h-auto max-w-4xl mx-auto" role="img" aria-label="SQLite Lifecycle Flowchart">
+            <defs>
+              <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E6E58"/>
+              </marker>
+            </defs>
+            <rect x="8" y="24" width="138" height="72" rx="10" fill="#4E6E58"/>
+            <text x="77" y="54" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="12">1. connect()</text>
+            <text x="77" y="74" text-anchor="middle" fill="#EAF0EC" font-size="10">Open .db file</text>
+            <line x1="146" y1="60" x2="174" y2="60" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow2)"/>
+
+            <rect x="178" y="24" width="138" height="72" rx="10" fill="#6B8E73"/>
+            <text x="247" y="54" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="12">2. cursor()</text>
+            <text x="247" y="74" text-anchor="middle" fill="#EAF0EC" font-size="10">Create SQL runner</text>
+            <line x1="316" y1="60" x2="344" y2="60" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow2)"/>
+
+            <rect x="348" y="24" width="138" height="72" rx="10" fill="#4E6E58"/>
+            <text x="417" y="54" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="12">3. execute()</text>
+            <text x="417" y="74" text-anchor="middle" fill="#EAF0EC" font-size="10">Run SQL query</text>
+            <line x1="486" y1="60" x2="514" y2="60" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow2)"/>
+
+            <rect x="518" y="24" width="138" height="72" rx="10" fill="#6B8E73"/>
+            <text x="587" y="54" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="12">4. commit() / fetch</text>
+            <text x="587" y="74" text-anchor="middle" fill="#EAF0EC" font-size="10">Save or Read rows</text>
+            <line x1="656" y1="60" x2="684" y2="60" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow2)"/>
+
+            <rect x="688" y="24" width="124" height="72" rx="10" fill="#3B5543"/>
+            <text x="750" y="54" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="12">5. close()</text>
+            <text x="750" y="74" text-anchor="middle" fill="#EAF0EC" font-size="10">Release DB file</text>
+          </svg>
+        </div>
+      `,
+      csvPipeline: `
+        <div class="my-4 p-4 rounded-xl bg-cream-soft border border-petal-border">
+          <div class="text-xs font-bold uppercase tracking-wider text-sage mb-3 text-center">Visual Pipeline: CSV &harr; SQLite Data Import &amp; Export</div>
+          <svg viewBox="0 0 760 155" class="w-full h-auto max-w-3xl mx-auto" role="img" aria-label="CSV to SQLite Pipeline">
+            <defs>
+              <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E6E58"/>
+              </marker>
+            </defs>
+            <!-- Import Row -->
+            <rect x="15" y="12" width="170" height="52" rx="10" fill="#FAF6F0" stroke="#4E6E58" stroke-width="2"/>
+            <text x="100" y="34" text-anchor="middle" fill="#1A1A1A" font-weight="700" font-size="12">students.csv</text>
+            <text x="100" y="51" text-anchor="middle" fill="#4A4640" font-size="10">Raw CSV rows</text>
+            <line x1="185" y1="38" x2="255" y2="38" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow3)"/>
+            <rect x="260" y="12" width="220" height="52" rx="10" fill="#4E6E58"/>
+            <text x="370" y="34" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="12">IMPORT: csv.reader()</text>
+            <text x="370" y="51" text-anchor="middle" fill="#EAF0EC" font-size="10">INSERT INTO students + commit()</text>
+            <line x1="480" y1="38" x2="550" y2="38" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow3)"/>
+            <rect x="555" y="12" width="190" height="52" rx="10" fill="#3B5543"/>
+            <text x="650" y="34" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="12">student_db.db</text>
+            <text x="650" y="51" text-anchor="middle" fill="#EAF0EC" font-size="10">SQLite Table Stored</text>
+
+            <!-- Export Row -->
+            <rect x="555" y="90" width="190" height="52" rx="10" fill="#3B5543"/>
+            <text x="650" y="112" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="12">student_db.db</text>
+            <text x="650" y="129" text-anchor="middle" fill="#EAF0EC" font-size="10">SELECT * FROM students</text>
+            <line x1="555" y1="116" x2="485" y2="116" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow3)"/>
+            <rect x="260" y="90" width="220" height="52" rx="10" fill="#6B8E73"/>
+            <text x="370" y="112" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="12">EXPORT: csv.writer()</text>
+            <text x="370" y="129" text-anchor="middle" fill="#EAF0EC" font-size="10">writerow(header) + writerows()</text>
+            <line x1="260" y1="116" x2="190" y2="116" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow3)"/>
+            <rect x="15" y="90" width="170" height="52" rx="10" fill="#FAF6F0" stroke="#4E6E58" stroke-width="2"/>
+            <text x="100" y="112" text-anchor="middle" fill="#1A1A1A" font-weight="700" font-size="12">exported.csv</text>
+            <text x="100" y="129" text-anchor="middle" fill="#4A4640" font-size="10">Shareable in Excel</text>
+          </svg>
+        </div>
+      `,
+      tkinterCrud: `
+        <div class="my-4 p-4 rounded-xl bg-cream-soft border border-petal-border">
+          <div class="text-xs font-bold uppercase tracking-wider text-sage mb-3 text-center">Visual Architecture: Tkinter GUI &harr; SQLite CRUD Flow</div>
+          <svg viewBox="0 0 780 140" class="w-full h-auto max-w-3xl mx-auto" role="img" aria-label="Tkinter SQLite CRUD Flow">
+            <defs>
+              <marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E6E58"/>
+              </marker>
+            </defs>
+            <rect x="15" y="20" width="210" height="100" rx="12" fill="#FAF6F0" stroke="#4E6E58" stroke-width="2"/>
+            <text x="120" y="45" text-anchor="middle" fill="#3B5543" font-weight="700" font-size="13">Tkinter GUI Window</text>
+            <text x="120" y="66" text-anchor="middle" fill="#1A1A1A" font-size="11">Entry: ID, Name, Course, Marks</text>
+            <text x="120" y="84" text-anchor="middle" fill="#1A1A1A" font-size="11">Buttons: Insert, View, Update,</text>
+            <text x="120" y="102" text-anchor="middle" fill="#1A1A1A" font-size="11">Delete, Clear + Listbox</text>
+
+            <line x1="225" y1="55" x2="285" y2="55" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow4)"/>
+            <line x1="285" y1="88" x2="225" y2="88" stroke="#6B8E73" stroke-width="2.2" marker-end="url(#arrow4)"/>
+
+            <rect x="290" y="20" width="210" height="100" rx="12" fill="#4E6E58"/>
+            <text x="395" y="45" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="13">Python Functions</text>
+            <text x="395" y="66" text-anchor="middle" fill="#EAF0EC" font-size="11">insert_student()  [CREATE]</text>
+            <text x="395" y="84" text-anchor="middle" fill="#EAF0EC" font-size="11">view_students()   [READ]</text>
+            <text x="395" y="102" text-anchor="middle" fill="#EAF0EC" font-size="11">update / delete() [U &amp; D]</text>
+
+            <line x1="500" y1="55" x2="560" y2="55" stroke="#4E6E58" stroke-width="2.2" marker-end="url(#arrow4)"/>
+            <line x1="560" y1="88" x2="500" y2="88" stroke="#6B8E73" stroke-width="2.2" marker-end="url(#arrow4)"/>
+
+            <rect x="565" y="20" width="200" height="100" rx="12" fill="#3B5543"/>
+            <text x="665" y="48" text-anchor="middle" fill="#FFFDF9" font-weight="700" font-size="13">SQLite Database</text>
+            <text x="665" y="70" text-anchor="middle" fill="#EAF0EC" font-size="11">student_db.db</text>
+            <text x="665" y="90" text-anchor="middle" fill="#EAF0EC" font-size="11">Table: students</text>
+          </svg>
+        </div>
+      `
+    };
+
+    /* ---------- SQLITE VS MYSQL COMPARISON TABLE ---------- */
+    const SQLITE_VS_MYSQL_TABLE = `
+      <div class="my-4 overflow-x-auto rounded-xl border border-petal-border">
+        <table class="w-full text-sm text-left bg-cream-soft">
+          <thead class="bg-sage text-cream-soft">
+            <tr>
+              <th class="p-3 font-semibold">Feature</th>
+              <th class="p-3 font-semibold">SQLite</th>
+              <th class="p-3 font-semibold">MySQL (Database Server)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-petal-border">
+            <tr><td class="p-3 font-semibold">Architecture</td><td class="p-3">Serverless (embedded directly inside the Python app)</td><td class="p-3">Client-Server (requires a separate running server)</td></tr>
+            <tr><td class="p-3 font-semibold">Storage</td><td class="p-3">Single ordinary disk file (e.g., <code>student_db.db</code>)</td><td class="p-3">Multiple server-managed files and directories</td></tr>
+            <tr><td class="p-3 font-semibold">Setup / Installation</td><td class="p-3">Zero configuration; built right into Python (<code>sqlite3</code>)</td><td class="p-3">Requires downloading, installing, and configuring a server</td></tr>
+            <tr><td class="p-3 font-semibold">Best Use Case</td><td class="p-3">Small/medium apps, mobile apps, desktop tools, student projects</td><td class="p-3">Large multi-user websites, enterprise cloud systems</td></tr>
+            <tr><td class="p-3 font-semibold">Concurrency</td><td class="p-3">Great for many readers; one writer at a time</td><td class="p-3">Handles thousands of simultaneous readers and writers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    /* ---------- ALL 21 TOPICS DATA ---------- */
+    const TOPICS = [
+      // ================= SECTION A (1 - 8) =================
+      {
+        id: 1, section: 'A', title: 'Python Modules',
+        meaning: 'A <strong>module</strong> in Python is simply a single Python file (ending with <code>.py</code>) that contains reusable Python code such as functions, variables, and classes. Instead of writing all your code in one giant file, you split it into smaller, logical files called modules.',
+        purpose: 'Modules promote <strong>code reusability</strong>, <strong>organization</strong>, and <strong>maintainability</strong>. You can write a function once in a module and use it in many different programs without copying and pasting.',
+        working: 'When you write <code>import module_name</code>, Python searches for <code>module_name.py</code>, executes its code once, creates a module object in memory, and lets you access its functions using dot notation (<code>module_name.function()</code>).',
+        use: 'Used in almost every real Python project: Python provides built-in modules like <code>math</code> (calculations), <code>random</code> (random numbers), <code>datetime</code> (dates/times), and <code>os</code> (operating system tasks).',
+        syntax: 'import module_name\nmodule_name.function_name()',
+        code: `# Using Python's built-in 'math' module
+import math
+
+# Call functions defined inside the math module
+number = 25
+root = math.sqrt(number)
+area = math.pi * (5 ** 2)
+
+print("Square root of 25:", root)
+print("Area of circle (r=5):", round(area, 2))`,
+        explanation: [
+          '<code>import math</code> loads Python’s built-in math module into our program.',
+          '<code>math.sqrt(number)</code> calls the square root function from the math module.',
+          '<code>math.pi</code> accesses the constant value of Pi (3.14159...) stored inside the math module.',
+          '<code>round(area, 2)</code> rounds the result to 2 decimal places for clean output.'
+        ],
+        output: `Square root of 25: 5.0
+Area of circle (r=5): 78.54`,
+        points: [
+          'Every <code>.py</code> file is a Python module.',
+          'There are three types of modules: Built-in (e.g., <code>math</code>), User-defined (created by you), and Third-party (e.g., <code>pandas</code>).',
+          'Modules prevent naming conflicts because each module has its own namespace.'
+        ]
+      },
+      {
+        id: 2, section: 'A', title: 'Creating and Importing Modules',
+        meaning: 'Creating a module means saving your own functions or variables in a <code>.py</code> file. Importing a module means bringing that file’s code into another Python script so you can call its functions.',
+        purpose: 'Allows teams and individual programmers to divide a large program into clean, reusable building blocks (for example, keeping all fee-calculation functions in <code>fees.py</code>).',
+        working: 'Python supports four main ways to import: (1) <code>import mod</code>, (2) <code>import mod as m</code> (aliasing), (3) <code>from mod import func</code> (specific item), and (4) <code>from mod import *</code> (everything — generally avoided in big apps).',
+        use: 'Whenever you build a multi-file application such as a billing system, student portal, or data analysis script.',
+        syntax: `# 1. Standard import\nimport mymodule\n# 2. Import with alias\nimport mymodule as mm\n# 3. Import specific function\nfrom mymodule import add_numbers`,
+        code: `# --- File 1: calculator.py (User-defined module) ---
+def add(a, b):
+    return a + b
+
+def multiply(a, b):
+    return a * b
+
+# --- File 2: main.py (Importing the module) ---
+import calculator as calc          # Using an alias 'calc'
+from calculator import multiply    # Importing a specific function
+
+print("Sum:", calc.add(10, 5))
+print("Product:", multiply(10, 5))`,
+        explanation: [
+          '<code>calculator.py</code> is our custom module containing two simple functions: <code>add</code> and <code>multiply</code>.',
+          '<code>import calculator as calc</code> imports the whole module and gives it a short nickname (alias) <code>calc</code>.',
+          '<code>from calculator import multiply</code> imports only <code>multiply</code> so we can call it directly without the module prefix.',
+          'Both files must be saved in the same folder for Python to find <code>calculator.py</code> automatically.'
+        ],
+        output: `Sum: 15
+Product: 50`,
+        points: [
+          'Aliasing with <code>as</code> (like <code>import pandas as pd</code>) makes long module names shorter to type.',
+          'Avoid <code>from module import *</code> in large projects because it can accidentally overwrite existing variable names.',
+          'A module is executed only once per program run, even if imported multiple times.'
+        ]
+      },
+      {
+        id: 3, section: 'A', title: 'PATH and PYTHONPATH',
+        meaning: '<strong>PATH</strong> is an operating system environment variable that tells your computer where to find executable programs (like <code>python.exe</code>). <strong>PYTHONPATH</strong> is a Python-specific environment variable that tells Python extra folders to search when importing modules.',
+        purpose: 'Helps your computer launch Python from any terminal folder (<code>PATH</code>) and helps Python locate your custom modules even when they are stored in different folders (<code>PYTHONPATH</code>).',
+        working: 'When you run <code>import mymod</code>, Python searches folders in a strict order stored inside the list <code>sys.path</code>: (1) Current script directory, (2) Directories listed in <code>PYTHONPATH</code>, and (3) Standard library &amp; site-packages directories.',
+        use: 'Useful when you share a common library of Python modules across multiple projects located in different folders on your computer.',
+        syntax: `import sys\nprint(sys.path)                # View current module search paths\nsys.path.append("/my/folder")  # Add a custom folder at runtime`,
+        code: `import sys
+
+# Display the folders Python searches when importing modules
+print("Number of search paths:", len(sys.path))
+print("First search path (current folder):", sys.path[0])
+
+# Temporarily add a custom folder to Python's search path
+sys.path.append("C:/MyPythonModules")
+print("Added custom path successfully!")`,
+        explanation: [
+          '<code>import sys</code> gives access to system-specific parameters and functions.',
+          '<code>sys.path</code> is a normal Python list of directory strings where Python looks for <code>.py</code> files.',
+          '<code>sys.path[0]</code> is always the directory containing the script you are currently running.',
+          '<code>sys.path.append(...)</code> lets you add a new folder dynamically while your program runs.'
+        ],
+        output: `Number of search paths: 6
+First search path (current folder): C:\\Users\\Student\\Unit3
+Added custom path successfully!`,
+        points: [
+          '<code>PATH</code> is for the Operating System (finding programs); <code>PYTHONPATH</code> is for Python (finding modules).',
+          '<code>sys.path</code> shows the exact list of directories Python checks during an <code>import</code>.',
+          'If a module is not found in any folder of <code>sys.path</code>, Python raises <code>ModuleNotFoundError</code>.'
+        ]
+      },
+      {
+        id: 4, section: 'A', title: 'Namespaces in Python',
+        meaning: 'A <strong>namespace</strong> is a container (like a dictionary) that maps variable/function <strong>names</strong> to their actual <strong>objects</strong> (values) in memory. Think of it like surnames in a college: two different classes can both have a student named "Rahul" without confusion because they belong to different classrooms (namespaces).',
+        purpose: 'Prevents name collisions so that functions, modules, and variables can safely reuse common names like <code>total</code>, <code>data</code>, or <code>count</code> without overwriting each other.',
+        working: 'Python maintains four types of namespaces: (1) <strong>Built-in</strong> (created when Python starts; holds <code>print</code>, <code>len</code>), (2) <strong>Global</strong> (created for each module/script), (3) <strong>Enclosing</strong> (for outer functions in nested functions), and (4) <strong>Local</strong> (created whenever a function is called and deleted when it finishes).',
+        use: 'Understanding namespaces helps you debug unexpected variable values and write clean modular code.',
+        syntax: `globals()   # Returns dictionary of current Global namespace\nlocals()    # Returns dictionary of current Local namespace`,
+        code: `# Global namespace variable
+college = "National University"
+
+def show_student():
+    # Local namespace variable
+    student_name = "Aarav"
+    print("Local namespace keys:", list(locals().keys()))
+    print("Student:", student_name, "| College:", college)
+
+show_student()`,
+        explanation: [
+          '<code>college</code> is defined at the top level, so it lives in the <strong>Global namespace</strong>.',
+          '<code>student_name</code> is defined inside <code>show_student()</code>, so it lives in the <strong>Local namespace</strong>.',
+          '<code>locals()</code> returns a dictionary of all variables currently inside the function.',
+          'When <code>show_student()</code> finishes executing, its local namespace is automatically destroyed.'
+        ],
+        output: `Local namespace keys: ['student_name']
+Student: Aarav | College: National University`,
+        points: [
+          'A namespace is a mapping from names to objects (implemented internally like a Python dictionary).',
+          'Lifetime: Built-in lasts until Python exits; Global lasts until the module ends; Local lasts only while the function runs.',
+          'Each module has its own separate Global namespace.'
+        ]
+      },
+      {
+        id: 5, section: 'A', title: 'Scope of Variables',
+        meaning: 'The <strong>scope</strong> of a variable is the specific region of a program where that variable can be directly accessed or modified.',
+        purpose: 'Protects data from being accidentally changed by unrelated parts of a program and saves memory by freeing local variables once a function completes.',
+        working: 'A variable created inside a function has <strong>Local Scope</strong> (usable only inside that function). A variable created outside all functions has <strong>Global Scope</strong> (readable anywhere). To <em>modify</em> a global variable inside a function, you must use the <code>global</code> keyword. To modify an outer function’s variable from a nested function, use the <code>nonlocal</code> keyword.',
+        use: 'Essential in every function-based program, including counters, settings, and GUI applications (like Tkinter).',
+        syntax: `global var_name     # Modify a global variable inside a function\nnonlocal var_name   # Modify an enclosing function's variable`,
+        code: `score = 10  # Global variable
+
+def add_bonus():
+    global score      # Tell Python we want to modify the global 'score'
+    bonus = 5         # Local variable (only exists inside add_bonus)
+    score = score + bonus
+    print("Inside function, score =", score)
+
+add_bonus()
+print("Outside function, score =", score)`,
+        explanation: [
+          '<code>score = 10</code> is a global variable accessible throughout the file.',
+          '<code>global score</code> allows the function to change the global <code>score</code> instead of creating a new local variable.',
+          '<code>bonus = 5</code> is a local variable; trying to print <code>bonus</code> outside the function would cause a <code>NameError</code>.',
+          'After calling <code>add_bonus()</code>, the global <code>score</code> permanently becomes 15.'
+        ],
+        output: `Inside function, score = 15
+Outside function, score = 15`,
+        points: [
+          'Local variables cannot be accessed outside their function.',
+          'You can <em>read</em> a global variable inside a function without <code>global</code>, but you need <code>global</code> to <em>reassign</em> it.',
+          'The <code>nonlocal</code> keyword is used inside nested functions to modify variables from the enclosing (outer) function.'
+        ]
+      },
+      {
+        id: 6, section: 'A', title: 'LEGB Rule',
+        diagram: 'legb',
+        meaning: 'The <strong>LEGB Rule</strong> is the exact search order Python follows to resolve (find) a variable name: <strong>L</strong>ocal &rarr; <strong>E</strong>nclosing &rarr; <strong>G</strong>lobal &rarr; <strong>B</strong>uilt-in.',
+        purpose: 'Guarantees predictable, unambiguous behavior when the same variable name exists in multiple scopes.',
+        working: 'When you reference a variable <code>x</code>, Python first checks <strong>Local</strong> (current function). If not found, it checks <strong>Enclosing</strong> (outer nested function). If still not found, it checks <strong>Global</strong> (top-level file). Finally, it checks <strong>Built-in</strong> (Python’s pre-loaded names like <code>len</code>). If none match, Python raises <code>NameError</code>.',
+        use: 'Helps programmers predict which value a variable will take in nested functions and prevents accidentally shadowing built-in names like <code>list</code> or <code>sum</code>.',
+        syntax: `# Search Order: Local -> Enclosing -> Global -> Built-in`,
+        code: `x = "Global X"  # Global scope
+
+def outer():
+    x = "Enclosing X"  # Enclosing scope
+
+    def inner():
+        x = "Local X"  # Local scope
+        print("Inside inner():", x)  # Finds Local first!
+        print("Built-in len():", len(x))  # Finds 'len' in Built-in scope
+
+    inner()
+    print("Inside outer():", x)  # Finds Enclosing
+
+outer()
+print("Outside all:", x)  # Finds Global`,
+        explanation: [
+          'Inside <code>inner()</code>, Python checks Local scope first and immediately finds <code>"Local X"</code>.',
+          'When <code>inner()</code> calls <code>len(x)</code>, Python checks L, E, and G, doesn’t find <code>len</code>, and finally finds it in <strong>Built-in</strong> scope.',
+          'Inside <code>outer()</code>, <code>inner()</code>’s local variable is invisible, so Python prints <code>"Enclosing X"</code>.',
+          'At the top level, Python prints <code>"Global X"</code>.'
+        ],
+        output: `Inside inner(): Local X
+Built-in len(): 7
+Inside outer(): Enclosing X
+Outside all: Global X`,
+        points: [
+          'LEGB stands for: <strong>Local, Enclosing, Global, Built-in</strong>.',
+          'Python always stops searching as soon as it finds the first match.',
+          'Never name your variables after built-in functions (like <code>sum = 10</code>), because Global/Local scope will hide the Built-in function.'
+        ]
+      },
+      {
+        id: 7, section: 'A', title: 'Python Packages',
+        meaning: 'A <strong>package</strong> in Python is a folder (directory) that groups related Python modules (<code>.py</code> files) together—just like a folder on your computer groups related documents.',
+        purpose: 'As projects grow from 2 files to 50+ files, packages keep the codebase neatly structured in a hierarchy (packages and sub-packages) and avoid module name clashes.',
+        working: 'You create a folder (e.g., <code>college/</code>), place related module files inside it (e.g., <code>students.py</code>, <code>teachers.py</code>), and include an <code>__init__.py</code> file. You then import modules using dot notation: <code>import college.students</code>.',
+        use: 'Almost all major Python libraries—such as <code>pandas</code>, <code>numpy</code>, and <code>tkinter</code>—are distributed as packages.',
+        syntax: `import package_name.module_name\nfrom package_name import module_name\nfrom package_name.module_name import function_name`,
+        code: `# Folder Structure:
+# college/
+#   ├── __init__.py
+#   └── students.py   (contains def greet(name): return f"Welcome, {name}!")
+
+# Inside main.py (outside the 'college' folder):
+from college import students
+
+message = students.greet("Priya")
+print(message)`,
+        explanation: [
+          '<code>college</code> is the package (directory).',
+          '<code>students.py</code> is a module stored inside the <code>college</code> package.',
+          '<code>from college import students</code> imports the <code>students</code> module from the <code>college</code> package.',
+          '<code>students.greet("Priya")</code> calls the function defined inside that module.'
+        ],
+        output: `Welcome, Priya!`,
+        points: [
+          'A <strong>module</strong> is a single <code>.py</code> file; a <strong>package</strong> is a directory containing multiple modules.',
+          'Packages can contain <strong>sub-packages</strong> (folders inside folders).',
+          'Dot notation (<code>package.subpackage.module</code>) is used to navigate package hierarchies.'
+        ]
+      },
+      {
+        id: 8, section: 'A', title: '__init__.py File',
+        meaning: '<code>__init__.py</code> is a special Python file placed inside a folder to tell Python: <em>"Treat this folder as a Python package."</em> It can be completely empty or contain package initialization code.',
+        purpose: 'Marks a directory as a regular Python package, runs setup code automatically when the package is first imported, and lets you control which modules are exposed when someone uses <code>from package import *</code>.',
+        working: 'Whenever any module from a package is imported for the first time, Python automatically executes the code inside that package’s <code>__init__.py</code> file.',
+        use: 'Used to simplify imports for users (so they can write <code>from college import greet</code> instead of <code>from college.students import greet</code>) and to initialize package-level variables.',
+        syntax: `# Inside college/__init__.py\n__all__ = ["students", "teachers"]\nprint("College package initialized!")`,
+        code: `# --- Inside college/__init__.py ---
+print("Loading the college package...")
+__all__ = ["students"]  # Controls 'from college import *'
+
+# --- Inside main.py ---
+import college.students
+print("Ready to use college package!")`,
+        explanation: [
+          'When <code>import college.students</code> runs, Python first finds and executes <code>college/__init__.py</code>.',
+          'The <code>print("Loading the college package...")</code> runs automatically as initialization code.',
+          '<code>__all__</code> is a special list that defines which modules should be imported if a user runs <code>from college import *</code>.'
+        ],
+        output: `Loading the college package...
+Ready to use college package!`,
+        points: [
+          '<code>__init__.py</code> can be completely empty and still work to mark a folder as a package.',
+          'It runs automatically the very first time the package is imported.',
+          '<code>__all__</code> inside <code>__init__.py</code> controls wildcard imports (<code>from pkg import *</code>).'
+        ]
+      },
+
+      // ================= SECTION B (9 - 14) =================
+      {
+        id: 9, section: 'B', title: 'Introduction to SQLite',
+        extraHTML: SQLITE_VS_MYSQL_TABLE,
+        meaning: '<strong>SQLite</strong> is a lightweight, fast, self-contained relational database engine that stores an entire database (tables, rows, indexes) inside a <strong>single ordinary file</strong> (such as <code>student_db.db</code>) on your computer.',
+        purpose: 'Allows applications to store and query structured data using standard SQL (Structured Query Language) without installing, configuring, or running a separate database server.',
+        working: 'Unlike MySQL or PostgreSQL (which run as separate background server programs), SQLite is a library embedded directly inside Python. Your Python program reads and writes directly to the <code>.db</code> file on disk.',
+        use: 'Widely used in Android &amp; iOS mobile apps, web browsers (Chrome/Firefox history), desktop software, IoT devices, and university Python projects.',
+        syntax: `import sqlite3\nconn = sqlite3.connect("student_db.db")`,
+        code: `import sqlite3
+
+# Print the installed SQLite library version
+print("SQLite version in Python:", sqlite3.sqlite_version)`,
+        explanation: [
+          '<code>import sqlite3</code> loads Python’s built-in SQLite interface—no <code>pip install</code> needed!',
+          '<code>sqlite3.sqlite_version</code> displays the version number of the underlying SQLite database engine.'
+        ],
+        output: `SQLite version in Python: 3.45.1`,
+        points: [
+          'SQLite is <strong>serverless</strong> and requires <strong>zero configuration</strong>.',
+          'The entire database lives in a single portable file (<code>.db</code> or <code>.sqlite</code>).',
+          'SQLite supports standard SQL commands: <code>CREATE</code>, <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, <code>DELETE</code>.'
+        ]
+      },
+      {
+        id: 10, section: 'B', title: 'Features of SQLite',
+        meaning: 'The <strong>features of SQLite</strong> are the key technical strengths that make it the most widely deployed database engine in the world.',
+        purpose: 'Understanding SQLite’s features helps you decide when SQLite is the right choice for a project versus a heavy database server.',
+        working: 'SQLite achieves simplicity and reliability through six core characteristics: (1) <strong>Serverless</strong>, (2) <strong>Zero-Configuration</strong>, (3) <strong>Single-File Database</strong>, (4) <strong>Cross-Platform</strong> (a <code>.db</code> file created on Windows works on Mac/Linux), (5) <strong>ACID Compliant</strong> (safe transactions even if power fails), and (6) <strong>Lightweight</strong> (very small memory footprint).',
+        use: 'Ideal for local data storage, prototyping, embedded systems, and desktop applications.',
+        syntax: `# In-memory temporary SQLite database (super fast for testing)\nconn = sqlite3.connect(":memory:")`,
+        code: `import sqlite3
+
+# Feature Demo: SQLite can even run completely in RAM using ':memory:'
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+
+cur.execute("SELECT 'SQLite is Serverless, Fast, and ACID Compliant!'")
+print(cur.fetchone()[0])
+
+conn.close()`,
+        explanation: [
+          '<code>sqlite3.connect(":memory:")</code> creates a temporary database directly in RAM without creating any disk file.',
+          '<code>cur.execute(...)</code> runs a simple SQL query.',
+          '<code>cur.fetchone()[0]</code> retrieves the first column of the returned row.'
+        ],
+        output: `SQLite is Serverless, Fast, and ACID Compliant!`,
+        points: [
+          '<strong>ACID</strong> stands for Atomicity, Consistency, Isolation, Durability—ensuring data is never corrupted.',
+          '<strong>Cross-platform</strong>: copy a <code>.db</code> file to any OS and it opens immediately.',
+          '<strong>Dynamic Typing</strong>: SQLite is flexible with column data types (NULL, INTEGER, REAL, TEXT, BLOB).'
+        ]
+      },
+      {
+        id: 11, section: 'B', title: 'Python Interaction with SQLite',
+        diagram: 'sqliteLifecycle',
+        meaning: '<strong>Python interaction with SQLite</strong> refers to the standard 5-step workflow used by a Python program to communicate with an SQLite database file.',
+        purpose: 'Provides a clean, safe, and repeatable bridge between Python variables and persistent SQL database tables.',
+        working: 'Every Python-SQLite program follows the same lifecycle: (1) <strong>Connect</strong> to the database file, (2) Create a <strong>Cursor</strong> object, (3) <strong>Execute</strong> SQL commands, (4) <strong>Commit</strong> changes (for INSERT/UPDATE/DELETE) or <strong>Fetch</strong> results (for SELECT), and (5) <strong>Close</strong> the connection.',
+        use: 'Used in every database-driven Python script, from simple command-line tools to Tkinter desktop apps and web backends.',
+        syntax: `conn = sqlite3.connect("student_db.db")\ncur = conn.cursor()\ncur.execute("SQL QUERY HERE")\nconn.commit()\nconn.close()`,
+        code: `import sqlite3
+
+# Step 1: Connect (creates file if it doesn't exist)
+conn = sqlite3.connect("student_db.db")
+# Step 2: Create cursor
+cur = conn.cursor()
+# Step 3: Execute SQL
+cur.execute("CREATE TABLE IF NOT EXISTS demo (id INTEGER, title TEXT)")
+# Step 4: Save changes
+conn.commit()
+print("Connected, executed SQL, and committed successfully!")
+# Step 5: Close connection
+conn.close()`,
+        explanation: [
+          '<code>connect()</code> opens or creates <code>student_db.db</code>.',
+          '<code>cursor()</code> creates a helper object that sends SQL statements to the database.',
+          '<code>execute()</code> runs the SQL query.',
+          '<code>commit()</code> permanently saves any changes to disk.',
+          '<code>close()</code> releases the database file so other programs can use it.'
+        ],
+        output: `Connected, executed SQL, and committed successfully!`,
+        points: [
+          'Always call <code>conn.commit()</code> after INSERT, UPDATE, or DELETE—otherwise changes are lost!',
+          'Always call <code>conn.close()</code> when finished to prevent database locking errors.',
+          'You can also use <code>with sqlite3.connect("student_db.db") as conn:</code> to auto-commit.'
+        ]
+      },
+      {
+        id: 12, section: 'B', title: 'Python sqlite3 Module',
+        meaning: '<code>sqlite3</code> is a built-in module in Python’s Standard Library that provides all the classes and functions needed to create, query, and manage SQLite databases.',
+        purpose: 'Eliminates the need to install external database drivers—any computer with Python installed can immediately work with SQLite databases.',
+        working: 'The <code>sqlite3</code> module provides two primary objects: the <strong>Connection</strong> object (manages the database file and transactions) and the <strong>Cursor</strong> object (executes SQL queries and fetches result rows).',
+        use: 'Imported at the top of any Python script that needs local relational database storage.',
+        syntax: `import sqlite3\n# Key functions: connect(), cursor(), execute(), executemany(), fetchone(), fetchall(), commit(), rollback(), close()`,
+        code: `import sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+
+# Check the types of Connection and Cursor objects
+print("Connection object:", type(conn))
+print("Cursor object:", type(cur))
+
+conn.close()`,
+        explanation: [
+          '<code>sqlite3.connect()</code> returns an instance of <code>sqlite3.Connection</code>.',
+          '<code>conn.cursor()</code> returns an instance of <code>sqlite3.Cursor</code>.',
+          'Using <code>type()</code> confirms both core objects created by the <code>sqlite3</code> module.'
+        ],
+        output: `Connection object: <class 'sqlite3.Connection'>
+Cursor object: <class 'sqlite3.Cursor'>`,
+        points: [
+          '<code>sqlite3</code> has been included in Python’s standard library since Python 2.5.',
+          'Use <code>?</code> placeholders in <code>execute()</code> to safely pass Python variables and prevent <strong>SQL Injection</strong>.',
+          '<code>sqlite3.Error</code> is the base exception class for catching database errors.'
+        ]
+      },
+      {
+        id: 13, section: 'B', title: 'Python DB-API 2.0',
+        meaning: '<strong>Python DB-API 2.0</strong> (defined in <strong>PEP 249</strong>) is an official standard specification that defines a common set of functions and methods for connecting Python to <em>any</em> relational database (SQLite, MySQL, PostgreSQL, Oracle).',
+        purpose: 'Promotes portability and consistency. Once you learn DB-API 2.0 methods with <code>sqlite3</code>, you already know how to work with MySQL or PostgreSQL in Python because they use the exact same method names!',
+        working: 'DB-API 2.0 standardizes: (1) <code>connect()</code> to open a Connection, (2) <code>conn.cursor()</code> to get a Cursor, (3) <code>cur.execute()</code> / <code>cur.executemany()</code> to run SQL, (4) <code>cur.fetchone()</code> / <code>cur.fetchall()</code> to read rows, (5) <code>conn.commit()</code> / <code>conn.rollback()</code> for transactions, and (6) <code>conn.close()</code> to disconnect.',
+        use: 'Every professional Python database driver follows DB-API 2.0 so developers can switch databases with minimal code changes.',
+        syntax: `# Standard DB-API 2.0 Methods:\n# Connection: cursor(), commit(), rollback(), close()\n# Cursor: execute(), executemany(), fetchone(), fetchmany(n), fetchall()`,
+        code: `import sqlite3
+
+# Verify DB-API 2.0 compliance in sqlite3
+print("DB-API Level:", sqlite3.apilevel)
+print("Parameter Style:", sqlite3.paramstyle)  # 'qmark' means '?' placeholders`,
+        explanation: [
+          '<code>sqlite3.apilevel</code> returns <code>"2.0"</code>, confirming full compliance with Python DB-API 2.0.',
+          '<code>sqlite3.paramstyle</code> returns <code>"qmark"</code>, meaning SQLite uses <code>?</code> as its placeholder symbol.'
+        ],
+        output: `DB-API Level: 2.0
+Parameter Style: qmark`,
+        points: [
+          'DB-API 2.0 is officially documented in <strong>PEP 249</strong>.',
+          'Connection object handles <strong>transactions</strong> (<code>commit</code>, <code>rollback</code>); Cursor object handles <strong>queries</strong> (<code>execute</code>, <code>fetchall</code>).',
+          '<code>fetchone()</code> returns a single tuple (or <code>None</code>); <code>fetchall()</code> returns a list of tuples.'
+        ]
+      },
+      {
+        id: 14, section: 'B', title: 'Database Backup in SQLite',
+        meaning: '<strong>Database backup</strong> is the process of creating a safe copy of your SQLite database so that your data can be recovered if the original file is accidentally deleted, overwritten, or corrupted.',
+        purpose: 'Protects valuable records (like student marks or financial data) against hardware failure, human error, or software crashes.',
+        working: 'Python’s <code>sqlite3</code> offers two built-in backup techniques: (1) <strong><code>source_conn.backup(target_conn)</code></strong> which safely copies the live database into another <code>.db</code> file even while it is in use, and (2) <strong><code>conn.iterdump()</code></strong> which exports the entire database as readable SQL statements (a <code>.sql</code> dump file).',
+        use: 'Used in automated nightly backups, before running risky <code>UPDATE</code>/<code>DELETE</code> queries, or when migrating databases.',
+        syntax: `# Method 1: Binary backup\nsource_conn.backup(backup_conn)\n# Method 2: SQL text dump\nfor line in conn.iterdump(): ...`,
+        code: `import sqlite3
+
+# Open source database and create backup database
+source_conn = sqlite3.connect("student_db.db")
+backup_conn = sqlite3.connect("student_backup.db")
+
+# Perform live safe backup
+source_conn.backup(backup_conn)
+print("Database backed up to student_backup.db successfully!")
+
+backup_conn.close()
+source_conn.close()`,
+        explanation: [
+          '<code>source_conn</code> opens the original database file.',
+          '<code>backup_conn</code> creates a new empty database file named <code>student_backup.db</code>.',
+          '<code>source_conn.backup(backup_conn)</code> copies all tables and records safely.',
+          'Both connections are closed cleanly afterwards.'
+        ],
+        output: `Database backed up to student_backup.db successfully!`,
+        points: [
+          '<code>Connection.backup()</code> is safer than manually copying a file because it handles active locks properly.',
+          '<code>iterdump()</code> generates pure SQL commands (<code>CREATE TABLE</code>, <code>INSERT INTO</code>) that can recreate the database anywhere.',
+          'Always close both source and backup connections after the backup completes.'
+        ]
+      },
+
+      // ================= SECTION C (15 - 21) =================
+      {
+        id: 15, section: 'C', title: 'CSV File Handling',
+        meaning: '<strong>CSV</strong> stands for <strong>Comma-Separated Values</strong>. A CSV file is a plain-text file that stores tabular data (like a spreadsheet), where each line is a row and values in that row are separated by commas.',
+        purpose: 'CSV is the most universal format for exchanging data between different programs—such as Microsoft Excel, Google Sheets, Python scripts, and SQL databases.',
+        working: 'You open a CSV file using Python’s built-in <code>open()</code> function (always passing <code>newline=""</code> to prevent blank lines on Windows) and process it with Python’s built-in <code>csv</code> module.',
+        use: 'Storing exam marks, attendance sheets, sales reports, datasets for Machine Learning, and transferring data between databases.',
+        syntax: `import csv\nwith open("students.csv", "r", newline="") as file:\n    reader = csv.reader(file)`,
+        code: `# Sample CSV content (students.csv):
+# id,name,course,marks
+# 1,Aarav,BCA,88
+# 2,Diya,BSc IT,92
+
+with open("students.csv", "w", newline="") as f:
+    f.write("id,name,course,marks\\n")
+    f.write("1,Aarav,BCA,88\\n")
+    f.write("2,Diya,BSc IT,92\\n")
+
+print("students.csv created successfully!")`,
+        explanation: [
+          '<code>open("students.csv", "w", newline="")</code> creates a new CSV file in write mode.',
+          'The first line is the <strong>header row</strong> (column names).',
+          'Each following line represents one student record with values separated by commas.',
+          'Using <code>with</code> automatically closes the file when the block finishes.'
+        ],
+        output: `students.csv created successfully!`,
+        points: [
+          'CSV stands for <strong>Comma-Separated Values</strong>.',
+          'Always use <code>newline=""</code> when opening CSV files in Python to avoid extra blank rows on Windows.',
+          'CSV files are plain text, lightweight, and human-readable.'
+        ]
+      },
+      {
+        id: 16, section: 'C', title: 'CSV Reader and Writer Functions',
+        meaning: 'Python’s <code>csv</code> module provides <code>csv.reader()</code> to read rows from a CSV file into Python lists, and <code>csv.writer()</code> to write Python lists as comma-separated rows into a CSV file.',
+        purpose: 'Automatically handles tricky CSV rules—like commas inside quoted text (e.g., <code>"Rajkot, Gujarat"</code>) and proper line endings—which manual <code>split(",")</code> would break.',
+        working: '<code>csv.writer(file)</code> gives a writer object with <code>writerow()</code> (writes 1 row) and <code>writerows()</code> (writes multiple rows). <code>csv.reader(file)</code> gives an iterator that yields each row as a list of strings.',
+        use: 'Generating reports, reading datasets, and preparing tabular data for database import.',
+        syntax: `writer = csv.writer(file)\nwriter.writerow(["id", "name"])\nreader = csv.reader(file)\nfor row in reader: print(row)`,
+        code: `import csv
+
+# 1. Writing to a CSV file using csv.writer()
+rows = [
+    ["id", "name", "course", "marks"],
+    [1, "Aarav", "BCA", 88],
+    [2, "Diya", "BSc IT", 92]
+]
+with open("students.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerows(rows)
+
+# 2. Reading from the CSV file using csv.reader()
+with open("students.csv", "r", newline="") as f:
+    reader = csv.reader(f)
+    for row in reader:
+        print(row)`,
+        explanation: [
+          '<code>csv.writer(f)</code> creates a writer object linked to <code>students.csv</code>.',
+          '<code>writer.writerows(rows)</code> writes all nested lists at once.',
+          '<code>csv.reader(f)</code> reads the file line by line and converts each line into a Python list of strings.'
+        ],
+        output: `['id', 'name', 'course', 'marks']
+['1', 'Aarav', 'BCA', '88']
+['2', 'Diya', 'BSc IT', '92']`,
+        points: [
+          '<code>csv.reader()</code> always returns values as <strong>strings</strong> (convert numbers using <code>int()</code> or <code>float()</code> if needed).',
+          '<code>writerow()</code> writes a single list; <code>writerows()</code> writes a list of lists.',
+          '<code>csv.DictReader</code> and <code>csv.DictWriter</code> work similarly using Python dictionaries.'
+        ]
+      },
+      {
+        id: 17, section: 'C', title: 'Data Import and Export',
+        meaning: '<strong>Data Import</strong> means loading external data (such as a CSV or Excel file) into your Python program or database. <strong>Data Export</strong> means saving data from your program or database out into an external file format for sharing or reporting.',
+        purpose: 'Real-world systems rarely live in isolation. Importing lets you bring in bulk data quickly instead of typing it manually; exporting lets non-programmers open your database results in Excel.',
+        working: 'Data Import reads an external file &rarr; parses rows &rarr; validates/converts data &rarr; stores in memory or SQLite. Data Export queries SQLite &rarr; formats rows with headers &rarr; writes to a CSV file.',
+        use: 'Uploading 500 student admissions from an Excel/CSV sheet into a college database, or exporting final exam results to CSV for printing.',
+        syntax: `# Import Flow: External File -> Python -> Database\n# Export Flow: Database -> Python -> External File`,
+        code: `import csv
+
+# Simple Import: Read CSV and calculate average marks
+total_marks = 0
+count = 0
+
+with open("students.csv", "r", newline="") as f:
+    reader = csv.reader(f)
+    next(reader)  # Skip header row
+    for row in reader:
+        total_marks += int(row[3])
+        count += 1
+
+print("Imported", count, "students. Average Marks:", total_marks / count)`,
+        explanation: [
+          '<code>next(reader)</code> skips the first line (<code>id,name,course,marks</code>) so we only process student records.',
+          '<code>int(row[3])</code> converts the marks string into an integer for calculation.',
+          'The loop imports all records and computes the average marks.'
+        ],
+        output: `Imported 2 students. Average Marks: 90.0`,
+        points: [
+          '<strong>Import</strong> = Bringing data IN; <strong>Export</strong> = Sending data OUT.',
+          'Always skip the header row (using <code>next(reader)</code>) before inserting or calculating numeric columns.',
+          'Always verify data types when importing text-based files like CSV.'
+        ]
+      },
+      {
+        id: 18, section: 'C', title: 'Importing CSV Data into SQLite',
+        diagram: 'csvPipeline',
+        meaning: '<strong>Importing CSV data into SQLite</strong> is the automated process of reading rows from a <code>.csv</code> file using Python’s <code>csv</code> module and inserting them into an SQLite database table.',
+        purpose: 'Saves hours of manual data entry when you need to load hundreds or thousands of records into a database at once.',
+        working: 'Open the CSV file &rarr; skip the header row &rarr; connect to SQLite &rarr; create the table if needed &rarr; loop through CSV rows (or use <code>executemany()</code>) to run <code>INSERT INTO</code> &rarr; call <code>commit()</code> &rarr; close.',
+        use: 'Loading bulk student lists, product catalogs, or attendance logs into an SQLite database.',
+        syntax: `with open("students.csv", "r") as f:\n    reader = csv.reader(f)\n    next(reader)\n    cur.executemany("INSERT INTO students VALUES (?, ?, ?, ?)", reader)`,
+        code: `import csv, sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+cur.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY, name TEXT, course TEXT, marks INTEGER
+)""")
+
+with open("students.csv", "r", newline="") as f:
+    reader = csv.reader(f)
+    next(reader)  # Skip CSV header
+    cur.executemany("INSERT OR REPLACE INTO students VALUES (?, ?, ?, ?)", reader)
+
+conn.commit()
+print("CSV records imported into SQLite successfully!")
+conn.close()`,
+        explanation: [
+          '<code>CREATE TABLE IF NOT EXISTS</code> ensures the <code>students</code> table exists before inserting.',
+          '<code>next(reader)</code> skips the column heading line in <code>students.csv</code>.',
+          '<code>executemany()</code> inserts every remaining row from the CSV reader in one fast operation.',
+          '<code>INSERT OR REPLACE</code> avoids duplicate primary-key errors if you run the script twice.'
+        ],
+        output: `CSV records imported into SQLite successfully!`,
+        points: [
+          'The number of columns in the CSV must match the number of <code>?</code> placeholders in the SQL query.',
+          '<code>executemany()</code> is much faster than calling <code>execute()</code> inside a loop.',
+          'Don’t forget <code>conn.commit()</code> after importing!'
+        ]
+      },
+      {
+        id: 19, section: 'C', title: 'Exporting SQLite Data into CSV',
+        meaning: '<strong>Exporting SQLite data into CSV</strong> means fetching records from an SQLite table using a <code>SELECT</code> query and writing them—along with column headers—into a <code>.csv</code> file.',
+        purpose: 'Allows database records to be easily opened in Excel, shared via email, or analyzed in Pandas.',
+        working: 'Connect to SQLite &rarr; run <code>SELECT * FROM students</code> &rarr; call <code>fetchall()</code> &rarr; open a new CSV file in write mode &rarr; write the header row with <code>writerow()</code> &rarr; write all database rows with <code>writerows()</code>.',
+        use: 'Generating downloadable reports, exam mark sheets, and data backups in spreadsheet format.',
+        syntax: `cur.execute("SELECT * FROM students")\nrows = cur.fetchall()\nwriter.writerow(["id", "name", "course", "marks"])\nwriter.writerows(rows)`,
+        code: `import csv, sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+
+cur.execute("SELECT id, name, course, marks FROM students")
+rows = cur.fetchall()
+
+with open("exported_students.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["id", "name", "course", "marks"])  # Header
+    writer.writerows(rows)                             # Data rows
+
+conn.close()
+print("Exported", len(rows), "records to exported_students.csv!")`,
+        explanation: [
+          '<code>cur.fetchall()</code> retrieves all student rows as a list of tuples.',
+          '<code>writer.writerow([...])</code> writes the column headings as the first row of the CSV.',
+          '<code>writer.writerows(rows)</code> writes every student tuple as a comma-separated line.'
+        ],
+        output: `Exported 2 records to exported_students.csv!
+--- File Content ---
+id,name,course,marks
+1,Aarav,BCA,88
+2,Diya,BSc IT,92`,
+        points: [
+          'Always write the header row first so Excel users know what each column represents.',
+          'You can also get column names automatically using <code>[desc[0] for desc in cur.description]</code>.',
+          'Exporting does not modify the database, so <code>commit()</code> is not needed.'
+        ]
+      },
+      {
+        id: 20, section: 'C', title: 'Data Transformation',
+        meaning: '<strong>Data Transformation</strong> is the process of converting raw, messy, or unstructured data into a clean, consistent, and analysis-ready format.',
+        purpose: 'Real-world data almost always has problems—missing values, duplicate rows, inconsistent capitalization, or wrong data types. Without transformation, calculations and reports produce wrong results ("Garbage In, Garbage Out").',
+        working: 'Raw data passes through a structured pipeline: <strong>Extract</strong> (load raw CSV/DB) &rarr; <strong>Transform</strong> (clean, fix types, scale, aggregate, filter) &rarr; <strong>Load</strong> (save clean data for analysis or visualization).',
+        use: 'Essential in Data Science, Machine Learning, business dashboards, and cleaning university survey or exam datasets.',
+        syntax: `import pandas as pd\ndf = pd.read_csv("raw_data.csv")\n# Clean -> Convert -> Scale -> Filter -> Save`,
+        code: `import pandas as pd
+
+# Raw messy student data
+raw_data = {
+    "name": ["  aarav ", "DIYA"],
+    "marks": ["85", "92"]  # Stored as strings!
+}
+df = pd.DataFrame(raw_data)
+
+# Transform: clean spaces, Title Case names, convert marks to int
+df["name"] = df["name"].str.strip().str.title()
+df["marks"] = df["marks"].astype(int)
+
+print(df)`,
+        explanation: [
+          '<code>pd.DataFrame(raw_data)</code> creates a table-like structure in Pandas.',
+          '<code>.str.strip().str.title()</code> removes extra spaces and formats names cleanly (e.g., <code>Aarav</code>).',
+          '<code>.astype(int)</code> converts string marks into real integers so we can calculate averages.'
+        ],
+        output: `    name  marks
+0  Aarav     85
+1   Diya     92`,
+        points: [
+          'Data transformation is the "T" in <strong>ETL</strong> (Extract, Transform, Load).',
+          'Clean data leads to accurate analysis, charts, and Machine Learning models.',
+          'Python’s <strong>Pandas</strong> library is the most popular tool for data transformation.'
+        ]
+      },
+      {
+        id: 21, section: 'C', title: 'Techniques of Data Transformation',
+        meaning: '<strong>Techniques of Data Transformation</strong> are the specific operations—such as cleaning, handling missing values, removing duplicates, scaling, aggregating, and filtering—used to turn raw data into high-quality information.',
+        purpose: 'Each technique solves a specific real-world data problem so your final dataset is accurate, uniform, and ready for reporting or modeling.',
+        working: 'In Python, we use the <strong>Pandas</strong> library (<code>import pandas as pd</code>) to apply all 9 core transformation techniques cleanly in just a few lines of code.',
+        use: 'Used daily by data analysts, backend developers, and AI engineers before building reports or training models.',
+        syntax: `# Key Pandas Methods:\n# dropna(), fillna(), drop_duplicates(), astype(), groupby(), str.strip()`,
+        code: `# Master Overview: All 9 Techniques are demonstrated individually below!
+import pandas as pd
+print("Pandas version:", pd.__version__)`,
+        explanation: [
+          'Below are all <strong>9 required Data Transformation techniques</strong>, each with its own Meaning, Purpose, runnable Pandas example, Code Explanation, and Expected Output.'
+        ],
+        output: `Pandas version: 2.2.2`,
+        points: [
+          'Know all 9 techniques by name and their corresponding Pandas functions for 10-mark exam questions.',
+          'Remember the difference between <strong>Normalization</strong> (scales to 0–1) and <strong>Standardization</strong> (mean = 0, std = 1).',
+          'Always inspect data before and after transformation using <code>df.head()</code> and <code>df.info()</code>.'
+        ],
+        techniques: [
+          {
+            name: '1. Data Cleaning',
+            meaning: 'Fixing or removing inaccurate, corrupted, or badly formatted values (like extra spaces or unwanted symbols).',
+            purpose: 'Ensures every record is valid and consistent before analysis.',
+            code: `import pandas as pd
+df = pd.DataFrame({"name": ["  Aarav  ", "Diya!"], "fee": ["$500", "$600"]})
+df["name"] = df["name"].str.strip().str.replace("!", "", regex=False)
+df["fee"] = df["fee"].str.replace("$", "", regex=False).astype(int)
+print(df)`,
+            explanation: '<code>str.strip()</code> removes leading/trailing spaces; <code>str.replace()</code> removes unwanted symbols like <code>!</code> and <code>$</code>.',
+            output: `    name  fee
+0  Aarav  500
+1   Diya  600`
+          },
+          {
+            name: '2. Handling Missing Values',
+            meaning: 'Dealing with empty cells (shown as <code>NaN</code> or <code>None</code>) by either removing them (<code>dropna()</code>) or filling them with a sensible value like the mean (<code>fillna()</code>).',
+            purpose: 'Prevents errors or skewed calculations caused by blank entries.',
+            code: `import pandas as pd
+df = pd.DataFrame({"name": ["Aarav", "Diya", "Kabir"], "marks": [80, None, 90]})
+# Fill missing marks with the average marks (85.0)
+df["marks"] = df["marks"].fillna(df["marks"].mean())
+print(df)`,
+            explanation: '<code>df["marks"].mean()</code> calculates the average of existing marks (85.0), and <code>fillna()</code> replaces <code>None</code> with 85.0.',
+            output: `    name  marks
+0  Aarav   80.0
+1   Diya   85.0
+2  Kabir   90.0`
+          },
+          {
+            name: '3. Removing Duplicate Records',
+            meaning: 'Identifying and deleting repeated rows so each entity appears only once.',
+            purpose: 'Avoids double-counting students, sales, or votes.',
+            code: `import pandas as pd
+df = pd.DataFrame({"id": [1, 2, 2], "name": ["Aarav", "Diya", "Diya"]})
+clean_df = df.drop_duplicates()
+print(clean_df)`,
+            explanation: '<code>drop_duplicates()</code> scans all rows and removes the repeated record for Diya.',
+            output: `   id   name
+0   1  Aarav
+1   2   Diya`
+          },
+          {
+            name: '4. Data Type Conversion',
+            meaning: 'Changing a column from one data type to another (e.g., text string <code>"88"</code> to integer <code>88</code>).',
+            purpose: 'Enables mathematical operations and reduces memory usage.',
+            code: `import pandas as pd
+df = pd.DataFrame({"marks": ["75", "88", "91"]})
+df["marks"] = df["marks"].astype(int)
+print("Data type:", df["marks"].dtype, "| Total:", df["marks"].sum())`,
+            explanation: '<code>astype(int)</code> converts string values into integers so <code>sum()</code> adds them mathematically instead of joining text.',
+            output: `Data type: int64 | Total: 254`
+          },
+          {
+            name: '5. Data Normalization (Min-Max Scaling)',
+            meaning: 'Rescaling numeric values into a fixed range between <strong>0 and 1</strong> using the formula: <code>(x - min) / (max - min)</code>.',
+            purpose: 'Puts features with different scales (like Age 18–25 and Marks 0–100) on the same 0–1 scale.',
+            code: `import pandas as pd
+df = pd.DataFrame({"marks": [50, 75, 100]})
+df["normalized"] = (df["marks"] - df["marks"].min()) / (df["marks"].max() - df["marks"].min())
+print(df)`,
+            explanation: '50 becomes 0.0 (minimum), 100 becomes 1.0 (maximum), and 75 becomes 0.5.',
+            output: `   marks  normalized
+0     50         0.0
+1     75         0.5
+2    100         1.0`
+          },
+          {
+            name: '6. Data Standardization (Z-Score Scaling)',
+            meaning: 'Rescaling data so that it has a <strong>mean of 0</strong> and a <strong>standard deviation of 1</strong> using: <code>(x - mean) / std</code>.',
+            purpose: 'Widely used in statistics and Machine Learning algorithms that assume normally distributed data.',
+            code: `import pandas as pd
+df = pd.DataFrame({"marks": [60, 80, 100]})
+df["z_score"] = (df["marks"] - df["marks"].mean()) / df["marks"].std()
+print(df)`,
+            explanation: 'The mean is 80 (Z-score = 0.0); values below average are negative and values above average are positive.',
+            output: `   marks  z_score
+0     60     -1.0
+1     80      0.0
+2    100      1.0`
+          },
+          {
+            name: '7. Data Aggregation',
+            meaning: 'Grouping rows by a category and computing summary statistics like <code>mean()</code>, <code>sum()</code>, or <code>count()</code>.',
+            purpose: 'Turns detailed individual records into high-level summaries (e.g., average marks per course).',
+            code: `import pandas as pd
+df = pd.DataFrame({
+    "course": ["BCA", "BCA", "BSc IT"],
+    "marks": [80, 90, 86]
+})
+summary = df.groupby("course")["marks"].mean()
+print(summary)`,
+            explanation: '<code>groupby("course")</code> groups all BCA students together and calculates their average marks (85.0).',
+            output: `course
+BCA       85.0
+BSc IT    86.0
+Name: marks, dtype: float64`
+          },
+          {
+            name: '8. Data Formatting',
+            meaning: 'Standardizing the visual format of text or dates (e.g., Title Case names or <code>YYYY-MM-DD</code> dates).',
+            purpose: 'Makes reports readable and ensures consistent matching when searching or joining tables.',
+            code: `import pandas as pd
+df = pd.DataFrame({"name": ["aarav patel", "DIYA SHAH"], "date": ["07/12/2026", "08/12/2026"]})
+df["name"] = df["name"].str.title()
+df["date"] = pd.to_datetime(df["date"], dayfirst=True).dt.strftime("%Y-%m-%d")
+print(df)`,
+            explanation: '<code>str.title()</code> capitalizes each word; <code>pd.to_datetime()</code> + <code>strftime()</code> converts dates to standard ISO format.',
+            output: `          name        date
+0  Aarav Patel  2026-12-07
+1    Diya Shah  2026-12-08`
+          },
+          {
+            name: '9. Data Filtering',
+            meaning: 'Selecting only the rows that match a specific condition (boolean filtering).',
+            purpose: 'Helps focus on a specific subset of data, such as students who scored above 85 marks.',
+            code: `import pandas as pd
+df = pd.DataFrame({"name": ["Aarav", "Diya", "Kabir"], "marks": [88, 72, 95]})
+toppers = df[df["marks"] >= 85]
+print(toppers)`,
+            explanation: '<code>df["marks"] >= 85</code> creates a True/False mask and keeps only rows where the condition is True.',
+            output: `    name  marks
+0  Aarav     88
+2  Kabir     95`
+          }
+        ]
+      }
+    ];
+
+    /* ---------- 13-STEP CONNECTED SQLITE PRACTICAL DATA ---------- */
+    const SQLITE_STEPS = [
+      {
+        step: 1, title: 'Introduction and Setup',
+        desc: 'Import the built-in <code>sqlite3</code> module. Because SQLite is serverless (embedded directly inside Python), you do not need to install or start MySQL or any external database server.',
+        code: `# Step 1: Import sqlite3 (built-in to Python, no installation needed)
+import sqlite3
+
+print("sqlite3 module imported successfully!")
+print("SQLite Version:", sqlite3.sqlite_version)`,
+        output: `sqlite3 module imported successfully!
+SQLite Version: 3.45.1`
+      },
+      {
+        step: 2, title: 'Connect Python to SQLite',
+        desc: 'Use <code>sqlite3.connect("student_db.db")</code> to create a <strong>Connection object</strong>. If <code>student_db.db</code> does not exist yet, SQLite automatically creates it in your current folder.',
+        code: `# Step 2: Create or connect to the Student Management database file
+import sqlite3
+
+conn = sqlite3.connect("student_db.db")
+print("Connected to student_db.db successfully!")
+conn.close()`,
+        output: `Connected to student_db.db successfully!`
+      },
+      {
+        step: 3, title: 'Create a Database Table',
+        desc: 'Create a <strong>Cursor object</strong> using <code>conn.cursor()</code> and execute a <code>CREATE TABLE</code> SQL statement to define our <code>students</code> table with columns <code>id</code>, <code>name</code>, <code>course</code>, and <code>marks</code>.',
+        code: `# Step 3: Create the 'students' table
+import sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()  # Cursor object executes SQL commands
+
+cur.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    course TEXT NOT NULL,
+    marks INTEGER
+)
+""")
+
+conn.commit()
+print("Table 'students' created successfully!")
+conn.close()`,
+        output: `Table 'students' created successfully!`
+      },
+      {
+        step: 4, title: 'Insert Records',
+        desc: 'Use <code>INSERT INTO</code> with <code>?</code> placeholders (which protect against SQL injection and handle quotes safely) and call <code>conn.commit()</code> to permanently save the records.',
+        code: `# Step 4: Insert student records using '?' placeholders
+import sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+
+# Insert one record using execute()
+cur.execute(
+    "INSERT OR REPLACE INTO students (id, name, course, marks) VALUES (?, ?, ?, ?)",
+    (101, "Aarav", "BCA", 88)
+)
+cur.execute(
+    "INSERT OR REPLACE INTO students (id, name, course, marks) VALUES (?, ?, ?, ?)",
+    (102, "Diya", "BSc IT", 92)
+)
+
+conn.commit()  # Permanently save inserted rows
+print("2 student records inserted!")
+conn.close()`,
+        output: `2 student records inserted!`
+      },
+      {
+        step: 5, title: 'Display Records (SELECT, fetchall, fetchone)',
+        desc: 'Retrieve stored records using <code>SELECT * FROM students</code>. Use <code>fetchone()</code> to get one row at a time, or <code>fetchall()</code> to get all rows as a list of tuples.',
+        code: `# Step 5: Display student records
+import sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+
+cur.execute("SELECT * FROM students")
+all_students = cur.fetchall()  # Fetch all rows
+
+print("ID  | Name   | Course | Marks")
+print("-" * 32)
+for row in all_students:
+    print(f"{row[0]} | {row[1]:6} | {row[2]:6} | {row[3]}")
+
+conn.close()`,
+        output: `ID  | Name   | Course | Marks
+--------------------------------
+101 | Aarav  | BCA    | 88
+102 | Diya   | BSc IT | 92`
+      },
+      {
+        step: 6, title: 'Update Records',
+        desc: 'Modify an existing student’s marks or course using <code>UPDATE ... SET ... WHERE ...</code>. The <code>WHERE</code> clause ensures only the chosen student is updated.',
+        code: `# Step 6: Update Aarav's marks from 88 to 95
+import sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+
+cur.execute("UPDATE students SET marks = ? WHERE id = ?", (95, 101))
+conn.commit()
+
+# Verify the update
+cur.execute("SELECT * FROM students WHERE id = 101")
+print("Updated Record:", cur.fetchone())
+conn.close()`,
+        output: `Updated Record: (101, 'Aarav', 'BCA', 95)`
+      },
+      {
+        step: 7, title: 'Delete Records',
+        desc: 'Remove a specific record using <code>DELETE FROM students WHERE id = ?</code>. <strong>Warning:</strong> Never omit the <code>WHERE</code> clause, or SQLite will delete EVERY row in the table!',
+        code: `# Step 7: Delete student with ID 102
+import sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+
+cur.execute("DELETE FROM students WHERE id = ?", (102,))
+conn.commit()
+
+cur.execute("SELECT * FROM students")
+print("Remaining Records:", cur.fetchall())
+conn.close()`,
+        output: `Remaining Records: [(101, 'Aarav', 'BCA', 95)]`
+      },
+      {
+        step: 8, title: 'Other Important Operations (executemany, rollback, try-except)',
+        desc: 'Insert multiple students at once with <code>executemany()</code>, undo uncommitted changes with <code>rollback()</code>, and handle errors safely with <code>try-except</code>.',
+        code: `# Step 8: executemany(), rollback(), and try-except error handling
+import sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+
+try:
+    more_students = [
+        (102, "Diya", "BSc IT", 92),
+        (103, "Kabir", "BCA", 84),
+        (104, "Meera", "MCA", 91)
+    ]
+    cur.executemany("INSERT OR REPLACE INTO students VALUES (?, ?, ?, ?)", more_students)
+    conn.commit()
+    print("Batch insert successful!")
+except sqlite3.Error as e:
+    conn.rollback()  # Undo partial changes if an error occurs
+    print("Database error occurred:", e)
+finally:
+    conn.close()`,
+        output: `Batch insert successful!`
+      },
+      {
+        step: 9, title: 'Python DB-API 2.0 in Action',
+        desc: 'Notice how Steps 2–8 followed the official <strong>Python DB-API 2.0</strong> standard: <code>connect()</code> &rarr; <code>cursor()</code> &rarr; <code>execute()</code> / <code>executemany()</code> &rarr; <code>fetchone()</code> / <code>fetchall()</code> &rarr; <code>commit()</code> / <code>rollback()</code> &rarr; <code>close()</code>.',
+        code: `# Step 9: Checking DB-API 2.0 attributes on our Student DB connection
+import sqlite3
+
+print("DB-API Level:", sqlite3.apilevel)
+print("Param Style:", sqlite3.paramstyle)
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+cur.execute("SELECT COUNT(*) FROM students")
+print("Total students in DB:", cur.fetchone()[0])
+conn.close()`,
+        output: `DB-API Level: 2.0
+Param Style: qmark
+Total students in DB: 4`
+      },
+      {
+        step: 10, title: 'Database Backup (Connection.backup() & iterdump())',
+        desc: 'Create a full binary backup of <code>student_db.db</code> using <code>backup()</code>, and also create a readable SQL text dump using <code>iterdump()</code>.',
+        code: `# Step 10: Backup student_db.db using backup() and iterdump()
+import sqlite3
+
+src = sqlite3.connect("student_db.db")
+dst = sqlite3.connect("student_db_backup.db")
+
+# 1. Binary backup
+src.backup(dst)
+print("Binary backup saved to student_db_backup.db")
+
+# 2. SQL text dump using iterdump()
+with open("student_dump.sql", "w") as f:
+    for line in src.iterdump():
+        f.write(line + "\\n")
+print("SQL dump saved to student_dump.sql")
+
+dst.close()
+src.close()`,
+        output: `Binary backup saved to student_db_backup.db
+SQL dump saved to student_dump.sql`
+      },
+      {
+        step: 11, title: 'CSV File Handling (Create & Read students.csv)',
+        desc: 'Use Python’s <code>csv.writer()</code> to create a sample <code>students.csv</code> file and <code>csv.reader()</code> to read it back.',
+        code: `# Step 11: Write and read students.csv
+import csv
+
+sample_data = [
+    ["id", "name", "course", "marks"],
+    [105, "Rohan", "BCA", 79],
+    [106, "Sneha", "BSc IT", 94]
+]
+
+with open("students.csv", "w", newline="") as f:
+    csv.writer(f).writerows(sample_data)
+
+with open("students.csv", "r", newline="") as f:
+    for row in csv.reader(f):
+        print(row)`,
+        output: `['id', 'name', 'course', 'marks']
+['105', 'Rohan', 'BCA', '79']
+['106', 'Sneha', 'BSc IT', '94']`
+      },
+      {
+        step: 12, title: 'Import CSV Data into SQLite',
+        desc: 'Read <code>students.csv</code>, skip the header row, insert all records into our <code>students</code> table in <code>student_db.db</code>, commit, and display all imported records.',
+        code: `# Step 12: Import students.csv into student_db.db
+import csv, sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+
+with open("students.csv", "r", newline="") as f:
+    reader = csv.reader(f)
+    next(reader)  # Skip header row
+    cur.executemany("INSERT OR REPLACE INTO students VALUES (?, ?, ?, ?)", reader)
+
+conn.commit()
+cur.execute("SELECT * FROM students")
+for row in cur.fetchall():
+    print(row)
+conn.close()`,
+        output: `(101, 'Aarav', 'BCA', 95)
+(102, 'Diya', 'BSc IT', 92)
+(103, 'Kabir', 'BCA', 84)
+(104, 'Meera', 'MCA', 91)
+(105, 'Rohan', 'BCA', 79)
+(106, 'Sneha', 'BSc IT', 94)`
+      },
+      {
+        step: 13, title: 'Export SQLite Data into CSV',
+        desc: 'Query all 6 student records from <code>student_db.db</code> and export them—with column headings—into <code>exported_students.csv</code>.',
+        code: `# Step 13: Export all records from student_db.db to exported_students.csv
+import csv, sqlite3
+
+conn = sqlite3.connect("student_db.db")
+cur = conn.cursor()
+
+cur.execute("SELECT id, name, course, marks FROM students")
+rows = cur.fetchall()
+
+with open("exported_students.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["id", "name", "course", "marks"])
+    writer.writerows(rows)
+
+conn.close()
+print("Successfully exported", len(rows), "records to exported_students.csv!")`,
+        output: `Successfully exported 6 records to exported_students.csv!
+
+--- Content of exported_students.csv ---
+id,name,course,marks
+101,Aarav,BCA,95
+102,Diya,BSc IT,92
+103,Kabir,BCA,84
+104,Meera,MCA,91
+105,Rohan,BCA,79
+106,Sneha,BSc IT,94`
+      }
+    ];
+
+    /* ---------- RENDER FUNCTIONS ---------- */
+    function renderCodeBlock(code, output) {
+      let html = `
+        <div class="code-wrapper relative my-3">
+          <div class="flex items-center justify-between bg-[#2A332E] text-cream-card/90 text-xs px-3.5 py-2 rounded-t-xl border-b border-white/10">
+            <span class="font-mono font-semibold">Python</span>
+            <button onclick="copyCodeBlock(this)" class="copy-btn no-print bg-sage hover:bg-sage-light text-cream-soft px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer">
+              Copy Code
+            </button>
+          </div>
+          <pre class="code-box !rounded-t-none"><code>${escapeHTML(code)}</code></pre>
+        </div>
+      `;
+      if (output) {
+        html += `
+          <div class="mt-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage-dark mb-1">Expected Output</div>
+            <pre class="output-box">${escapeHTML(output)}</pre>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function renderTopicCard(t) {
+      const diagramHTML = t.diagram ? DIAGRAMS[t.diagram] : '';
+      const extraHTML = t.extraHTML || '';
+
+      let techniquesHTML = '';
+      if (t.techniques) {
+        techniquesHTML = `
+          <div class="mt-5 space-y-4">
+            <h4 class="text-lg font-extrabold text-sage-dark border-b border-petal-border pb-2">All 9 Data Transformation Techniques (with Pandas Examples)</h4>
+            ${t.techniques.map(tech => `
+              <div class="p-4 rounded-xl bg-cream-soft border border-petal-border">
+                <h5 class="font-bold text-sage-dark text-base">${tech.name}</h5>
+                <p class="text-sm mt-1"><strong>Meaning:</strong> ${tech.meaning}</p>
+                <p class="text-sm mt-1"><strong>Purpose:</strong> ${tech.purpose}</p>
+                ${renderCodeBlock(tech.code, tech.output)}
+                <p class="text-sm mt-2 text-ink-muted"><strong>Code Explanation:</strong> ${tech.explanation}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <article id="topic-${t.id}" data-search="${(t.title + ' ' + t.meaning).toLowerCase()}" class="topic-card bg-cream-card border border-petal-border rounded-2xl shadow-sm overflow-hidden">
+          <!-- Topic Header -->
+          <div class="p-5 sm:p-6 bg-cream-soft border-b border-petal-border flex flex-wrap items-center justify-between gap-3 cursor-pointer" onclick="toggleAccordion('topic-body-${t.id}', this)">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-sage text-cream-soft font-extrabold text-sm flex items-center justify-center shrink-0">${t.id}</span>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-sage">Section ${t.section} • Topic ${t.id} of 21</div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-sage-dark">${t.title}</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 no-print" onclick="event.stopPropagation()">
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-ink-muted cursor-pointer select-none bg-petal-bg/60 px-2.5 py-1.5 rounded-lg">
+                <input type="checkbox" class="progress-check accent-sage w-4 h-4 rounded" data-topic="${t.id}" onchange="saveProgress()" />
+                Done
+              </label>
+              <button onclick="toggleAccordion('topic-body-${t.id}')" class="p-2 rounded-lg bg-sage-tint text-sage-dark hover:bg-sage hover:text-cream-soft transition text-xs font-bold">
+                Toggle
+              </button>
+            </div>
+          </div>
+
+          <!-- Topic Body (9 Required Subsections) -->
+          <div id="topic-body-${t.id}" class="accordion-content open p-5 sm:p-6 space-y-4 text-sm sm:text-base leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-cream-soft border border-petal-border">
+                <h4 class="font-bold text-sage-dark text-sm uppercase tracking-wide mb-1">1. Meaning</h4>
+                <p>${t.meaning}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-cream-soft border border-petal-border">
+                <h4 class="font-bold text-sage-dark text-sm uppercase tracking-wide mb-1">2. Purpose</h4>
+                <p>${t.purpose}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-cream-soft border border-petal-border">
+                <h4 class="font-bold text-sage-dark text-sm uppercase tracking-wide mb-1">3. Working</h4>
+                <p>${t.working}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-cream-soft border border-petal-border">
+                <h4 class="font-bold text-sage-dark text-sm uppercase tracking-wide mb-1">4. Real-World Use</h4>
+                <p>${t.use}</p>
+              </div>
+            </div>
+
+            ${diagramHTML}
+            ${extraHTML}
+
+            <!-- 5. Syntax -->
+            <div class="p-4 rounded-xl bg-cream-soft border border-petal-border">
+              <h4 class="font-bold text-sage-dark text-sm uppercase tracking-wide mb-1.5">5. Important Syntax</h4>
+              <pre class="bg-petal-bg/50 text-ink font-mono text-xs sm:text-sm p-3 rounded-lg overflow-x-auto">${escapeHTML(t.syntax)}</pre>
+            </div>
+
+            <!-- 6, 7, 8. Simple Example, Explanation & Output -->
+            <div class="p-4 rounded-xl bg-cream-soft border border-petal-border">
+              <h4 class="font-bold text-sage-dark text-sm uppercase tracking-wide mb-1">6. Simple Example &amp; 8. Expected Output</h4>
+              ${renderCodeBlock(t.code, t.output)}
+              <h4 class="font-bold text-sage-dark text-sm uppercase tracking-wide mt-4 mb-1.5">7. Step-by-Step Code Explanation</h4>
+              <ul class="list-disc pl-5 space-y-1 text-sm text-ink">
+                ${t.explanation.map(line => `<li>${line}</li>`).join('')}
+              </ul>
+            </div>
+
+            ${techniquesHTML}
+
+            <!-- 9. Important Exam Points -->
+            <div class="p-4 rounded-xl bg-sage-tint border border-sage/30">
+              <h4 class="font-bold text-sage-dark text-sm uppercase tracking-wide mb-1.5">9. Important Points to Remember for Exams</h4>
+              <ul class="list-disc pl-5 space-y-1 text-sm text-ink">
+                ${t.points.map(p => `<li>${p}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSQLiteSteps() {
+      const container = document.getElementById('sqlite-steps-container');
+      container.innerHTML = SQLITE_STEPS.map(s => `
+        <div class="section-card bg-cream-card border border-petal-border rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-3 py-1 rounded-lg bg-sage text-cream-soft font-extrabold text-xs">Step ${s.step}</span>
+            <h3 class="text-lg font-extrabold text-sage-dark">${s.title}</h3>
+          </div>
+          <p class="text-sm sm:text-base text-ink mb-3">${s.desc}</p>
+          ${renderCodeBlock(s.code, s.output)}
+        </div>
+      `).join('');
+    }
+
+    function renderTkinterPractical() {
+      const tkinterCode = `# Student Management System Using Python Tkinter and SQLite (CRUD)
+# Beginner-friendly, function-based code for University Practical Exams
+
+import tkinter as tk
+from tkinter import messagebox
+import sqlite3
+
+# 1. Initialize Database and Create Table
+def init_db():
+    conn = sqlite3.connect("student_db.db")
+    cur = conn.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS students (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            course TEXT NOT NULL,
+            marks INTEGER
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+# 2. CREATE: Insert a new student record
+def insert_student():
+    sid = entry_id.get()
+    name = entry_name.get()
+    course = entry_course.get()
+    marks = entry_marks.get()
+
+    if sid == "" or name == "" or course == "" or marks == "":
+        messagebox.showerror("Input Error", "All fields are required!")
+        return
+
+    try:
+        conn = sqlite3.connect("student_db.db")
+        cur = conn.cursor()
+        cur.execute(
+            "INSERT INTO students (id, name, course, marks) VALUES (?, ?, ?, ?)",
+            (int(sid), name, course, int(marks))
+        )
+        conn.commit()
+        conn.close()
+        messagebox.showinfo("Success", "Student record inserted!")
+        clear_fields()
+        view_students()
+    except sqlite3.IntegrityError:
+        messagebox.showerror("Error", "Student ID already exists!")
+    except ValueError:
+        messagebox.showerror("Error", "ID and Marks must be numbers!")
+
+# 3. READ: Display all student records in the Listbox
+def view_students():
+    listbox.delete(0, tk.END)  # Clear old items
+    conn = sqlite3.connect("student_db.db")
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM students")
+    rows = cur.fetchall()
+    conn.close()
+
+    for row in rows:
+        listbox.insert(tk.END, f"ID: {row[0]} | Name: {row[1]} | Course: {row[2]} | Marks: {row[3]}")
+
+# 4. UPDATE: Modify an existing student's details by ID
+def update_student():
+    sid = entry_id.get()
+    name = entry_name.get()
+    course = entry_course.get()
+    marks = entry_marks.get()
+
+    if sid == "":
+        messagebox.showerror("Error", "Enter Student ID to update!")
+        return
+
+    conn = sqlite3.connect("student_db.db")
+    cur = conn.cursor()
+    cur.execute(
+        "UPDATE students SET name = ?, course = ?, marks = ? WHERE id = ?",
+        (name, course, int(marks), int(sid))
+    )
+    conn.commit()
+    conn.close()
+    messagebox.showinfo("Success", "Student record updated!")
+    view_students()
+
+# 5. DELETE: Remove a student record by ID
+def delete_student():
+    sid = entry_id.get()
+    if sid == "":
+        messagebox.showerror("Error", "Enter Student ID to delete!")
+        return
+
+    conn = sqlite3.connect("student_db.db")
+    cur = conn.cursor()
+    cur.execute("DELETE FROM students WHERE id = ?", (int(sid),))
+    conn.commit()
+    conn.close()
+    messagebox.showinfo("Success", "Student record deleted!")
+    clear_fields()
+    view_students()
+
+# 6. CLEAR: Empty all Entry boxes
+def clear_fields():
+    entry_id.delete(0, tk.END)
+    entry_name.delete(0, tk.END)
+    entry_course.delete(0, tk.END)
+    entry_marks.delete(0, tk.END)
+
+# ---------------- GUI WINDOW SETUP ----------------
+init_db()
+root = tk.Tk()
+root.title("Student Management System - Tkinter & SQLite")
+root.geometry("560x480")
+root.configure(bg="#FAF6F0")
+
+# Heading
+tk.Label(root, text="Student Management System", font=("Arial", 16, "bold"),
+         bg="#FAF6F0", fg="#3B5543").pack(pady=10)
+
+# Form Frame
+frame = tk.Frame(root, bg="#FAF6F0")
+frame.pack(pady=5)
+
+tk.Label(frame, text="Student ID:", bg="#FAF6F0").grid(row=0, column=0, padx=8, pady=5, sticky="e")
+entry_id = tk.Entry(frame, width=30)
+entry_id.grid(row=0, column=1, pady=5)
+
+tk.Label(frame, text="Student Name:", bg="#FAF6F0").grid(row=1, column=0, padx=8, pady=5, sticky="e")
+entry_name = tk.Entry(frame, width=30)
+entry_name.grid(row=1, column=1, pady=5)
+
+tk.Label(frame, text="Course:", bg="#FAF6F0").grid(row=2, column=0, padx=8, pady=5, sticky="e")
+entry_course = tk.Entry(frame, width=30)
+entry_course.grid(row=2, column=1, pady=5)
+
+tk.Label(frame, text="Marks:", bg="#FAF6F0").grid(row=3, column=0, padx=8, pady=5, sticky="e")
+entry_marks = tk.Entry(frame, width=30)
+entry_marks.grid(row=3, column=1, pady=5)
+
+# Buttons Frame
+btn_frame = tk.Frame(root, bg="#FAF6F0")
+btn_frame.pack(pady=12)
+
+tk.Button(btn_frame, text="Insert", width=10, bg="#4E6E58", fg="white", command=insert_student).grid(row=0, column=0, padx=4)
+tk.Button(btn_frame, text="Display", width=10, bg="#6B8E73", fg="white", command=view_students).grid(row=0, column=1, padx=4)
+tk.Button(btn_frame, text="Update", width=10, bg="#4E6E58", fg="white", command=update_student).grid(row=0, column=2, padx=4)
+tk.Button(btn_frame, text="Delete", width=10, bg="#8C4A3E", fg="white", command=delete_student).grid(row=0, column=3, padx=4)
+tk.Button(btn_frame, text="Clear", width=10, bg="#DFCBB5", fg="black", command=clear_fields).grid(row=0, column=4, padx=4)
+
+# Listbox to Display Records
+listbox = tk.Listbox(root, width=72, height=10)
+listbox.pack(pady=10)
+
+view_students()   # Load existing records on startup
+root.mainloop()   # Keep the window running`;
+
+      document.getElementById('tkinter-container').innerHTML = `
+        <div class="section-card bg-cream-card border border-petal-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          ${DIAGRAMS.tkinterCrud}
+          <div>
+            <h3 class="text-lg font-extrabold text-sage-dark mb-2">How Tkinter Connects to SQLite</h3>
+            <p class="text-sm sm:text-base">
+              Tkinter handles the <strong>front-end user interface</strong> (Labels, Entry boxes, Buttons, and Listbox), while <code>sqlite3</code> handles the <strong>back-end database</strong> (<code>student_db.db</code>). Every Tkinter button has a <code>command=function_name</code> parameter. When you click a button, Tkinter calls that Python function, which reads values from the Entry boxes using <code>.get()</code>, runs an SQL query on SQLite, commits the change, and refreshes the Listbox.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-sage-dark mb-1">Complete Runnable Program (<code>student_gui.py</code>)</h3>
+            ${renderCodeBlock(tkinterCode, 'Opens a desktop window titled "Student Management System - Tkinter & SQLite" with 4 input fields, 5 CRUD buttons, and a live Listbox displaying all saved students.')}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-cream-soft border border-petal-border">
+              <h4 class="font-bold text-sage-dark mb-2">Step-by-Step Button Mapping</h4>
+              <ul class="list-disc pl-5 text-sm space-y-1">
+                <li><strong>Insert</strong> &rarr; calls <code>insert_student()</code> (runs <code>INSERT INTO</code>).</li>
+                <li><strong>Display</strong> &rarr; calls <code>view_students()</code> (runs <code>SELECT *</code> and fills Listbox).</li>
+                <li><strong>Update</strong> &rarr; calls <code>update_student()</code> (runs <code>UPDATE ... WHERE id=?</code>).</li>
+                <li><strong>Delete</strong> &rarr; calls <code>delete_student()</code> (runs <code>DELETE FROM ... WHERE id=?</code>).</li>
+                <li><strong>Clear</strong> &rarr; calls <code>clear_fields()</code> (empties all 4 Entry boxes).</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-sage-tint border border-sage/30">
+              <h4 class="font-bold text-sage-dark mb-2">How to Run This Application</h4>
+              <ol class="list-decimal pl-5 text-sm space-y-1">
+                <li>Open Python IDLE or VS Code.</li>
+                <li>Click <strong>Copy Code</strong> above and save it as <code>student_gui.py</code>.</li>
+                <li>Run the file (Press <strong>F5</strong> in IDLE or run <code>python student_gui.py</code> in terminal).</li>
+                <li>Type a Student ID, Name, Course, and Marks, then click <strong>Insert</strong>!</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamPrep() {
+      const container = document.getElementById('exam-prep-container');
+      container.innerHTML = `
+        <!-- 1. Important Definitions (All 21 Topics) -->
+        <div class="section-card bg-cream-card border border-petal-border rounded-2xl p-5 sm:p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-sage-dark mb-3">1. Important Definitions (All 21 Topics)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            ${TOPICS.map(t => `
+              <div class="p-3 rounded-xl bg-cream-soft border border-petal-border">
+                <span class="font-bold text-sage-dark">${t.id}. ${t.title}:</span>
+                <span class="text-ink">${t.meaning}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 2. Important Differences -->
+        <div class="section-card bg-cream-card border border-petal-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-xl font-extrabold text-sage-dark">2. Important Differences for Theory Exams</h3>
+          <div class="overflow-x-auto rounded-xl border border-petal-border">
+            <table class="w-full text-sm text-left bg-cream-soft">
+              <thead class="bg-sage text-cream-soft">
+                <tr><th class="p-3">Concept A</th><th class="p-3">Concept B</th><th class="p-3">Key Difference</th></tr>
+              </thead>
+              <tbody class="divide-y divide-petal-border">
+                <tr><td class="p-3 font-bold">Module</td><td class="p-3 font-bold">Package</td><td class="p-3">A module is a single <code>.py</code> file; a package is a folder containing multiple modules and an <code>__init__.py</code> file.</td></tr>
+                <tr><td class="p-3 font-bold">Local Scope</td><td class="p-3 font-bold">Global Scope</td><td class="p-3">Local variables exist only inside a function; Global variables are defined at the top level and readable everywhere.</td></tr>
+                <tr><td class="p-3 font-bold">SQLite</td><td class="p-3 font-bold">MySQL</td><td class="p-3">SQLite is serverless and stores data in one file; MySQL requires a separate database server.</td></tr>
+                <tr><td class="p-3 font-bold">fetchone()</td><td class="p-3 font-bold">fetchall()</td><td class="p-3"><code>fetchone()</code> returns only the next single row (tuple); <code>fetchall()</code> returns all remaining rows as a list of tuples.</td></tr>
+                <tr><td class="p-3 font-bold">execute()</td><td class="p-3 font-bold">executemany()</td><td class="p-3"><code>execute()</code> runs one SQL query with one set of parameters; <code>executemany()</code> runs the same query for many rows at once.</td></tr>
+                <tr><td class="p-3 font-bold">commit()</td><td class="p-3 font-bold">rollback()</td><td class="p-3"><code>commit()</code> permanently saves database changes; <code>rollback()</code> cancels uncommitted changes.</td></tr>
+                <tr><td class="p-3 font-bold">Normalization</td><td class="p-3 font-bold">Standardization</td><td class="p-3">Normalization scales values into [0, 1]; Standardization rescales data to mean = 0 and standard deviation = 1.</td></tr>
+                <tr><td class="p-3 font-bold">csv.reader()</td><td class="p-3 font-bold">csv.writer()</td><td class="p-3"><code>csv.reader()</code> reads CSV rows into Python lists; <code>csv.writer()</code> writes Python lists into a CSV file.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Syntax & Functions Quick Reference -->
+        <div class="section-card bg-cream-card border border-petal-border rounded-2xl p-5 sm:p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-sage-dark mb-3">3. Important Syntax &amp; Functions Quick Reference</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm font-mono">
+            <div class="p-3 rounded-xl bg-cream-soft border border-petal-border">
+              <div class="font-sans font-bold text-sage-dark mb-1">Modules &amp; Scope</div>
+              <div>import mod as m</div>
+              <div>from pkg import mod</div>
+              <div>sys.path.append(dir)</div>
+              <div>global x / nonlocal y</div>
+            </div>
+            <div class="p-3 rounded-xl bg-cream-soft border border-petal-border">
+              <div class="font-sans font-bold text-sage-dark mb-1">SQLite &amp; DB-API 2.0</div>
+              <div>sqlite3.connect("db.db")</div>
+              <div>cur = conn.cursor()</div>
+              <div>cur.execute(sql, tuple)</div>
+              <div>conn.commit() / close()</div>
+            </div>
+            <div class="p-3 rounded-xl bg-cream-soft border border-petal-border">
+              <div class="font-sans font-bold text-sage-dark mb-1">CSV &amp; Pandas</div>
+              <div>csv.reader(f) / writer(f)</div>
+              <div>df.fillna() / dropna()</div>
+              <div>df.drop_duplicates()</div>
+              <div>df.groupby("col").mean()</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4, 5, 6. Theory, 5/10-Mark, and Practical Questions -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="section-card bg-cream-card border border-petal-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-sage text-cream-soft">THEORY EXAM</span>
+            <h3 class="text-xl font-extrabold text-sage-dark">4 &amp; 5. Expected Theory, 5-Mark &amp; 10-Mark Questions</h3>
+            <div>
+              <h4 class="font-bold text-sage-dark text-sm mb-1">5-Mark Questions (Short/Medium):</h4>
+              <ol class="list-decimal pl-5 text-sm space-y-1">
+                <li>Explain Python Modules and different ways to import them with examples.</li>
+                <li>Differentiate between PATH and PYTHONPATH.</li>
+                <li>Explain the LEGB rule with a neat diagram and example.</li>
+                <li>What is the role of <code>__init__.py</code> in a Python package?</li>
+                <li>List and explain five key features of SQLite.</li>
+                <li>Explain <code>csv.reader()</code> and <code>csv.writer()</code> with a small program.</li>
+              </ol>
+            </div>
+            <div>
+              <h4 class="font-bold text-sage-dark text-sm mb-1">10-Mark Questions (Long / Essay):</h4>
+              <ol class="list-decimal pl-5 text-sm space-y-1">
+                <li>Explain Python DB-API 2.0 in detail. Describe Connection and Cursor objects with a complete SQLite CRUD program.</li>
+                <li>Explain how to import CSV data into SQLite and export SQLite data back into CSV with complete Python code.</li>
+                <li>What is Data Transformation? Explain any six techniques of data transformation with Pandas examples.</li>
+                <li>Explain Namespaces and Scope of Variables in Python with <code>global</code> and <code>nonlocal</code> examples.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="section-card bg-cream-card border border-petal-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-sage-dark text-cream-soft">PRACTICAL EXAM</span>
+            <h3 class="text-xl font-extrabold text-sage-dark">6. Practical Examination Questions</h3>
+            <ol class="list-decimal pl-5 text-sm space-y-2">
+              <li>Create a user-defined module <code>math_ops.py</code> with 4 functions and import it into <code>main.py</code>.</li>
+              <li>Write a Python program to create a <code>students</code> table in SQLite, insert 5 records, update 1 record, delete 1 record, and display remaining rows.</li>
+              <li>Write a Python program to back up an SQLite database using <code>Connection.backup()</code>.</li>
+              <li>Write a Python program to read <code>students.csv</code> and insert all rows into an SQLite table.</li>
+              <li>Write a Pandas program to clean a dataset by filling missing values, removing duplicates, and filtering rows with marks &ge; 80.</li>
+              <li>Build a Tkinter + SQLite Student Management System supporting Insert, Display, Update, and Delete operations.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 7. Viva Questions -->
+        <div class="section-card bg-cream-card border border-petal-border rounded-2xl p-5 sm:p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-sage-dark mb-3">7. Viva Questions with Simple Answers</h3>
+          <div class="space-y-2.5 text-sm">
+            ${[
+              ['What is the full form of LEGB?', 'Local, Enclosing, Global, Built-in.'],
+              ['Why is SQLite called serverless?', 'Because it runs directly inside your Python application and stores data in a single file without needing a separate server process.'],
+              ['What happens if you forget conn.commit() after INSERT?', 'The inserted data is not saved permanently to the database file and will disappear when the connection closes.'],
+              ['Why do we use ? placeholders in SQLite queries?', 'To safely pass Python variables into SQL queries and prevent SQL Injection attacks.'],
+              ['What is the purpose of newline="" when opening a CSV file?', 'It prevents Python from writing extra blank lines between rows on Windows systems.'],
+              ['What is the difference between dropna() and fillna() in Pandas?', 'dropna() deletes rows with missing values; fillna() replaces missing values with a chosen value like the mean.']
+            ].map((qa, i) => `
+              <details class="p-3.5 rounded-xl bg-cream-soft border border-petal-border cursor-pointer">
+                <summary class="font-bold text-sage-dark">Q${i+1}: ${qa[0]}</summary>
+                <p class="mt-2 text-ink"><strong>Answer:</strong> ${qa[1]}</p>
+              </details>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 8. Common Programming Mistakes -->
+        <div class="section-card bg-cream-card border border-petal-border rounded-2xl p-5 sm:p-6 shadow-sm">
+          <h3 class="text-xl font-extrabold text-sage-dark mb-3">8. Common Programming Mistakes &amp; Solutions</h3>
+          <div class="overflow-x-auto rounded-xl border border-petal-border">
+            <table class="w-full text-sm text-left bg-cream-soft">
+              <thead class="bg-sage-dark text-cream-soft">
+                <tr><th class="p-3">Common Mistake</th><th class="p-3">Why It Fails</th><th class="p-3">Correct Solution</th></tr>
+              </thead>
+              <tbody class="divide-y divide-petal-border">
+                <tr><td class="p-3 font-semibold">Forgetting <code>conn.commit()</code></td><td class="p-3">INSERT/UPDATE/DELETE changes vanish after closing.</td><td class="p-3">Always call <code>conn.commit()</code> after modifying data.</td></tr>
+                <tr><td class="p-3 font-semibold">Missing <code>WHERE</code> in UPDATE/DELETE</td><td class="p-3">Updates or deletes EVERY row in the table!</td><td class="p-3">Always specify <code>WHERE id = ?</code>.</td></tr>
+                <tr><td class="p-3 font-semibold">Passing single value without comma: <code>(101)</code></td><td class="p-3">Python treats <code>(101)</code> as an int, not a tuple.</td><td class="p-3">Add a trailing comma: <code>(101,)</code>.</td></tr>
+                <tr><td class="p-3 font-semibold">Not skipping CSV header during SQLite import</td><td class="p-3">Inserts column names as a fake student row.</td><td class="p-3">Call <code>next(reader)</code> before inserting rows.</td></tr>
+                <tr><td class="p-3 font-semibold">Naming your file <code>sqlite3.py</code> or <code>csv.py</code></td><td class="p-3">Shadows Python’s built-in module (circular import error).</td><td class="p-3">Use unique names like <code>my_sqlite_app.py</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- SIDEBAR, SEARCH, ACCORDION & PROGRESS ---------- */
+    function buildSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      const sections = [
+        { key: 'A', label: 'Section A: Modules & Packages' },
+        { key: 'B', label: 'Section B: SQLite & DB-API' },
+        { key: 'C', label: 'Section C: CSV & Transformation' }
+      ];
+
+      let html = sections.map(sec => `
+        <div class="sidebar-group">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sage mb-1.5 px-2">${sec.label}</div>
+          <ul class="space-y-0.5">
+            ${TOPICS.filter(t => t.section === sec.key).map(t => `
+              <li>
+                <a href="#topic-${t.id}" data-nav-text="${t.title.toLowerCase()}" onclick="closeMobileSidebar()"
+                   class="sidebar-link flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-ink hover:bg-sage-tint hover:text-sage-dark transition">
+                  <span class="text-xs font-bold text-sage w-5">${t.id}.</span>
+                  <span class="truncate">${t.title}</span>
+                </a>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      html += `
+        <div class="pt-2 border-t border-petal-border">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sage mb-1.5 px-2">Practicals &amp; Exams</div>
+          <ul class="space-y-1">
+            <li><a href="#sqlite-practical" onclick="closeMobileSidebar()" class="block px-2.5 py-1.5 rounded-lg font-semibold text-sage-dark bg-sage-tint hover:bg-sage hover:text-cream-soft transition">13-Step SQLite Project</a></li>
+            <li><a href="#tkinter-practical" onclick="closeMobileSidebar()" class="block px-2.5 py-1.5 rounded-lg font-semibold text-sage-dark bg-sage-tint hover:bg-sage hover:text-cream-soft transition">Tkinter + SQLite CRUD</a></li>
+            <li><a href="#exam-prep" onclick="closeMobileSidebar()" class="block px-2.5 py-1.5 rounded-lg font-semibold text-sage-dark bg-sage-tint hover:bg-sage hover:text-cream-soft transition">Exam Preparation Hub</a></li>
+          </ul>
+        </div>
+      `;
+      nav.innerHTML = html;
+    }
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    function saveProgress() {
+      const checks = document.querySelectorAll('.progress-check');
+      const done = [];
+      checks.forEach(cb => { if (cb.checked) done.push(cb.dataset.topic); });
+      localStorage.setItem('py_unit3_progress', JSON.stringify(done));
+      updateProgressUI(done.length);
+    }
+
+    function loadProgress() {
+      const saved = JSON.parse(localStorage.getItem('py_unit3_progress') || '[]');
+      document.querySelectorAll('.progress-check').forEach(cb => {
+        if (saved.includes(cb.dataset.topic)) cb.checked = true;
+      });
+      updateProgressUI(saved.length);
+    }
+
+    function updateProgressUI(count) {
+      const pct = Math.round((count / TOPICS.length) * 100);
+      document.getElementById('progress-text').textContent = `${count} / ${TOPICS.length} Completed`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    /* ---------- INITIALIZE APP ---------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render all 21 topics into Sections A, B, C
+      document.getElementById('section-a-topics').innerHTML = TOPICS.filter(t => t.section === 'A').map(renderTopicCard).join('');
+      document.getElementById('section-b-topics').innerHTML = TOPICS.filter(t => t.section === 'B').map(renderTopicCard).join('');
+      document.getElementById('section-c-topics').innerHTML = TOPICS.filter(t => t.section === 'C').map(renderTopicCard).join('');
+
+      renderSQLiteSteps();
+      renderTkinterPractical();
+      renderExamPrep();
+      buildSidebar();
+      loadProgress();
+
+      // Mobile Sidebar Toggle
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebar-backdrop').addEventListener('click', closeMobileSidebar);
+
+      // Expand / Collapse All
+      document.getElementById('expand-all-btn').addEventListener('click', () => {
+        document.querySelectorAll('.accordion-content').forEach(el => el.classList.add('open'));
+      });
+      document.getElementById('collapse-all-btn').addEventListener('click', () => {
+        document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('open'));
+      });
+
+      // Live Search Filter
+      document.getElementById('topic-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+          const match = link.dataset.navText.includes(q);
+          link.parentElement.style.display = match ? '' : 'none';
+        });
+        document.querySelectorAll('.topic-card').forEach(card => {
+          const match = card.dataset.search.includes(q);
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
