@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Python External Exam — Complete Interactive Learning Guide | Kachchh University</title>
+  <style>
+    /* =========================================================
+       DESIGN SYSTEM & THEME TOKENS (Sage Green + Pastel Brown)
+       ========================================================= */
+    :root {
+      --primary: #5F7A61;
+      --primary-dark: #4A634C;
+      --primary-light: #EBF1EB;
+      --secondary: #B89B82;
+      --secondary-dark: #9A7B60;
+      --secondary-light: #F7F2ED;
+      --bg-main: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2EFE9;
+      --text-main: #232724;
+      --text-muted: #525954;
+      --border: #E2DDD5;
+      --code-bg: #1E2220;
+      --code-text: #E8F0EA;
+      --code-header: #2A302D;
+      --shadow-sm: 0 2px 6px rgba(35, 39, 36, 0.05);
+      --shadow-md: 0 6px 18px rgba(35, 39, 36, 0.08);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --sidebar-w: 280px;
+      --header-h: 68px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 15.5px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    code {
+      font-family: "Fira Code", Consolas, "Courier New", monospace;
+      background: var(--bg-subtle);
+      color: var(--primary-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    /* =========================================================
+       STICKY TOP HEADER
+       ========================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 480px;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 34px 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(95, 122, 97, 0.15);
+      background: #fff;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-light); }
+
+    .btn-secondary {
+      background: var(--secondary-light);
+      color: var(--secondary-dark);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover { background: #EFE6DD; }
+
+    /* =========================================================
+       LAYOUT: SIDEBAR + MAIN CONTENT
+       ========================================================= */
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 18px 12px 40px;
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-group-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 16px 10px 6px;
+    }
+    .nav-group-label:first-child { margin-top: 2px; }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.18s;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .nav-item.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .nav-item-title {
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 12px;
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+    .badge-core { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #C8D9C9; }
+    .badge-assign1 { background: #EDF3F7; color: #365B6D; border: 1px solid #C5DAE6; }
+    .badge-assign2 { background: var(--secondary-light); color: var(--secondary-dark); border: 1px solid #E0CEBD; }
+    .badge-supp { background: #FBF3E4; color: #8A5A19; border: 1px solid #E8D0A7; }
+    .badge-exam { background: #F4ECEE; color: #7A3B48; border: 1px solid #DFC4CA; }
+
+    .main-content {
+      flex: 1;
+      padding: 28px 34px 70px;
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .section-view { display: none; animation: fadeIn 0.25s ease; }
+    .section-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       CARDS, BANNERS, TOC PILLS, CALLOUTS
+       ========================================================= */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 28px 30px;
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-banner h1 { color: #fff; font-size: 1.8rem; margin-bottom: 8px; }
+    .hero-banner p { color: #EEF4EE; max-width: 780px; font-size: 0.98rem; }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .section-header h1 { font-size: 1.7rem; color: var(--primary-dark); }
+    .section-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .toc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .toc-pill {
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 16px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .toc-pill:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+
+    .callout {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      margin: 16px 0;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+    }
+    .callout-warn {
+      border-left-color: var(--secondary-dark);
+      background: var(--secondary-light);
+    }
+    .callout-supp {
+      border-left-color: #C28127;
+      background: #FDF6E9;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    /* =========================================================
+       ACCORDIONS / COLLAPSIBLE TOPICS
+       ========================================================= */
+    .accordion-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accordion-header {
+      width: 100%;
+      background: var(--bg-card);
+      border: none;
+      padding: 15px 20px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      transition: background 0.15s;
+    }
+    .accordion-header:hover { background: var(--bg-main); }
+    .accordion-item.open .accordion-header {
+      background: var(--primary-light);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .acc-icon {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+      color: var(--primary-dark);
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+    .accordion-item.open .acc-icon { transform: rotate(180deg); }
+
+    .accordion-body {
+      display: none;
+      padding: 20px;
+    }
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* =========================================================
+       CODE BLOCKS (Dark Charcoal Slate + Copy Button)
+       ========================================================= */
+    .code-block {
+      background: var(--code-bg);
+      border-radius: var(--radius-sm);
+      margin: 14px 0;
+      overflow: hidden;
+      border: 1px solid #323935;
+    }
+
+    .code-header {
+      background: var(--code-header);
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #39423D;
+    }
+
+    .code-lang {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #B9D1BC;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .copy-btn {
+      background: #3D4A40;
+      color: #EAF3EB;
+      border: 1px solid #556859;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: var(--primary); }
+    .copy-btn.copied { background: #3E7B47; border-color: #63A86E; }
+
+    .code-block pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: "Fira Code", Consolas, "Courier New", monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--code-text);
+      tab-size: 4;
+    }
+
+    /* =========================================================
+       TABLES, DIAGRAMS, OUTPUT BOXES, PROGRESS TRACKER
+       ========================================================= */
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-card);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #FCFBF9; }
+
+    .output-box {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--secondary-dark);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-family: Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      color: var(--text-main);
+    }
+    .output-label {
+      font-family: sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--secondary-dark);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .diagram-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .flow-node {
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      color: var(--primary-dark);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.86rem;
+      min-width: 120px;
+    }
+    .flow-node.sec {
+      border-color: var(--secondary);
+      color: var(--secondary-dark);
+      background: var(--secondary-light);
+    }
+    .flow-arrow { font-size: 1.2rem; color: var(--secondary-dark); font-weight: 700; }
+
+    .legb-stack {
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .legb-layer {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    /* Progress Tracker */
+    .progress-bar-wrap {
+      background: var(--bg-subtle);
+      height: 12px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .check-item:hover { background: var(--bg-subtle); }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Search Results Panel */
+    #searchResultsPanel {
+      display: none;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .search-hit {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .search-hit:hover { background: var(--primary-light); }
+
+    /* Sub-headings & lists */
+    .sub-h {
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+      margin: 22px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mini-h {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--secondary-dark);
+      margin: 14px 0 6px;
+      font-family: sans-serif;
+    }
+    ul, ol { margin: 8px 0 12px 22px; }
+    li { margin-bottom: 5px; }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: none;
+      z-index: 900;
+    }
+    #backToTop:hover { background: var(--primary-dark); }
+
+    /* Mobile Overlay */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 950;
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: inline-flex; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--header-h);
+        z-index: 980;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-content { padding: 20px 16px 60px; }
+      .brand-sub { display: none; }
+    }
+
+    /* =========================================================
+       PRINT-FRIENDLY STYLES
+       ========================================================= */
+    @media print {
+      .top-header, .sidebar, .sidebar-overlay, #backToTop, .section-controls, .copy-btn, .toc-pills {
+        display: none !important;
+      }
+      .app-shell { display: block; }
+      .main-content { padding: 0; max-width: 100%; }
+      .section-view { display: block !important; page-break-before: always; }
+      .section-view:first-of-type { page-break-before: auto; }
+      .accordion-body { display: block !important; }
+      .code-block { border: 1px solid #999; background: #f8f8f8 !important; }
+      .code-block pre { color: #111 !important; white-space: pre-wrap; }
+      .code-header { background: #eee !important; }
+      .code-lang { color: #111 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP HEADER -->
+  <header class="top-header">
+    <div class="brand-area">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">☰</button>
+      <div>
+        <div class="brand-title">Advanced Python External Exam — Complete Interactive Learning Guide</div>
+        <span class="brand-sub">Krantiguru Shyamji Krishna Verma Kachchh University (KSKVKU)</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="search-box">
+        <input type="text" id="globalSearch" placeholder="Search widgets, GIS, SQLite, programs, viva..." />
+        <button class="search-clear" id="searchClear" title="Clear search">✕</button>
+      </div>
+      <button class="btn btn-outline" onclick="window.print()" title="Print Study Guide">🖨️ Print</button>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group-label">Overview</div>
+      <button class="nav-item active" data-target="sec-home">
+        <span class="nav-item-title">🏠 Home & Study Dashboard</span>
+      </button>
+
+      <div class="nav-group-label">Core Syllabus Units</div>
+      <button class="nav-item" data-target="sec-unit1">
+        <span class="nav-item-title">1. Unit 1 — Tkinter (GUI)</span>
+        <span class="badge badge-core">Syllabus Core</span>
+      </button>
+      <button class="nav-item" data-target="sec-unit2">
+        <span class="nav-item-title">2. Unit 2 — GIS & GeoPandas</span>
+        <span class="badge badge-core">Syllabus Core</span>
+      </button>
+      <button class="nav-item" data-target="sec-unit3">
+        <span class="nav-item-title">3. Unit 3 — Modules, SQLite & Pandas</span>
+        <span class="badge badge-core">Syllabus Core</span>
+      </button>
+
+      <div class="nav-group-label">Practical Assignments</div>
+      <button class="nav-item" data-target="sec-assign1">
+        <span class="nav-item-title">4. Assignment 1 — Tkinter Only</span>
+        <span class="badge badge-assign1">Assignment 1</span>
+      </button>
+      <button class="nav-item" data-target="sec-assign2">
+        <span class="nav-item-title">5. Assignment 2 — 10 Practicals</span>
+        <span class="badge badge-assign2">Assignment 2</span>
+      </button>
+
+      <div class="nav-group-label">Extra & Exam Prep</div>
+      <button class="nav-item" data-target="sec-flask">
+        <span class="nav-item-title">6. Flask & Django Concepts</span>
+        <span class="badge badge-supp">Supplementary</span>
+      </button>
+      <button class="nav-item" data-target="sec-exam">
+        <span class="nav-item-title">7. Examination Preparation Hub</span>
+        <span class="badge badge-exam">Exam Prep</span>
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      <!-- LIVE GLOBAL SEARCH RESULTS -->
+      <div id="searchResultsPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 id="searchResultsTitle">Search Results</h3>
+          <button class="btn btn-secondary" onclick="clearSearch()">Close Search</button>
+        </div>
+        <div id="searchResultsList"></div>
+      </div>
+
+      <!-- =====================================================
+           HOME / OVERVIEW DASHBOARD
+           ===================================================== -->
+      <section id="sec-home" class="section-view active">
+        <div class="hero-banner">
+          <h1>Advanced Python External Examination Guide</h1>
+          <p>Welcome to your complete, university-ready study platform for <strong>Krantiguru Shyamji Krishna Verma Kachchh University (KSKVKU)</strong>. Learn every concept from scratch, trace Python code line by line, master Assignment 1 &amp; Assignment 2 separately, and prepare confidently for theory, practical, and viva examinations.</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Study Progress Tracker -->
+          <div class="card">
+            <h3>📊 Interactive Study Progress Tracker</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">Your progress is automatically saved in your browser.</p>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+            <div style="font-size:0.88rem; font-weight:700; color:var(--primary-dark); margin-bottom:10px;" id="progressText">0% Completed (0 / 7 sections)</div>
+            <div id="progressChecklist">
+              <label class="check-item"><input type="checkbox" data-key="u1" /> Unit 1: Tkinter GUI &amp; 18 Widgets</label>
+              <label class="check-item"><input type="checkbox" data-key="u2" /> Unit 2: GIS Fundamentals, 14 Libraries &amp; GeoPandas</label>
+              <label class="check-item"><input type="checkbox" data-key="u3" /> Unit 3: Modules, LEGB, PYTHONPATH, SQLite &amp; Pandas</label>
+              <label class="check-item"><input type="checkbox" data-key="a1" /> Assignment 1: Tkinter Practicals Only</label>
+              <label class="check-item"><input type="checkbox" data-key="a2" /> Assignment 2: All 10 Unit 2 &amp; 3 Practicals</label>
+              <label class="check-item"><input type="checkbox" data-key="fl" /> Supplementary: Flask &amp; Django Overview</label>
+              <label class="check-item"><input type="checkbox" data-key="ex" /> Exam Prep: 5/10-Mark Answers, Viva &amp; Revision</label>
+            </div>
+          </div>
+
+          <!-- Scope & Exam Legend -->
+          <div class="card">
+            <h3>🧭 Syllabus Scope &amp; Exam Legend</h3>
+            <p style="font-size:0.9rem; margin:8px 0 12px;">This guide strictly distinguishes between confirmed syllabus units, assignments, and supplementary notes:</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div><span class="badge badge-core">Syllabus Core</span> <strong>Teacher-Covered Core Units:</strong> Unit 1 (Tkinter), Unit 2 (GIS &amp; GeoPandas), Unit 3 (Modules, Namespaces, SQLite, Pandas).</div>
+              <div><span class="badge badge-assign1">Assignment 1</span> <strong>Tkinter Only:</strong> Strictly separated GUI practicals without SQLite/GIS mixing.</div>
+              <div><span class="badge badge-assign2">Assignment 2</span> <strong>Unit 2 &amp; 3 Practicals:</strong> All 10 complete programs (SQLite, Pandas, GeoPandas, Tkinter+SQLite CRUD).</div>
+              <div><span class="badge badge-supp">Supplementary</span> <strong>Additional Preparation:</strong> Flask &amp; Django concepts kept separate as extra viva/exam awareness (not confirmed core syllabus).</div>
+            </div>
+            <div class="callout callout-warn" style="margin-top:14px; margin-bottom:0;">
+              <div class="callout-title">⚠️ Exam Prediction Disclaimer</div>
+              <div style="font-size:0.86rem;">Expected 5-mark, 10-mark, and viva questions in this guide are curated based on syllabus weightage and assignment coverage. They are <strong>not guaranteed</strong> to appear verbatim in the university question paper.</div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="sub-h">🚀 Quick-Jump Learning Modules</h2>
+        <div class="grid-3">
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('sec-unit1')">
+            <span class="badge badge-core">Unit 1</span>
+            <h3 style="margin:8px 0 6px;">Tkinter GUI Development</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Basic window, all 18 widgets with examples, pack/grid/place, events, validation, and app architecture.</p>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('sec-unit2')">
+            <span class="badge badge-core">Unit 2</span>
+            <h3 style="margin:8px 0 6px;">GIS &amp; Geographic Analysis</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">GIS fundamentals, 5 components, all 14 Python GIS libraries, GeoPandas, Shapefile/GeoJSON, and mapping.</p>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('sec-unit3')">
+            <span class="badge badge-core">Unit 3</span>
+            <h3 style="margin:8px 0 6px;">Modules, SQLite &amp; Pandas</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Modules vs Packages, LEGB rule, PYTHONPATH, SQLite ACID, iterdump/executescript, and Pandas cleaning.</p>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('sec-assign1')">
+            <span class="badge badge-assign1">Assignment 1</span>
+            <h3 style="margin:8px 0 6px;">Tkinter Practicals Only</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Registration form, Notepad editor, Employee GUI table, and Canvas/Event handling programs.</p>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('sec-assign2')">
+            <span class="badge badge-assign2">Assignment 2</span>
+            <h3 style="margin:8px 0 6px;">10 Complete Practicals</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">All 10 Unit 2 &amp; 3 programs with algorithms, commented code, outputs, common errors, and viva Q&amp;A.</p>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('sec-exam')">
+            <span class="badge badge-exam">Exam Prep</span>
+            <h3 style="margin:8px 0 6px;">Exam Preparation Hub</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">5-mark &amp; 10-mark model answers, difference tables, syntax cheat sheet, top 25 viva Q&amp;A, 15-min revision.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 1: UNIT 1 — TKINTER (GUI DEVELOPMENT)
+           ===================================================== -->
+      <section id="sec-unit1" class="section-view">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-core">Syllabus Core</span>
+            <h1>Unit 1 — Tkinter (GUI Development)</h1>
+          </div>
+          <div class="section-controls">
+            <button class="btn btn-outline" onclick="toggleAllAccordions('sec-unit1', true)">Expand All</button>
+            <button class="btn btn-secondary" onclick="toggleAllAccordions('sec-unit1', false)">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="toc-pills">
+          <a class="toc-pill" href="#u1-intro">A. Intro to Tkinter</a>
+          <a class="toc-pill" href="#u1-widgets">B. All 18 Widgets</a>
+          <a class="toc-pill" href="#u1-geometry">C. Geometry Managers</a>
+          <a class="toc-pill" href="#u1-concepts">D. Styling, Validation &amp; Events</a>
+          <a class="toc-pill" href="#u1-apps">E. Practical Apps Overview</a>
+        </div>
+
+        <!-- 1A: Intro -->
+        <div id="u1-intro" class="card">
+          <h2 class="sub-h" style="margin-top:0;">A. Introduction to Tkinter</h2>
+          <p><strong>Definition:</strong> <strong>Tkinter</strong> (Tk Interface) is Python's built-in, standard library for creating Graphical User Interface (GUI) desktop applications. It acts as a thin, object-oriented Python wrapper around the popular <strong>Tcl/Tk</strong> GUI toolkit.</p>
+          <p style="margin-top:8px;"><strong>What is GUI vs CLI?</strong> A <strong>CLI (Command-Line Interface)</strong> requires users to type text commands (like in a terminal or Python shell). A <strong>GUI (Graphical User Interface)</strong> lets users interact visually using windows, buttons, text boxes, menus, and mouse clicks—making software accessible to non-technical users.</p>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div>
+              <div class="mini-h">Purpose &amp; Real-World Applications</div>
+              <ul>
+                <li>Desktop utility tools (calculators, text editors like Notepad).</li>
+                <li>Data entry forms (student registration, billing, hospital records).</li>
+                <li>Database front-ends (Tkinter + SQLite CRUD systems).</li>
+                <li>Quick prototypes for scientific/educational tools.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="mini-h">Key Features &amp; Advantages</div>
+              <ul>
+                <li><strong>Pre-installed:</strong> Ships with Python—no <code>pip install</code> needed.</li>
+                <li><strong>Cross-platform:</strong> Runs on Windows, macOS, and Linux.</li>
+                <li><strong>Simple &amp; Lightweight:</strong> Easy to learn for university exams and rapid builds.</li>
+                <li><strong>Themed Widgets (ttk):</strong> Includes modern OS-native widgets via <code>tkinter.ttk</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mini-h">Creating a Basic GUI Window (Main Window &amp; Properties)</div>
+          <div id="u1-basic-code"></div>
+          <div class="mini-h">Line-by-Line Explanation</div>
+          <ul>
+            <li><code>import tkinter as tk</code>: Imports the Tkinter module using the standard alias <code>tk</code>.</li>
+            <li><code>root = tk.Tk()</code>: Creates the main application window (also called the root container).</li>
+            <li><code>root.title(...)</code>: Sets the text displayed in the window's title bar.</li>
+            <li><code>root.geometry("420x250")</code>: Sets initial window width (420px) and height (250px).</li>
+            <li><code>root.configure(bg="#FAF8F5")</code>: Sets the window's background color.</li>
+            <li><code>root.mainloop()</code>: Starts Tkinter's infinite event loop—keeps the window open and listens for clicks/keypresses until closed.</li>
+          </ul>
+        </div>
+
+        <!-- 1B: All 18 Widgets -->
+        <div id="u1-widgets">
+          <h2 class="sub-h">B. All 18 Tkinter Widgets (Complete Exam Reference)</h2>
+          <p style="margin-bottom:14px; color:var(--text-muted);">Click any widget below to view its definition, purpose, real-world use, attributes, syntax, commented Python example, line-by-line explanation, and expected output.</p>
+          <div id="u1-widgets-container"></div>
+        </div>
+
+        <!-- 1C: Geometry Managers -->
+        <div id="u1-geometry" class="card">
+          <h2 class="sub-h" style="margin-top:0;">C. Geometry Managers: pack(), grid(), and place()</h2>
+          <p>In Tkinter, creating a widget is not enough—you must tell Tkinter <strong>where</strong> to display it using a <strong>Geometry Manager</strong>. Tkinter provides three managers:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Manager</th>
+                  <th>How It Works</th>
+                  <th>Key Attributes</th>
+                  <th>Best Used For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>pack()</code></td>
+                  <td>Stacks widgets in blocks (top, bottom, left, right) inside the parent container.</td>
+                  <td><code>side</code> (TOP, BOTTOM, LEFT, RIGHT), <code>fill</code> (X, Y, BOTH), <code>expand</code> (True/False), <code>padx</code>, <code>pady</code></td>
+                  <td>Simple vertical/horizontal layouts, toolbars, status bars.</td>
+                </tr>
+                <tr>
+                  <td><code>grid()</code></td>
+                  <td>Organizes widgets in a 2D table of rows and columns (like a spreadsheet).</td>
+                  <td><code>row</code>, <code>column</code>, <code>rowspan</code>, <code>columnspan</code>, <code>sticky</code> (N, S, E, W), <code>padx</code>, <code>pady</code></td>
+                  <td>Forms (Label on left, Entry on right), calculators, dashboards.</td>
+                </tr>
+                <tr>
+                  <td><code>place()</code></td>
+                  <td>Positions widgets at exact pixel coordinates or relative percentages.</td>
+                  <td><code>x</code>, <code>y</code>, <code>relx</code>, <code>rely</code> (0.0–1.0), <code>width</code>, <code>height</code></td>
+                  <td>Custom overlapping layouts or fixed-size splash screens (rarely used for responsive forms).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">⚠️ Critical Exam &amp; Lab Rule</div>
+            Never mix <code>pack()</code> and <code>grid()</code> inside the <strong>same parent container</strong> (e.g., both directly on <code>root</code>). Doing so causes Tkinter to freeze or raise a <code>TclError</code>. If you need both, put them inside separate <code>Frame</code> widgets!
+          </div>
+          <div id="u1-geo-code"></div>
+        </div>
+
+        <!-- 1D: Other Tkinter Concepts -->
+        <div id="u1-concepts" class="card">
+          <h2 class="sub-h" style="margin-top:0;">D. Styling, Forms, Input Validation, Events &amp; Callbacks</h2>
+          <ul>
+            <li><strong>Widget Attributes &amp; Styling:</strong> Common options include <code>bg</code> (background), <code>fg</code> (foreground/text color), <code>font=("Arial", 12, "bold")</code>, <code>relief</code> (FLAT, RAISED, SUNKEN, GROOVE, RIDGE), <code>bd</code> (border width), and <code>cursor="hand2"</code>.</li>
+            <li><strong>Retrieving Input using <code>.get()</code>:</strong> For <code>Entry</code>, use <code>entry.get()</code>. For <code>Text</code>, use <code>text.get("1.0", tk.END)</code>. For <code>Radiobutton</code>/<code>Checkbutton</code>, bind a <code>tk.StringVar()</code> or <code>tk.IntVar()</code> and call <code>var.get()</code>.</li>
+            <li><strong>Input Validation:</strong> Always check if required fields are empty (<code>if not name.strip():</code>) or if numeric fields are valid (<code>age.isdigit()</code> or <code>try: float(marks) except ValueError:</code>), then alert the user using <code>tkinter.messagebox.showerror()</code>.</li>
+            <li><strong>Callback Functions &amp; <code>lambda</code>:</strong> A callback is a function passed to <code>command=my_func</code> (without parentheses!). If you need to pass arguments, wrap it in a lambda: <code>command=lambda: greet("Student")</code>.</li>
+            <li><strong>Event Binding (<code>.bind()</code>):</strong> Connects keyboard or mouse events to handler functions. Common events: <code>&lt;Button-1&gt;</code> (left click), <code>&lt;Double-1&gt;</code> (double click), <code>&lt;Return&gt;</code> (Enter key), <code>&lt;Key&gt;</code> (any keypress).</li>
+          </ul>
+          <div id="u1-events-code"></div>
+        </div>
+
+        <!-- 1E: Practical Applications Overview -->
+        <div id="u1-apps" class="card">
+          <h2 class="sub-h" style="margin-top:0;">E. Tkinter Practical Applications Architecture</h2>
+          <ul>
+            <li><strong>Basic GUI Applications:</strong> Single <code>Tk()</code> window with Labels, Entries, and Buttons performing calculations (e.g., Unit Converter, Simple Calculator).</li>
+            <li><strong>Form Applications:</strong> Uses <code>grid()</code> layout, <code>Entry</code>, <code>Radiobutton</code>, <code>Checkbutton</code>, <code>Combobox</code>, validation logic, and <code>messagebox</code>. (See <em>Assignment 1</em>).</li>
+            <li><strong>Notepad Application:</strong> Combines a top <code>Menu</code> bar (File: New, Open, Save, Exit), a full-window <code>Text</code> widget, a vertical <code>Scrollbar</code>, and <code>tkinter.filedialog</code>. (See <em>Assignment 1</em>).</li>
+            <li><strong>Employee Management Interface:</strong> Splits UI into an input <code>Frame</code> (top) and a <code>ttk.Treeview</code> table (bottom) to display structured records.</li>
+            <li><strong>Tkinter + SQLite CRUD Application:</strong> Connects Tkinter buttons (Insert, Search, Update, Delete) to <code>sqlite3</code> SQL queries with <code>commit()</code> and <code>rollback()</code>. (See <em>Assignment 2, Program 9</em>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 2: UNIT 2 — GIS & GEOGRAPHIC DATA ANALYSIS
+           ===================================================== -->
+      <section id="sec-unit2" class="section-view">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-core">Syllabus Core</span>
+            <h1>Unit 2 — GIS &amp; Geographic Data Analysis</h1>
+          </div>
+          <div class="section-controls">
+            <button class="btn btn-outline" onclick="toggleAllAccordions('sec-unit2', true)">Expand All</button>
+            <button class="btn btn-secondary" onclick="toggleAllAccordions('sec-unit2', false)">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="toc-pills">
+          <a class="toc-pill" href="#u2-fund">A. GIS Fundamentals</a>
+          <a class="toc-pill" href="#u2-libs">B. All 14 Python GIS Libraries</a>
+          <a class="toc-pill" href="#u2-geopandas">C. GeoPandas Concepts</a>
+          <a class="toc-pill" href="#u2-walkthrough">D. 10-Step GIS Practical Walkthrough</a>
+        </div>
+
+        <!-- 2A: GIS Fundamentals -->
+        <div id="u2-fund" class="card">
+          <h2 class="sub-h" style="margin-top:0;">A. GIS Fundamentals</h2>
+          <p><strong>Definition of GIS:</strong> A <strong>Geographic Information System (GIS)</strong> is a computer-based framework designed to capture, store, manipulate, analyze, manage, and visualize all types of <strong>spatial (geographic) data</strong> linked to locations on Earth.</p>
+          <p style="margin-top:8px;"><strong>Purpose &amp; Importance:</strong> GIS answers location-based questions ("Where is the nearest hospital?", "Which districts have literacy above 80%?"). It turns raw coordinates and spreadsheets into visual maps for smarter decision-making.</p>
+
+          <div class="mini-h">5 Core Components of GIS</div>
+          <div class="diagram-box">
+            <div class="flow-row">
+              <div class="flow-node">1. Hardware<br><span style="font-weight:400;font-size:0.76rem;">PCs, GPS, Servers</span></div>
+              <div class="flow-node sec">2. Software<br><span style="font-weight:400;font-size:0.76rem;">QGIS, Python/GeoPandas</span></div>
+              <div class="flow-node">3. Data<br><span style="font-weight:400;font-size:0.76rem;">Spatial + Attribute</span></div>
+              <div class="flow-node sec">4. People<br><span style="font-weight:400;font-size:0.76rem;">Analysts, Planners</span></div>
+              <div class="flow-node">5. Methods<br><span style="font-weight:400;font-size:0.76rem;">Workflows &amp; Rules</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="mini-h">Applications of GIS</div>
+              <ul>
+                <li><strong>Urban Planning:</strong> Zoning, road networks, smart cities.</li>
+                <li><strong>Disaster Management:</strong> Flood/earthquake risk mapping.</li>
+                <li><strong>Agriculture:</strong> Crop health, soil moisture analysis.</li>
+                <li><strong>Navigation:</strong> GPS routing (Google Maps, logistics).</li>
+                <li><strong>Demographics:</strong> Census literacy, population density maps.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="mini-h">Advantages, Limitations &amp; Future Scope</div>
+              <ul>
+                <li><strong>Advantages:</strong> Better visual decisions, accurate spatial analysis, cost/time savings.</li>
+                <li><strong>Limitations:</strong> Expensive high-res data, steep learning curve, privacy concerns.</li>
+                <li><strong>Future Scope:</strong> AI/ML + GIS (GeoAI), real-time IoT tracking, 3D Digital Twins, drone mapping.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mini-h">Spatial Data, Vector vs Raster, Spatial Identifiers &amp; Geoprocessing</div>
+          <ul>
+            <li><strong>Spatial Data vs Attribute Data:</strong> <em>Spatial data</em> describes <strong>where</strong> something is (coordinates, shapes). <em>Attribute data</em> describes <strong>what</strong> it is (district name, population, literacy rate).</li>
+            <li><strong>Vector Data:</strong> Represents features as discrete <strong>Points</strong> (cities, schools), <strong>Lines</strong> (roads, rivers), and <strong>Polygons</strong> (countries, districts). Best for boundaries.</li>
+            <li><strong>Raster Data:</strong> Represents continuous surfaces as a grid of pixels/cells (satellite imagery, elevation, temperature).</li>
+            <li><strong>Spatial Identifiers:</strong> Unique keys linking attribute tables to geographic shapes—e.g., Latitude/Longitude coordinates, ISO country codes, FIPS codes, or standardized District Names.</li>
+            <li><strong>Geoprocessing:</strong> Operations that transform spatial data to create new datasets: <strong>Buffer</strong> (zone around a feature), <strong>Clip</strong> (cookie-cutter extract), <strong>Intersect</strong> (overlapping area), <strong>Dissolve</strong> (merge adjacent polygons by attribute), and <strong>Merge/Join</strong> (combine tables with shapes).</li>
+          </ul>
+        </div>
+
+        <!-- 2B: All 14 Python GIS Libraries -->
+        <div id="u2-libs">
+          <h2 class="sub-h">B. All 14 Python Libraries for GIS &amp; Data Analysis</h2>
+          <p style="margin-bottom:14px; color:var(--text-muted);">Expand each library to learn what it is, why it is used, its role in GIS/data analysis, and a short Python snippet.</p>
+          <div id="u2-libs-container"></div>
+        </div>
+
+        <!-- 2C: GeoPandas Practical Concepts -->
+        <div id="u2-geopandas" class="card">
+          <h2 class="sub-h" style="margin-top:0;">C. GeoPandas Practical Concepts</h2>
+          <ul>
+            <li><strong>GeoDataFrame vs Pandas DataFrame:</strong> A <code>GeoDataFrame</code> is a Pandas DataFrame with one special column called <code>geometry</code> (holding Shapely Points, Lines, or Polygons) and a <strong>CRS</strong> (Coordinate Reference System, e.g., <code>EPSG:4326</code> for standard lat/lon).</li>
+            <li><strong>Shapefile (<code>.shp</code>):</strong> The classic ESRI vector format. It actually consists of multiple sidecar files: <code>.shp</code> (shapes), <code>.shx</code> (index), <code>.dbf</code> (attribute table), and <code>.prj</code> (projection/CRS).</li>
+            <li><strong>GeoJSON (<code>.geojson</code>):</strong> A modern, single-file, human-readable JSON format for storing geographic features and attributes—ideal for web &amp; Python dashboards.</li>
+            <li><strong>Natural Earth Dataset:</strong> A popular public-domain map dataset containing country boundaries, continents, and capitals used in GIS education.</li>
+            <li><strong>Core Operations:</strong> <code>gpd.read_file("file.shp")</code> reads maps; <code>gdf.plot()</code> draws them via Matplotlib; boolean indexing filters regions (<code>gdf[gdf["CONTINENT"] == "Asia"]</code>); <code>ax.annotate()</code> adds labels using <code>row.geometry.representative_point()</code>; <code>gdf.merge(df, on="district")</code> joins census CSVs with boundaries.</li>
+          </ul>
+        </div>
+
+        <!-- 2D: 10-Step GIS Walkthrough -->
+        <div id="u2-walkthrough" class="card">
+          <h2 class="sub-h" style="margin-top:0;">D. GIS Practical Programs Walkthrough (All 10 Tasks)</h2>
+          <ol>
+            <li><strong>Loading Natural Earth Country Data:</strong> Use <code>world = gpd.read_file("ne_110m_admin_0_countries.shp")</code> to load world polygons into a GeoDataFrame.</li>
+            <li><strong>Displaying a World Map:</strong> Call <code>world.plot(figsize=(12, 6), color="lightgrey", edgecolor="black")</code> and <code>plt.show()</code>.</li>
+            <li><strong>Filtering Asian Countries:</strong> Filter rows with <code>asia = world[world["CONTINENT"] == "Asia"]</code>.</li>
+            <li><strong>Highlighting India:</strong> Filter <code>india = asia[asia["NAME"] == "India"]</code> and plot it on the same Matplotlib axis (<code>ax=ax</code>) with a bright color like <code>color="orange"</code>.</li>
+            <li><strong>Displaying Country Names:</strong> Loop through rows with <code>asia.iterrows()</code>, get a safe label point via <code>row.geometry.representative_point()</code>, and call <code>ax.annotate(row["NAME"], xy=(pt.x, pt.y), fontsize=6)</code>.</li>
+            <li><strong>Working with District Demographic Data:</strong> Load census CSV using <code>pd.read_csv("districts.csv")</code> containing population and literate counts.</li>
+            <li><strong>Merging Census Data with Boundaries:</strong> Standardize district names (<code>.str.strip().str.upper()</code>) in both CSV and GeoJSON, then run <code>geo_df.merge(demo_df, on="DISTRICT")</code>.</li>
+            <li><strong>Calculating Literacy Rates:</strong> Compute <code>df["Literacy_Rate"] = (df["Literate"] / df["Population"]) * 100</code>.</li>
+            <li><strong>Highlighting Districts &gt; 80% Literacy:</strong> Filter <code>high_lit = merged[merged["Literacy_Rate"] &gt; 80]</code> and plot them with a distinct border/fill color over the base thematic map.</li>
+            <li><strong>Exporting Final Map as Image:</strong> Call <code>plt.savefig("literacy_map.png", dpi=300, bbox_inches="tight")</code> before <code>plt.show()</code>.</li>
+          </ol>
+          <p style="font-size:0.9rem; color:var(--primary-dark); font-weight:600;">👉 Full runnable code for these tasks is in <em>Assignment 2 — Program 6 &amp; Program 10</em>.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 3: UNIT 3 — MODULES, PACKAGES, SQLITE & PANDAS
+           ===================================================== -->
+      <section id="sec-unit3" class="section-view">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-core">Syllabus Core</span>
+            <h1>Unit 3 — Modules, Packages, Namespaces, SQLite &amp; Pandas</h1>
+          </div>
+          <div class="section-controls">
+            <button class="btn btn-outline" onclick="toggleAllAccordions('sec-unit3', true)">Expand All</button>
+            <button class="btn btn-secondary" onclick="toggleAllAccordions('sec-unit3', false)">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="toc-pills">
+          <a class="toc-pill" href="#u3-mod">A. Modules &amp; Packages</a>
+          <a class="toc-pill" href="#u3-ns">B. Namespaces &amp; LEGB</a>
+          <a class="toc-pill" href="#u3-path">C. PYTHONPATH</a>
+          <a class="toc-pill" href="#u3-sqlite">D. SQLite Database</a>
+          <a class="toc-pill" href="#u3-dump">E. SQLite Dump &amp; Backup</a>
+          <a class="toc-pill" href="#u3-pandas">F. Pandas Data Handling</a>
+        </div>
+
+        <!-- 3A: Modules & Packages -->
+        <div id="u3-mod" class="card">
+          <h2 class="sub-h" style="margin-top:0;">A. Python Modules &amp; Packages</h2>
+          <p><strong>Module:</strong> A single Python file (<code>.py</code>) containing reusable functions, classes, and variables (e.g., <code>math.py</code>, <code>my_utils.py</code>).</p>
+          <p style="margin-top:6px;"><strong>Package:</strong> A folder (directory) containing multiple related modules and a special <code>__init__.py</code> file that tells Python to treat the directory as a package.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Module</th><th>Package</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Structure</td><td>Single <code>.py</code> file</td><td>Directory containing <code>.py</code> files + <code>__init__.py</code></td></tr>
+                <tr><td>Purpose</td><td>Groups related functions/classes</td><td>Groups related modules into a hierarchy</td></tr>
+                <tr><td>Example</td><td><code>math</code>, <code>sqlite3</code>, <code>datetime</code></td><td><code>pandas</code>, <code>geopandas</code>, <code>tkinter</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Types of Modules:</strong> (1) <em>Built-in</em> (<code>math</code>, <code>os</code>, <code>sqlite3</code>), (2) <em>User-defined</em> (created by you), (3) <em>Third-party</em> (installed via <code>pip</code> like <code>pandas</code>, <code>geopandas</code>).</p>
+          <p style="margin-top:6px;"><strong>Import Statements:</strong> <code>import math</code> | <code>from math import sqrt</code> | <code>import pandas as pd</code> | <code>from pkg.mod import func</code>.</p>
+          <p style="margin-top:6px;"><strong>Advantages of Modular Programming:</strong> Reusability, easier debugging, cleaner code organization, and team collaboration.</p>
+
+          <div class="diagram-box" style="text-align:left; font-family:monospace; font-size:0.88rem;">
+            <strong>Package Directory Structure Example:</strong><br>
+            university_pkg/<br>
+            ├── __init__.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Marks folder as a Python package<br>
+            ├── student_ops.py &nbsp;&nbsp;&nbsp;# Module 1<br>
+            └── result_calc.py &nbsp;&nbsp;&nbsp;# Module 2
+          </div>
+          <div id="u3-mod-code"></div>
+        </div>
+
+        <!-- 3B: Namespaces & LEGB -->
+        <div id="u3-ns" class="card">
+          <h2 class="sub-h" style="margin-top:0;">B. Namespaces &amp; Variable Scope (LEGB Rule)</h2>
+          <p><strong>Namespace:</strong> A container (like a Python dictionary) that maps variable/function <strong>names</strong> to their actual <strong>objects</strong> in memory, preventing naming conflicts.</p>
+          <p style="margin-top:6px;"><strong>LEGB Rule:</strong> When you reference a variable, Python searches namespaces in this exact order:</p>
+
+          <div class="diagram-box">
+            <div class="legb-stack">
+              <div class="legb-layer" style="background:#EBF1EB; border-color:#5F7A61;">1. <strong>L — Local:</strong> Inside the current function.</div>
+              <div class="legb-layer" style="background:#F2EFE9; border-color:#B89B82;">2. <strong>E — Enclosing:</strong> Inside enclosing (outer) functions (nested functions).</div>
+              <div class="legb-layer" style="background:#EBF1EB; border-color:#5F7A61;">3. <strong>G — Global:</strong> Top-level of the current Python script/module.</div>
+              <div class="legb-layer" style="background:#F2EFE9; border-color:#B89B82;">4. <strong>B — Built-in:</strong> Python's preloaded names (<code>len</code>, <code>print</code>, <code>int</code>).</div>
+            </div>
+          </div>
+
+          <p><strong>Keywords:</strong> Use <code>global x</code> inside a function to modify a global variable. Use <code>nonlocal y</code> inside a nested function to modify an enclosing function's variable.</p>
+          <div id="u3-legb-code"></div>
+        </div>
+
+        <!-- 3C: PYTHONPATH -->
+        <div id="u3-path" class="card">
+          <h2 class="sub-h" style="margin-top:0;">C. PYTHONPATH Environment Variable</h2>
+          <p><strong>Definition:</strong> <code>PYTHONPATH</code> is an operating system environment variable that tells the Python interpreter <strong>extra directories</strong> to search when importing modules.</p>
+          <p style="margin-top:6px;"><strong>Module Search Order (<code>sys.path</code>):</strong></p>
+          <ol>
+            <li>Current working directory (where the script is run).</li>
+            <li>Directories listed in <code>PYTHONPATH</code>.</li>
+            <li>Python Standard Library directories.</li>
+            <li>Third-party <code>site-packages</code> directory.</li>
+          </ol>
+          <div id="u3-path-code"></div>
+        </div>
+
+        <!-- 3D: SQLite Database -->
+        <div id="u3-sqlite" class="card">
+          <h2 class="sub-h" style="margin-top:0;">D. SQLite Database &amp; ACID Properties</h2>
+          <p><strong>Definition:</strong> <strong>SQLite</strong> is a lightweight, C-based relational database management system (RDBMS) built directly into Python's standard library via the <code>sqlite3</code> module.</p>
+          <ul>
+            <li><strong>Serverless:</strong> No separate database server (like MySQL/Oracle) needs to run. Python reads/writes directly to the file.</li>
+            <li><strong>Self-Contained &amp; Zero-Configuration:</strong> Requires no installation, setup, or admin configuration.</li>
+            <li><strong>Single Database File:</strong> All tables, indexes, and records live in one portable <code>.db</code> file.</li>
+          </ul>
+
+          <div class="mini-h">ACID Properties (Guaranteed by SQLite)</div>
+          <ul>
+            <li><strong>A — Atomicity:</strong> All steps in a transaction succeed together, or all fail and roll back (no half-saved data).</li>
+            <li><strong>C — Consistency:</strong> Database moves from one valid state to another, obeying all constraints.</li>
+            <li><strong>I — Isolation:</strong> Concurrent transactions do not interfere with each other.</li>
+            <li><strong>D — Durability:</strong> Once committed (<code>conn.commit()</code>), data survives power loss or crashes.</li>
+          </ul>
+
+          <div class="diagram-box">
+            <div class="flow-row">
+              <div class="flow-node">1. connect()</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node sec">2. cursor()</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">3. execute()</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node sec">4. commit()</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">5. close()</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3E: SQLite Dump & Backup -->
+        <div id="u3-dump" class="card">
+          <h2 class="sub-h" style="margin-top:0;">E. SQLite Database Dump &amp; Backup</h2>
+          <p><strong>Definition:</strong> A <strong>database dump</strong> is a plain-text <code>.sql</code> file containing all SQL commands (<code>CREATE TABLE</code>, <code>INSERT INTO</code>, etc.) needed to recreate the database structure and data from scratch.</p>
+          <ul>
+            <li><code>conn.iterdump()</code>: A generator method on a SQLite connection that yields SQL statements line by line to export the entire database.</li>
+            <li><code>cursor.executescript(sql_text)</code>: Executes multiple SQL statements at once—used to restore a database from a <code>.sql</code> dump file.</li>
+            <li><strong>Timestamped Backup Filename:</strong> Use <code>datetime.now().strftime("%Y%m%d_%H%M%S")</code> so each backup has a unique name like <code>backup_20261206_203000.sql</code>.</li>
+          </ul>
+          <p style="font-size:0.9rem; color:var(--primary-dark); font-weight:600;">👉 See complete runnable code in <em>Assignment 2 — Program 7</em>.</p>
+        </div>
+
+        <!-- 3F: Pandas & Data Handling -->
+        <div id="u3-pandas" class="card">
+          <h2 class="sub-h" style="margin-top:0;">F. Pandas &amp; Data Handling (Essential for Assignment 2)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Task</th><th>Pandas Method / Syntax</th><th>Explanation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Read CSV</td><td><code>df = pd.read_csv("data.csv")</code></td><td>Loads CSV file into a 2D tabular DataFrame.</td></tr>
+                <tr><td>Find Missing Values</td><td><code>df.isnull().sum()</code></td><td>Counts NaN/missing entries per column.</td></tr>
+                <tr><td>Fill Missing Values</td><td><code>df["Salary"].fillna(avg, inplace=True)</code></td><td>Replaces missing numbers with mean/default.</td></tr>
+                <tr><td>Drop Missing Rows</td><td><code>df.dropna(subset=["Name"])</code></td><td>Removes rows where Name is missing.</td></tr>
+                <tr><td>Find / Drop Duplicates</td><td><code>df.duplicated()</code> / <code>df.drop_duplicates()</code></td><td>Detects and removes repeated records.</td></tr>
+                <tr><td>Filter Rows</td><td><code>df[df["Sales"] &gt; 10000]</code></td><td>Selects rows matching a condition.</td></tr>
+                <tr><td>Group &amp; Aggregate</td><td><code>df.groupby("Category")["Sales"].sum()</code></td><td>Groups by category and totals sales.</td></tr>
+                <tr><td>Export CSV / Excel</td><td><code>df.to_csv("out.csv", index=False)</code> / <code>df.to_excel("out.xlsx", index=False)</code></td><td>Saves cleaned/analyzed data to files.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 4: SUPPLEMENTARY — FLASK & DJANGO
+           ===================================================== -->
+      <section id="sec-flask" class="section-view">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-supp">Supplementary Preparation</span>
+            <h1>Additional Concepts — Flask and Django</h1>
+          </div>
+        </div>
+
+        <div class="callout callout-supp">
+          <div class="callout-title">📌 Important Syllabus Distinction</div>
+          This section is <strong>Supplementary Preparation</strong> compiled from your separate Flask &amp; Django notes. It is <strong>not</strong> a confirmed teacher-covered core unit, but is included here to help you answer conceptual or viva questions if an external examiner asks about Python web frameworks.
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🌶️ What is Flask?</h3>
+            <p style="margin-top:6px;"><strong>Flask</strong> is a lightweight, flexible Python <strong>micro web framework</strong>. It provides the core essentials—URL routing (via <strong>Werkzeug</strong>) and HTML templating (via <strong>Jinja2</strong>)—and lets developers choose their own database, ORM, or extensions.</p>
+            <div class="mini-h">Key Features of Flask</div>
+            <ul>
+              <li>Minimalistic, easy to learn, and fast to prototype.</li>
+              <li>Built-in development server &amp; debugger.</li>
+              <li>Ideal for REST APIs, microservices, and small-to-medium apps.</li>
+            </ul>
+            <div id="flask-code"></div>
+          </div>
+
+          <div class="card">
+            <h3>🎸 What is Django?</h3>
+            <p style="margin-top:6px;"><strong>Django</strong> is a high-level, full-stack, <strong>"batteries-included"</strong> Python web framework designed for rapid development of large, secure, database-driven web applications.</p>
+            <div class="mini-h">MVT Architecture (Model–View–Template)</div>
+            <ul>
+              <li><strong>Model:</strong> Defines database tables &amp; handles data via built-in ORM.</li>
+              <li><strong>View:</strong> Contains business logic; processes requests and returns responses.</li>
+              <li><strong>Template:</strong> HTML presentation layer shown to the user.</li>
+            </ul>
+            <div class="mini-h">Key Features of Django</div>
+            <ul>
+              <li>Built-in Admin Panel, Authentication, ORM, and strong security (CSRF, SQL injection protection).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🔄 Basic Web Request–Response Architecture</h3>
+          <div class="diagram-box">
+            <div class="flow-row">
+              <div class="flow-node">Client Browser</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node sec">URL Router</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">View / Logic</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node sec">Model (DB) &amp; Template</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">HTML / JSON Response</div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:18px;">⚖️ Flask vs Django Comparison Table</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Flask</th><th>Django</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Type</td><td>Micro-framework</td><td>Full-stack ("Batteries-included")</td></tr>
+                <tr><td>Architecture</td><td>No strict pattern (flexible)</td><td>MVT (Model-View-Template)</td></tr>
+                <tr><td>Database / ORM</td><td>None built-in (use SQLAlchemy/SQLite)</td><td>Built-in powerful ORM</td></tr>
+                <tr><td>Admin Panel</td><td>Not included by default</td><td>Auto-generated Admin Panel</td></tr>
+                <tr><td>Learning Curve</td><td>Low (beginner-friendly)</td><td>Moderate to High</td></tr>
+                <tr><td>Best Use Cases</td><td>REST APIs, ML model deployment, small apps</td><td>E-commerce, social media, enterprise portals</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:18px;">🎤 External Examiner Viva Questions (Flask &amp; Django)</h3>
+          <ol>
+            <li><strong>Why is Flask called a micro-framework?</strong> Because it keeps its core simple (routing + templates) without forcing a specific database or form library.</li>
+            <li><strong>What is Django's MVT vs MVC?</strong> In Django's MVT, the <em>View</em> acts like MVC's Controller, and the <em>Template</em> acts like MVC's View.</li>
+            <li><strong>What is Jinja2?</strong> The template engine used by Flask to render dynamic Python variables inside HTML pages.</li>
+            <li><strong>What is an ORM?</strong> Object-Relational Mapping—allows developers to interact with SQL databases using Python classes/objects instead of raw SQL queries.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 5: ASSIGNMENT 1 — TKINTER ONLY
+           ===================================================== -->
+      <section id="sec-assign1" class="section-view">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-assign1">Assignment 1</span>
+            <h1>Assignment 1 — Tkinter GUI Practicals Only</h1>
+          </div>
+          <div class="section-controls">
+            <button class="btn btn-outline" onclick="toggleAllAccordions('sec-assign1', true)">Expand All</button>
+            <button class="btn btn-secondary" onclick="toggleAllAccordions('sec-assign1', false)">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">✅ Strictly Separated Scope</div>
+          <strong>Assignment 1 covers Tkinter GUI Development ONLY.</strong> It does not mix SQLite, Pandas, or GIS programs (those belong exclusively to Assignment 2).
+        </div>
+
+        <div id="assign1-container"></div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 6: ASSIGNMENT 2 — ALL 10 PRACTICALS
+           ===================================================== -->
+      <section id="sec-assign2" class="section-view">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-assign2">Assignment 2</span>
+            <h1>Assignment 2 — Unit 2 &amp; Unit 3 Practicals (All 10 Programs)</h1>
+          </div>
+          <div class="section-controls">
+            <button class="btn btn-outline" onclick="toggleAllAccordions('sec-assign2', true)">Expand All</button>
+            <button class="btn btn-secondary" onclick="toggleAllAccordions('sec-assign2', false)">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="toc-pills" id="assign2-toc"></div>
+        <div id="assign2-container"></div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 7: EXAMINATION PREPARATION HUB
+           ===================================================== -->
+      <section id="sec-exam" class="section-view">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-exam">Exam Prep</span>
+            <h1>Examination Preparation Hub</h1>
+          </div>
+          <div class="section-controls">
+            <button class="btn btn-outline" onclick="toggleAllAccordions('sec-exam', true)">Expand All</button>
+            <button class="btn btn-secondary" onclick="toggleAllAccordions('sec-exam', false)">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">📢 Examination Disclaimer</div>
+          Predicted 5-mark, 10-mark, and viva questions below are based on <strong>KSKVKU syllabus weightage and assignment coverage</strong>. They are high-probability revision targets, not guaranteed exam questions.
+        </div>
+
+        <div class="toc-pills">
+          <a class="toc-pill" href="#ex-5m">5-Mark Questions</a>
+          <a class="toc-pill" href="#ex-10m">10-Mark Questions</a>
+          <a class="toc-pill" href="#ex-defs">Short Definitions</a>
+          <a class="toc-pill" href="#ex-diff">Difference Tables</a>
+          <a class="toc-pill" href="#ex-cheat">Syntax Cheat Sheet</a>
+          <a class="toc-pill" href="#ex-viva">Top 25 Viva Q&amp;A</a>
+          <a class="toc-pill" href="#ex-errors">Common Lab Errors</a>
+          <a class="toc-pill" href="#ex-15min">15-Min Revision</a>
+        </div>
+
+        <div id="exam-prep-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button id="backToTop" title="Back to Top">↑</button>
+
+  <script>
+    /* =====================================================================
+       HELPER: CODE BLOCK RENDERER & COPY-TO-CLIPBOARD (iFrame-safe)
+       ===================================================================== */
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function makeCodeBlock(code, lang = "Python") {
+      return `
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">${lang}</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          </div>
+          <pre><code>${escapeHtml(code.trim())}</code></pre>
+        </div>
+      `;
+    }
+
+    function copyCode(btn) {
+      const codeText = btn.closest(".code-block").querySelector("pre").innerText;
+      const textarea = document.createElement("textarea");
+      textarea.value = codeText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copy Code";
+          btn.classList.remove("copied");
+        }, 1600);
+      } catch (e) {
+        btn.textContent = "Copy Failed";
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function makeAccordion(id, title, bodyHtml, openByDefault = false) {
+      return `
+        <div class="accordion-item ${openByDefault ? "open" : ""}" id="${id}">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>${title}</span>
+            <span class="acc-icon">▼</span>
+          </button>
+          <div class="accordion-body">${bodyHtml}</div>
+        </div>
+      `;
+    }
+
+    function toggleAccordion(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function toggleAllAccordions(sectionId, expand) {
+      const sec = document.getElementById(sectionId);
+      sec.querySelectorAll(".accordion-item").forEach(item => {
+        if (expand) item.classList.add("open");
+        else item.classList.remove("open");
+      });
+    }
+
+    /* =====================================================================
+       SECTION 1 DATA: BASIC CODE + ALL 18 TKINTER WIDGETS
+       ===================================================================== */
+    document.getElementById("u1-basic-code").innerHTML = makeCodeBlock(`import tkinter as tk
+
+# 1. Create the main application window
+root = tk.Tk()
+
+# 2. Configure window properties
+root.title("KSKVKU - First Tkinter Window")
+root.geometry("420x250")
+root.configure(bg="#FAF8F5")
+
+# 3. Add a simple greeting label
+lbl = tk.Label(root, text="Welcome to Tkinter GUI!", font=("Arial", 14, "bold"), bg="#FAF8F5", fg="#4A634C")
+lbl.pack(pady=80)
+
+# 4. Run the event loop
+root.mainloop()`);
+
+    document.getElementById("u1-geo-code").innerHTML = makeCodeBlock(`import tkinter as tk
+
+root = tk.Tk()
+root.title("Grid Layout Example")
+
+# Row 0: Label and Entry side by side
+tk.Label(root, text="Student Name:").grid(row=0, column=0, padx=10, pady=8, sticky="w")
+tk.Entry(root, width=25).grid(row=0, column=1, padx=10, pady=8)
+
+# Row 1: Button spanning 2 columns
+tk.Button(root, text="Submit").grid(row=1, column=0, columnspan=2, pady=10)
+
+root.mainloop()`);
+
+    document.getElementById("u1-events-code").innerHTML = makeCodeBlock(`import tkinter as tk
+from tkinter import messagebox
+
+def validate_and_submit(event=None):
+    name = entry_name.get().strip()
+    age = entry_age.get().strip()
+    if not name:
+        messagebox.showerror("Error", "Name cannot be empty!")
+        return
+    if not age.isdigit():
+        messagebox.showerror("Error", "Age must be a number!")
+        return
+    messagebox.showinfo("Success", f"Saved: {name}, Age {age}")
+
+root = tk.Tk()
+root.title("Validation & Event Binding")
+
+tk.Label(root, text="Name:").pack()
+entry_name = tk.Entry(root)
+entry_name.pack(pady=4)
+
+tk.Label(root, text="Age:").pack()
+entry_age = tk.Entry(root)
+entry_age.pack(pady=4)
+
+# Bind Enter key to submit function
+entry_age.bind("<Return>", validate_and_submit)
+
+tk.Button(root, text="Submit", command=validate_and_submit).pack(pady=10)
+root.mainloop()`);
+
+    const tkinterWidgets = [
+      {
+        name: "1. Label",
+        def: "Displays static, read-only text or an image inside a window.",
+        use: "Form field captions (e.g., 'Username:'), headings, status messages.",
+        attrs: "text, font, fg, bg, width, height, padx, pady, relief, image",
+        syntax: "tk.Label(parent, text='Hello', font=('Arial', 12))",
+        code: `import tkinter as tk
+root = tk.Tk()
+lbl = tk.Label(root, text="Student Portal", font=("Arial", 14, "bold"), fg="white", bg="#5F7A61", padx=15, pady=8)
+lbl.pack(pady=20)
+root.mainloop()`,
+        explain: "Creates a styled Label with bold white text on a sage-green background and packs it with vertical padding.",
+        out: "[ Student Portal ]  (Displayed as a non-editable green banner)"
+      },
+      {
+        name: "2. Button",
+        def: "A clickable push-button that triggers a Python callback function when pressed.",
+        use: "Submit forms, Save files, Delete records, Calculate totals.",
+        attrs: "text, command, bg, fg, activebg, state (NORMAL/DISABLED), width",
+        syntax: "tk.Button(parent, text='Click Me', command=my_function)",
+        code: `import tkinter as tk
+def say_hi():
+    lbl.config(text="Button Clicked!")
+
+root = tk.Tk()
+lbl = tk.Label(root, text="Waiting...")
+lbl.pack(pady=5)
+btn = tk.Button(root, text="Click Me", command=say_hi, bg="#5F7A61", fg="white")
+btn.pack(pady=10)
+root.mainloop()`,
+        explain: "command=say_hi links the button click to say_hi() without parentheses so it only runs when clicked.",
+        out: "Clicking [Click Me] changes 'Waiting...' to 'Button Clicked!'."
+      },
+      {
+        name: "3. Entry",
+        def: "A single-line text input box for accepting short user input.",
+        use: "Login username/password, roll number, search bars, email fields.",
+        attrs: "width, show='*' (for passwords), textvariable, state, justify",
+        syntax: "tk.Entry(parent, width=30, show='*')",
+        code: `import tkinter as tk
+def show_name():
+    print("Entered:", ent.get())
+
+root = tk.Tk()
+ent = tk.Entry(root, width=25)
+ent.pack(pady=10)
+tk.Button(root, text="Read", command=show_name).pack()
+root.mainloop()`,
+        explain: "ent.get() retrieves the exact string typed by the user into the Entry box.",
+        out: "A single-line text box; clicking Read prints the typed text in console."
+      },
+      {
+        name: "4. Text",
+        def: "A multi-line text area supporting formatted text, editing, and scrolling.",
+        use: "Notepad editors, address boxes, feedback/comment forms, log viewers.",
+        attrs: "width (chars), height (lines), wrap (WORD/CHAR), font, yscrollcommand",
+        syntax: "tk.Text(parent, height=6, width=40, wrap='word')",
+        code: `import tkinter as tk
+root = tk.Tk()
+txt = tk.Text(root, height=5, width=35, wrap="word")
+txt.insert("1.0", "Type multi-line notes here...")
+txt.pack(padx=10, pady=10)
+root.mainloop()`,
+        explain: "'1.0' means Line 1, Character 0. To read all text later, use txt.get('1.0', tk.END).",
+        out: "A 5-line editable text box pre-filled with 'Type multi-line notes here...'."
+      },
+      {
+        name: "5. Message",
+        def: "Similar to Label, but automatically wraps multi-line text to fit a given pixel width.",
+        use: "Displaying instructions, paragraphs, or help notices.",
+        attrs: "text, width (in pixels), justify (LEFT/CENTER/RIGHT), bg, fg",
+        syntax: "tk.Message(parent, text='Long text...', width=250)",
+        code: `import tkinter as tk
+root = tk.Tk()
+msg = tk.Message(root, text="Kachchh University Advanced Python Exam Guide.", width=180, bg="#F2EFE9")
+msg.pack(padx=15, pady=15)
+root.mainloop()`,
+        explain: "width=180 wraps the text automatically into multiple lines within 180 pixels.",
+        out: "A compact wrapped paragraph box."
+      },
+      {
+        name: "6. Checkbutton",
+        def: "A toggleable checkbox allowing users to select zero, one, or multiple independent options.",
+        use: "'Remember Me', selecting multiple hobbies/skills, agreeing to terms.",
+        attrs: "text, variable (IntVar/BooleanVar), onvalue, offvalue, command",
+        syntax: "tk.Checkbutton(parent, text='Python', variable=var)",
+        code: `import tkinter as tk
+root = tk.Tk()
+var = tk.IntVar()
+chk = tk.Checkbutton(root, text="I agree to Terms", variable=var)
+chk.pack(pady=10)
+root.mainloop()`,
+        explain: "var.get() returns 1 if checked and 0 if unchecked.",
+        out: "[ ] I agree to Terms  (Clickable checkbox)"
+      },
+      {
+        name: "7. Radiobutton",
+        def: "A mutually exclusive option button—only ONE choice can be selected in a group.",
+        use: "Gender selection, payment method, exam stream (BSc/BCA/MCA).",
+        attrs: "text, variable (shared StringVar/IntVar), value, command",
+        syntax: "tk.Radiobutton(parent, text='Male', variable=g, value='M')",
+        code: `import tkinter as tk
+root = tk.Tk()
+gender = tk.StringVar(value="Female")
+tk.Radiobutton(root, text="Female", variable=gender, value="Female").pack()
+tk.Radiobutton(root, text="Male", variable=gender, value="Male").pack()
+root.mainloop()`,
+        explain: "Both Radiobuttons share the same StringVar 'gender', ensuring only one can be active at a time.",
+        out: "(•) Female   ( ) Male"
+      },
+      {
+        name: "8. Combobox (ttk)",
+        def: "A dropdown list combined with an Entry field, provided by tkinter.ttk.",
+        use: "Selecting Country, State, Course, or Department from a predefined list.",
+        attrs: "values (tuple/list), state ('readonly' or 'normal'), textvariable",
+        syntax: "ttk.Combobox(parent, values=['BCA', 'MCA', 'MSc'], state='readonly')",
+        code: `import tkinter as tk
+from tkinter import ttk
+root = tk.Tk()
+cb = ttk.Combobox(root, values=["Bhuj", "Gandhidham", "Mandvi", "Anjar"], state="readonly")
+cb.current(0)
+cb.pack(pady=15)
+root.mainloop()`,
+        explain: "state='readonly' prevents users from typing invalid values; cb.current(0) selects 'Bhuj' by default.",
+        out: "[ Bhuj        ▼ ]  (Dropdown menu)"
+      },
+      {
+        name: "9. Menubutton",
+        def: "A standalone button that opens a dropdown menu when clicked.",
+        use: "Action buttons ('Export As ▼', 'Options ▼') placed anywhere in a window.",
+        attrs: "text, relief, direction (below, above, left, right)",
+        syntax: "mb = tk.Menubutton(parent, text='Options', relief=tk.RAISED)",
+        code: `import tkinter as tk
+root = tk.Tk()
+mb = tk.Menubutton(root, text="Select Course", relief="raised")
+mb.menu = tk.Menu(mb, tearoff=0)
+mb["menu"] = mb.menu
+mb.menu.add_command(label="Python")
+mb.menu.add_command(label="GIS")
+mb.pack(pady=15)
+root.mainloop()`,
+        explain: "A Menu object is attached to the Menubutton's 'menu' attribute; tearoff=0 removes the dashed detach line.",
+        out: "[ Select Course ] -> Clicking shows 'Python' and 'GIS'."
+      },
+      {
+        name: "10. Menu",
+        def: "Creates top-level application menu bars (File, Edit, Help) and cascading submenus.",
+        use: "Notepad, IDEs, and desktop software navigation bars.",
+        attrs: "tearoff=0, add_command(), add_cascade(), add_separator()",
+        syntax: "menubar = tk.Menu(root); root.config(menu=menubar)",
+        code: `import tkinter as tk
+root = tk.Tk()
+menubar = tk.Menu(root)
+file_menu = tk.Menu(menubar, tearoff=0)
+file_menu.add_command(label="New")
+file_menu.add_separator()
+file_menu.add_command(label="Exit", command=root.quit)
+menubar.add_cascade(label="File", menu=file_menu)
+root.config(menu=menubar)
+root.mainloop()`,
+        explain: "add_cascade() attaches File menu to menubar; root.config(menu=menubar) displays it at the top of the window.",
+        out: "Top Menu Bar: [ File ] -> Dropdown: New | --- | Exit"
+      },
+      {
+        name: "11. Canvas",
+        def: "A rectangular drawing area for graphics, shapes (lines, ovals, rectangles, polygons), and images.",
+        use: "Drawing apps, charts, diagrams, simple 2D games.",
+        attrs: "width, height, bg; methods: create_line(), create_rectangle(), create_oval(), create_text()",
+        syntax: "canvas = tk.Canvas(parent, width=300, height=200, bg='white')",
+        code: `import tkinter as tk
+root = tk.Tk()
+c = tk.Canvas(root, width=260, height=150, bg="white")
+c.pack(pady=10)
+c.create_rectangle(20, 20, 120, 90, fill="#5F7A61")
+c.create_oval(140, 20, 230, 110, fill="#B89B82")
+root.mainloop()`,
+        explain: "Coordinates (x1, y1, x2, y2) define the bounding box from top-left to bottom-right.",
+        out: "White canvas showing a sage-green rectangle and a pastel-brown circle."
+      },
+      {
+        name: "12. Frame",
+        def: "An invisible or bordered container widget used to group and organize other widgets.",
+        use: "Separating a form section from a table section; combining pack() and grid() safely.",
+        attrs: "bg, bd, relief, padx, pady, width, height",
+        syntax: "frame = tk.Frame(parent, bd=2, relief='groove')",
+        code: `import tkinter as tk
+root = tk.Tk()
+frm = tk.Frame(root, bg="#EBF1EB", bd=2, relief="groove", padx=15, pady=10)
+frm.pack(padx=15, pady=15)
+tk.Label(frm, text="Inside a Frame", bg="#EBF1EB").pack()
+tk.Button(frm, text="OK").pack(pady=5)
+root.mainloop()`,
+        explain: "Widgets placed inside 'frm' move and align together as a single unit.",
+        out: "A grooved green-tinted box containing a Label and an OK button."
+      },
+      {
+        name: "13. Scale",
+        def: "A graphical slider widget for selecting a numeric value within a range.",
+        use: "Volume control, zoom level, age/price range filters.",
+        attrs: "from_, to, orient (HORIZONTAL/VERTICAL), resolution, command",
+        syntax: "tk.Scale(parent, from_=0, to=100, orient='horizontal')",
+        code: `import tkinter as tk
+root = tk.Tk()
+sc = tk.Scale(root, from_=0, to=100, orient="horizontal", label="Volume")
+sc.set(50)
+sc.pack(pady=15)
+root.mainloop()`,
+        explain: "Note the underscore in from_ (because 'from' is a Python keyword). sc.get() reads the slider value.",
+        out: "Volume: 0 [====●====] 100"
+      },
+      {
+        name: "14. Scrollbar",
+        def: "Provides vertical or horizontal scrolling for scrollable widgets like Text, Listbox, or Treeview.",
+        use: "Long documents in Notepad, large tables of student/employee records.",
+        attrs: "orient (VERTICAL/HORIZONTAL), command=widget.yview",
+        syntax: "sb = tk.Scrollbar(parent, orient='vertical', command=txt.yview)",
+        code: `import tkinter as tk
+root = tk.Tk()
+sb = tk.Scrollbar(root)
+sb.pack(side="right", fill="y")
+txt = tk.Text(root, height=6, width=30, yscrollcommand=sb.set)
+txt.pack(side="left", fill="both", expand=True)
+sb.config(command=txt.yview)
+root.mainloop()`,
+        explain: "Two-way link: txt.yscrollcommand=sb.set updates the scrollbar thumb, and sb.config(command=txt.yview) scrolls the text.",
+        out: "Text area with a working vertical scrollbar on the right."
+      },
+      {
+        name: "15. Spinbox",
+        def: "An Entry-like box with up/down arrows to pick a number from a range or fixed list.",
+        use: "Selecting quantity, year of birth, font size.",
+        attrs: "from_, to, increment, values, width",
+        syntax: "tk.Spinbox(parent, from_=1, to=10, width=10)",
+        code: `import tkinter as tk
+root = tk.Tk()
+sp = tk.Spinbox(root, from_=1, to=20, width=10)
+sp.pack(pady=15)
+root.mainloop()`,
+        explain: "Users can click up/down arrows or type a number; sp.get() returns the current value as a string.",
+        out: "[ 1  ▲▼ ]  (Numeric stepper)"
+      },
+      {
+        name: "16. Progressbar (ttk)",
+        def: "Displays visual progress of a long-running task (determinate % or indeterminate loading).",
+        use: "File downloads, database backups, data import progress.",
+        attrs: "orient, length, mode ('determinate' or 'indeterminate'), value, maximum",
+        syntax: "ttk.Progressbar(parent, length=200, mode='determinate')",
+        code: `import tkinter as tk
+from tkinter import ttk
+root = tk.Tk()
+pb = ttk.Progressbar(root, orient="horizontal", length=220, mode="determinate")
+pb["value"] = 65
+pb.pack(pady=20)
+root.mainloop()`,
+        explain: "Setting pb['value'] = 65 fills 65% of the bar (default maximum is 100).",
+        out: "[█████████████░░░░░░░] 65%"
+      },
+      {
+        name: "17. Treeview (ttk)",
+        def: "Displays tabular data (rows & columns) or hierarchical trees—essential for database GUIs.",
+        use: "Employee/Student record tables, file explorers, inventory lists.",
+        attrs: "columns, show='headings', heading(), column(), insert(), delete()",
+        syntax: "ttk.Treeview(parent, columns=('ID', 'Name'), show='headings')",
+        code: `import tkinter as tk
+from tkinter import ttk
+root = tk.Tk()
+tree = ttk.Treeview(root, columns=("ID", "Name"), show="headings", height=4)
+tree.heading("ID", text="Emp ID")
+tree.heading("Name", text="Employee Name")
+tree.insert("", tk.END, values=(101, "Aarav Patel"))
+tree.insert("", tk.END, values=(102, "Meera Joshi"))
+tree.pack(padx=10, pady=10)
+root.mainloop()`,
+        explain: "show='headings' hides the default empty tree column so it looks like a clean spreadsheet table.",
+        out: "| Emp ID | Employee Name |\n| 101    | Aarav Patel   |\n| 102    | Meera Joshi   |"
+      },
+      {
+        name: "18. Notebook (ttk) & Notepad Concepts",
+        def: "Notebook creates tabbed interfaces (multiple pages in one window). Notepad concepts combine Menu + Text + Scrollbar + filedialog.",
+        use: "Settings dialogs with tabs (General, Display, Account); multi-document text editors.",
+        attrs: "notebook.add(frame, text='Tab Name'); filedialog.askopenfilename() / asksaveasfilename()",
+        syntax: "nb = ttk.Notebook(root); nb.add(tab1, text='Tab 1')",
+        code: `import tkinter as tk
+from tkinter import ttk
+root = tk.Tk()
+nb = ttk.Notebook(root)
+t1 = tk.Frame(nb); tk.Label(t1, text="Unit 1 Notes").pack(pady=20)
+t2 = tk.Frame(nb); tk.Label(t2, text="Unit 2 Notes").pack(pady=20)
+nb.add(t1, text="Tkinter")
+nb.add(t2, text="GIS")
+nb.pack(expand=True, fill="both")
+root.mainloop()`,
+        explain: "Each tab is a Frame added to the Notebook via nb.add(). For Notepad, see Assignment 1 Program 2.",
+        out: "[ Tkinter | GIS ]  (Clickable tabbed window)"
+      }
+    ];
+
+    document.getElementById("u1-widgets-container").innerHTML = tkinterWidgets.map((w, i) =>
+      makeAccordion(`w-${i}`, w.name, `
+        <p><strong>Definition:</strong> ${w.def}</p>
+        <p style="margin-top:6px;"><strong>Purpose &amp; Real-World Use:</strong> ${w.use}</p>
+        <p style="margin-top:6px;"><strong>Important Attributes:</strong> <code>${w.attrs}</code></p>
+        <p style="margin-top:6px;"><strong>Syntax:</strong> <code>${w.syntax}</code></p>
+        ${makeCodeBlock(w.code)}
+        <p><strong>Line-by-Line Explanation:</strong> ${w.explain}</p>
+        <div class="output-box"><span class="output-label">Expected Output / Visual Preview</span>${escapeHtml(w.out)}</div>
+      `, i === 0)
+    ).join("");
+
+    /* =====================================================================
+       SECTION 2 DATA: ALL 14 PYTHON GIS & DATA LIBRARIES
+       ===================================================================== */
+    const gisLibraries = [
+      { name: "1. Pandas", what: "High-level tabular data analysis library (DataFrames & Series).", why: "Makes reading, cleaning, filtering, and aggregating CSV/Excel data effortless.", role: "Handles attribute data (census, literacy, sales) before merging with GIS maps.", code: `import pandas as pd\ndf = pd.read_csv("students.csv")\nprint(df.head())` },
+      { name: "2. NumPy", what: "Fundamental library for fast multi-dimensional arrays and math operations.", why: "Provides vectorized numerical computation much faster than Python lists.", role: "Underpins raster pixel grids, coordinate arrays, and statistical calculations.", code: `import numpy as np\ncoords = np.array([[23.24, 69.66], [22.30, 70.80]])\nprint(coords.mean(axis=0))` },
+      { name: "3. SciPy", what: "Scientific and technical computing library built on NumPy.", why: "Provides advanced optimization, interpolation, and spatial distance algorithms.", role: "Used in spatial interpolation, KD-trees, and scientific GIS modeling.", code: `from scipy.spatial import distance\nprint(distance.euclidean((0, 0), (3, 4)))  # 5.0` },
+      { name: "4. Matplotlib", what: "Core 2D plotting and data visualization library in Python.", why: "Gives full control over charts, titles, legends, colors, and image exports.", role: "GeoPandas uses Matplotlib under the hood to render and save maps (plt.savefig).", code: `import matplotlib.pyplot as plt\nplt.plot([1, 2, 3], [10, 20, 25])\nplt.title("Simple Plot"); plt.show()` },
+      { name: "5. Bokeh", what: "Interactive web-based visualization library.", why: "Creates zoomable, hoverable HTML charts and dashboards for browsers.", role: "Used to build interactive web GIS maps with tooltips showing district stats.", code: `from bokeh.plotting import figure, show\np = figure(title="Interactive Chart")\np.circle([1, 2, 3], [4, 6, 5], size=12)\nshow(p)` },
+      { name: "6. GeoPandas", what: "Extends Pandas DataFrames to support spatial/geographic geometries.", why: "Combines easy Pandas table operations with GIS mapping and spatial joins.", role: "Primary Unit 2 library for reading Shapefiles/GeoJSON, filtering regions, and plotting maps.", code: `import geopandas as gpd\nworld = gpd.read_file("ne_110m_admin_0_countries.shp")\nworld.plot()` },
+      { name: "7. Shapely", what: "Library for creating and manipulating 2D planar geometric objects.", why: "Provides geometric predicates (contains, intersects) and operations (buffer, union).", role: "Powers every geometry cell (Point, LineString, Polygon) inside a GeoPandas GeoDataFrame.", code: `from shapely.geometry import Point\nbhuj = Point(69.6669, 23.2420)\nprint(bhuj.buffer(0.5).area)` },
+      { name: "8. Fiona", what: "Python wrapper around GDAL/OGR for reading and writing vector GIS files.", why: "Handles low-level file I/O for Shapefiles, GeoJSON, and GeoPackage formats.", role: "Works behind the scenes when GeoPandas calls gpd.read_file() or to_file().", code: `import fiona\nwith fiona.open("districts.shp") as src:\n    print(src.crs, len(src))` },
+      { name: "9. PyProj", what: "Python interface to the PROJ cartographic projections library.", why: "Converts coordinates between different Coordinate Reference Systems (CRS).", role: "Ensures maps align accurately when reprojecting from lat/lon (EPSG:4326) to meters (EPSG:3857).", code: `from pyproj import Transformer\nt = Transformer.from_crs("EPSG:4326", "EPSG:3857")\nprint(t.transform(23.24, 69.66))` },
+      { name: "10. PySAL", what: "Python Spatial Analysis Library for spatial statistics and econometrics.", why: "Detects geographic clusters, hotspots, and spatial autocorrelation.", role: "Used in advanced GIS to test if high literacy or crime rates cluster geographically.", code: `# Conceptual usage with libpysal\nimport libpysal\n# w = libpysal.weights.Queen.from_dataframe(gdf)` },
+      { name: "11. Geopy", what: "Geocoding client library for converting addresses to lat/lon coordinates.", why: "Easily finds coordinates of cities/landmarks and computes real-world geodesic distances.", role: "Turns text addresses ('Bhuj, Gujarat') into Points for GIS mapping.", code: `from geopy.distance import geodesic\nbhuj = (23.2420, 69.6669); rajkot = (22.3039, 70.8022)\nprint(round(geodesic(bhuj, rajkot).km, 1), "km")` },
+      { name: "12. Cartopy", what: "Cartographic library for publication-quality maps and map projections.", why: "Adds coastlines, borders, gridlines, and accurate globe projections to Matplotlib.", role: "Ideal for meteorology, oceanography, and world-scale projection maps.", code: `import cartopy.crs as ccrs, matplotlib.pyplot as plt\nax = plt.axes(projection=ccrs.PlateCarree())\nax.coastlines(); plt.show()` },
+      { name: "13. Rasterio", what: "Library for reading, writing, and analyzing raster GIS datasets (GeoTIFF).", why: "Reads satellite imagery and elevation grids directly into NumPy arrays.", role: "Complements GeoPandas (vector) by handling raster data like Landsat/DEM images.", code: `import rasterio\nwith rasterio.open("elevation.tif") as src:\n    band1 = src.read(1)\n    print(band1.shape)` },
+      { name: "14. Rtree", what: "Spatial indexing library using R-tree data structures.", why: "Dramatically speeds up spatial queries (e.g., finding which polygon contains a point).", role: "Used internally by GeoPandas for fast spatial joins (sjoin) on large datasets.", code: `from rtree import index\nidx = index.Index()\nidx.insert(0, (69.0, 23.0, 70.0, 24.0))\nprint(list(idx.intersection((69.5, 23.2, 69.7, 23.5))))` }
+    ];
+
+    document.getElementById("u2-libs-container").innerHTML = gisLibraries.map((lib, i) =>
+      makeAccordion(`lib-${i}`, lib.name, `
+        <p><strong>What it is:</strong> ${lib.what}</p>
+        <p style="margin-top:6px;"><strong>Why it is used:</strong> ${lib.why}</p>
+        <p style="margin-top:6px;"><strong>Relation to GIS / Data Analysis:</strong> ${lib.role}</p>
+        ${makeCodeBlock(lib.code)}
+      `, i === 0)
+    ).join("");
+
+    /* =====================================================================
+       SECTION 3 CODE SNIPPETS
+       ===================================================================== */
+    document.getElementById("u3-mod-code").innerHTML = makeCodeBlock(`# File 1: calc_module.py (User-defined module)
+def add(a, b):
+    return a + b
+
+# File 2: main.py (Importing the module)
+import calc_module
+print("Sum:", calc_module.add(10, 20))  # Output: Sum: 30`);
+
+    document.getElementById("u3-legb-code").innerHTML = makeCodeBlock(`x = "Global Variable"
+
+def outer():
+    x = "Enclosing Variable"
+    def inner():
+        x = "Local Variable"
+        print("Inside inner():", x)  # Finds Local first
+    inner()
+    print("Inside outer():", x)      # Finds Enclosing
+
+outer()
+print("At top level:", x)            # Finds Global`);
+
+    document.getElementById("u3-path-code").innerHTML = makeCodeBlock(`import sys
+# View all directories Python searches for modules
+for path in sys.path:
+    print(path)
+
+# Setting PYTHONPATH in Command Prompt (Windows):
+#   set PYTHONPATH=C:\\my_python_modules
+# Setting PYTHONPATH in Linux/macOS Terminal:
+#   export PYTHONPATH="/home/user/my_python_modules"`);
+
+    /* =====================================================================
+       SECTION 4 CODE SNIPPET (FLASK)
+       ===================================================================== */
+    document.getElementById("flask-code").innerHTML = makeCodeBlock(`from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "<h1>Hello from Flask!</h1>"
+
+if __name__ == "__main__":
+    app.run(debug=True)`);
+
+    /* =====================================================================
+       SECTION 5: ASSIGNMENT 1 (TKINTER ONLY — 4 COMPLETE PROGRAMS)
+       ===================================================================== */
+    const assign1Programs = [
+      {
+        title: "Program 1: Interactive Student Registration Form",
+        problem: "Create a Tkinter GUI form to register a student with Name, Gender (Radiobutton), Course (Combobox), and Agreement (Checkbutton) with input validation.",
+        purpose: "Demonstrates combining multiple input widgets with grid() layout and validating user input before submission.",
+        code: `import tkinter as tk
+from tkinter import ttk, messagebox
+
+def submit_form():
+    name = entry_name.get().strip()
+    course = combo_course.get()
+    if not name:
+        messagebox.showerror("Validation Error", "Please enter Student Name.")
+        return
+    if agree_var.get() == 0:
+        messagebox.showwarning("Warning", "Please accept the terms.")
+        return
+    messagebox.showinfo("Registered", f"Name: {name}\\nGender: {gender_var.get()}\\nCourse: {course}")
+
+root = tk.Tk()
+root.title("Assignment 1 - Student Registration Form")
+root.geometry("380x280")
+
+tk.Label(root, text="Student Name:").grid(row=0, column=0, padx=10, pady=10, sticky="w")
+entry_name = tk.Entry(root, width=25)
+entry_name.grid(row=0, column=1, padx=10, pady=10)
+
+tk.Label(root, text="Gender:").grid(row=1, column=0, padx=10, pady=8, sticky="w")
+gender_var = tk.StringVar(value="Female")
+frm_g = tk.Frame(root)
+frm_g.grid(row=1, column=1, sticky="w")
+tk.Radiobutton(frm_g, text="Female", variable=gender_var, value="Female").pack(side="left")
+tk.Radiobutton(frm_g, text="Male", variable=gender_var, value="Male").pack(side="left")
+
+tk.Label(root, text="Course:").grid(row=2, column=0, padx=10, pady=8, sticky="w")
+combo_course = ttk.Combobox(root, values=["BCA", "MCA", "BSc IT", "MSc IT"], state="readonly")
+combo_course.current(0)
+combo_course.grid(row=2, column=1, padx=10, pady=8, sticky="w")
+
+agree_var = tk.IntVar()
+tk.Checkbutton(root, text="I confirm details are correct", variable=agree_var).grid(row=3, column=0, columnspan=2, pady=8)
+
+tk.Button(root, text="Register", command=submit_form, bg="#5F7A61", fg="white", width=15).grid(row=4, column=0, columnspan=2, pady=12)
+root.mainloop()`,
+        funcs: "StringVar()/IntVar() hold widget state; combo_course.current(0) picks default item; messagebox displays alerts.",
+        out: "A structured registration form window; clicking Register validates fields and shows a summary popup.",
+        viva: "Q: Why did we put Radiobuttons inside a Frame? A: So we can pack() them side-by-side while the main window uses grid()."
+      },
+      {
+        title: "Program 2: Simple Notepad Text Editor",
+        problem: "Build a functional Notepad application using Tkinter Menu, Text, Scrollbar, and filedialog (New, Open, Save, Exit).",
+        purpose: "Demonstrates menu bars, file I/O dialogs, and scrollable multi-line text editing.",
+        code: `import tkinter as tk
+from tkinter import filedialog, messagebox
+
+def new_file():
+    text_area.delete("1.0", tk.END)
+
+def open_file():
+    path = filedialog.askopenfilename(filetypes=[("Text Files", "*.txt"), ("All Files", "*.*")])
+    if path:
+        with open(path, "r", encoding="utf-8") as f:
+            text_area.delete("1.0", tk.END)
+            text_area.insert("1.0", f.read())
+
+def save_file():
+    path = filedialog.asksaveasfilename(defaultextension=".txt", filetypes=[("Text Files", "*.txt")])
+    if path:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text_area.get("1.0", tk.END))
+        messagebox.showinfo("Saved", "File saved successfully!")
+
+root = tk.Tk()
+root.title("Assignment 1 - Simple Notepad")
+root.geometry("550x380")
+
+menubar = tk.Menu(root)
+file_menu = tk.Menu(menubar, tearoff=0)
+file_menu.add_command(label="New", command=new_file)
+file_menu.add_command(label="Open", command=open_file)
+file_menu.add_command(label="Save", command=save_file)
+file_menu.add_separator()
+file_menu.add_command(label="Exit", command=root.quit)
+menubar.add_cascade(label="File", menu=file_menu)
+root.config(menu=menubar)
+
+scroll = tk.Scrollbar(root)
+scroll.pack(side="right", fill="y")
+text_area = tk.Text(root, wrap="word", yscrollcommand=scroll.set, font=("Consolas", 11))
+text_area.pack(expand=True, fill="both")
+scroll.config(command=text_area.yview)
+
+root.mainloop()`,
+        funcs: "filedialog.askopenfilename() opens OS file picker; text_area.delete('1.0', tk.END) clears all text.",
+        out: "A resizable Notepad window with a File menu capable of creating, opening, and saving .txt files.",
+        viva: "Q: What does tearoff=0 do in tk.Menu? A: It removes the dashed line that allows detaching a menu into a floating window."
+      },
+      {
+        title: "Program 3: Employee Management GUI Interface (In-Memory Treeview)",
+        problem: "Design a Tkinter interface using Frame and ttk.Treeview to add, display, and delete employee records in memory.",
+        purpose: "Teaches tabular data display using Treeview without requiring a database (pure Tkinter).",
+        code: `import tkinter as tk
+from tkinter import ttk, messagebox
+
+def add_emp():
+    eid, name, dept = e_id.get().strip(), e_name.get().strip(), e_dept.get().strip()
+    if not eid or not name:
+        messagebox.showerror("Error", "ID and Name are required.")
+        return
+    tree.insert("", tk.END, values=(eid, name, dept))
+    e_id.delete(0, tk.END); e_name.delete(0, tk.END); e_dept.delete(0, tk.END)
+
+def delete_emp():
+    selected = tree.selection()
+    if not selected:
+        messagebox.showwarning("Select", "Please select a row to delete.")
+        return
+    for item in selected:
+        tree.delete(item)
+
+root = tk.Tk()
+root.title("Assignment 1 - Employee GUI")
+root.geometry("500x340")
+
+frm = tk.Frame(root, pady=10)
+frm.pack()
+tk.Label(frm, text="ID:").grid(row=0, column=0); e_id = tk.Entry(frm, width=10); e_id.grid(row=0, column=1, padx=5)
+tk.Label(frm, text="Name:").grid(row=0, column=2); e_name = tk.Entry(frm, width=15); e_name.grid(row=0, column=3, padx=5)
+tk.Label(frm, text="Dept:").grid(row=0, column=4); e_dept = tk.Entry(frm, width=12); e_dept.grid(row=0, column=5, padx=5)
+
+btn_frm = tk.Frame(root, pady=5)
+btn_frm.pack()
+tk.Button(btn_frm, text="Add Record", command=add_emp, bg="#5F7A61", fg="white").pack(side="left", padx=6)
+tk.Button(btn_frm, text="Delete Selected", command=delete_emp).pack(side="left", padx=6)
+
+tree = ttk.Treeview(root, columns=("ID", "Name", "Dept"), show="headings", height=10)
+for col in ("ID", "Name", "Dept"):
+    tree.heading(col, text=col)
+    tree.column(col, width=140)
+tree.pack(fill="both", expand=True, padx=12, pady=10)
+
+root.mainloop()`,
+        funcs: "tree.insert('', tk.END, values=...) adds a row; tree.selection() returns currently clicked row IDs.",
+        out: "Input bar at top, Add/Delete buttons in middle, and a 3-column employee table below.",
+        viva: "Q: Why use show='headings' in Treeview? A: To hide the default blank #0 tree column."
+      },
+      {
+        title: "Program 4: Interactive Event Handling & Canvas Drawing Demo",
+        problem: "Create a Tkinter Canvas where left-clicking draws a circle whose radius is controlled by a Scale widget, and pressing 'c' clears the canvas.",
+        purpose: "Demonstrates mouse/keyboard event binding (.bind()) and dynamic Canvas graphics.",
+        code: `import tkinter as tk
+
+def draw_circle(event):
+    r = size_scale.get()
+    x, y = event.x, event.y
+    canvas.create_oval(x - r, y - r, x + r, y + r, fill="#5F7A61", outline="#232724")
+
+def clear_canvas(event=None):
+    canvas.delete("all")
+
+root = tk.Tk()
+root.title("Assignment 1 - Canvas & Events")
+
+size_scale = tk.Scale(root, from_=5, to=40, orient="horizontal", label="Circle Radius")
+size_scale.set(15)
+size_scale.pack()
+
+canvas = tk.Canvas(root, width=400, height=250, bg="white")
+canvas.pack(padx=10, pady=10)
+
+# Bind mouse click and keyboard key 'c'
+canvas.bind("<Button-1>", draw_circle)
+root.bind("c", clear_canvas)
+
+tk.Label(root, text="Left-click to draw | Press 'c' to clear").pack(pady=4)
+root.mainloop()`,
+        funcs: "event.x and event.y give exact mouse click coordinates; canvas.delete('all') wipes all shapes.",
+        out: "Interactive white drawing board that stamps sage-green circles where clicked.",
+        viva: "Q: What argument does Tkinter automatically pass to a bound event function? A: An Event object containing x, y, keysym, etc."
+      }
+    ];
+
+    document.getElementById("assign1-container").innerHTML = assign1Programs.map((p, i) =>
+      makeAccordion(`a1-${i}`, p.title, `
+        <p><strong>Problem Statement:</strong> ${p.problem}</p>
+        <p style="margin-top:6px;"><strong>Purpose &amp; Working:</strong> ${p.purpose}</p>
+        ${makeCodeBlock(p.code)}
+        <p><strong>Important Functions:</strong> ${p.funcs}</p>
+        <div class="output-box"><span class="output-label">Expected Output</span>${escapeHtml(p.out)}</div>
+        <p><strong>Viva Question:</strong> ${p.viva}</p>
+      `, i === 0)
+    ).join("");
+
+    /* =====================================================================
+       SECTION 6: ASSIGNMENT 2 — ALL 10 PROGRAMS (COMPLETE & DETAILED)
+       ===================================================================== */
+    const assign2Programs = [
+      {
+        num: 1,
+        title: "Program 1: Student Database Management System (SQLite)",
+        problem: "Create a menu-driven Python program using SQLite to manage student records: create table, insert, search by roll number, update marks, delete, and display all records.",
+        def: "A CRUD (Create, Read, Update, Delete) console application backed by a local SQLite database file.",
+        purpose: "Teaches core relational database operations, parameterized SQL queries (preventing SQL injection), and fetchone() vs fetchall().",
+        libs: "sqlite3 (Built-in Python library for serverless SQLite databases).",
+        algo: "1. Connect to students.db & create cursor. 2. Create 'students' table if not exists. 3. Loop menu for Insert, Search (fetchone), Update, Delete, Display All (fetchall). 4. Commit changes after write operations. 5. Close connection on exit.",
+        code: `import sqlite3
+
+# 1. Connect to SQLite database (creates file if it doesn't exist)
+conn = sqlite3.connect("students.db")
+cursor = conn.cursor()
+
+# 2. Create students table
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    roll_no INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    marks REAL
+)
+""")
+conn.commit()
+
+while True:
+    print("\\n--- STUDENT DATABASE MENU ---")
+    print("1. Insert  2. Search  3. Update Marks  4. Delete  5. Display All  6. Exit")
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        roll = int(input("Roll No: "))
+        name = input("Name: ")
+        marks = float(input("Marks: "))
+        try:
+            cursor.execute("INSERT INTO students VALUES (?, ?, ?)", (roll, name, marks))
+            conn.commit()
+            print("Student inserted successfully.")
+        except sqlite3.IntegrityError:
+            print("Error: Roll number already exists!")
+
+    elif choice == "2":
+        roll = int(input("Enter Roll No to search: "))
+        cursor.execute("SELECT * FROM students WHERE roll_no = ?", (roll,))
+        record = cursor.fetchone()  # Returns single tuple or None
+        print("Found:", record if record else "Student not found.")
+
+    elif choice == "3":
+        roll = int(input("Roll No to update: "))
+        new_marks = float(input("New Marks: "))
+        cursor.execute("UPDATE students SET marks = ? WHERE roll_no = ?", (new_marks, roll))
+        conn.commit()
+        print("Updated rows:", cursor.rowcount)
+
+    elif choice == "4":
+        roll = int(input("Roll No to delete: "))
+        cursor.execute("DELETE FROM students WHERE roll_no = ?", (roll,))
+        conn.commit()
+        print("Deleted rows:", cursor.rowcount)
+
+    elif choice == "5":
+        cursor.execute("SELECT * FROM students")
+        rows = cursor.fetchall()  # Returns list of all tuples
+        for r in rows:
+            print(r)
+
+    elif choice == "6":
+        break
+
+conn.close()`,
+        funcs: "cursor.execute(..., (?)) uses safe placeholders; fetchone() returns 1 row (or None); fetchall() returns a list of all rows; conn.commit() saves changes permanently.",
+        out: "Interactive menu allowing adding (101, 'Aarav', 88.5), searching by roll_no, updating marks, deleting, and listing all rows.",
+        errors: "sqlite3.IntegrityError if duplicate primary key is inserted (handled via try/except). Forgetting conn.commit() causes changes to vanish after program closes.",
+        viva: "Q: Difference between fetchone() and fetchall()? A: fetchone() returns the next single row as a tuple (or None), while fetchall() returns all remaining rows as a list of tuples."
+      },
+      {
+        num: 2,
+        title: "Program 2: CSV to SQLite Integration",
+        problem: "Read a CSV file using Pandas, create a SQLite database, import all CSV records into a table using to_sql(), and display the total count of imported records.",
+        def: "An ETL (Extract, Transform, Load) script that migrates flat CSV spreadsheet data into a structured SQLite database.",
+        purpose: "Real-world organizations regularly import CSV exports from Excel/ERP systems into SQL databases for querying.",
+        libs: "pandas (reads CSV & writes to SQL), sqlite3 (connects to SQLite database).",
+        algo: "1. Read CSV into Pandas DataFrame. 2. Connect to SQLite DB. 3. Use df.to_sql() to create/populate table. 4. Query SELECT COUNT(*) from SQLite to verify total imported rows. 5. Close connection.",
+        code: `import pandas as pd
+import sqlite3
+
+# 1. Read CSV file into a Pandas DataFrame
+df = pd.read_csv("employees.csv")
+print("CSV Preview:\\n", df.head())
+
+# 2. Connect to SQLite database
+conn = sqlite3.connect("company.db")
+
+# 3. Import DataFrame directly into SQLite table
+df.to_sql("employees", conn, if_exists="replace", index=False)
+print("Data imported into 'employees' table successfully.")
+
+# 4. Count imported records using SQL
+cursor = conn.cursor()
+cursor.execute("SELECT COUNT(*) FROM employees")
+total_records = cursor.fetchone()[0]
+print("Total records in SQLite table:", total_records)
+
+conn.close()`,
+        funcs: "pd.read_csv() loads CSV; df.to_sql('employees', conn, if_exists='replace', index=False) creates the table and inserts all rows without writing the Pandas row index.",
+        out: "CSV Preview: ...\nData imported into 'employees' table successfully.\nTotal records in SQLite table: 50",
+        errors: "FileNotFoundError if employees.csv is not in the same folder. Using if_exists='fail' (default) raises ValueError if run twice—use 'replace' or 'append'.",
+        viva: "Q: What does index=False do in to_sql()? A: It prevents Pandas from creating an extra unwanted 'index' column in the SQLite table."
+      },
+      {
+        num: 3,
+        title: "Program 3: Data Cleaning and Missing Value Analysis",
+        problem: "Load an employee dataset, identify missing values, calculate average salary, replace missing salaries with the average, remove rows with missing names, and display the cleaned dataset.",
+        def: "Data preprocessing script that handles incomplete/NaN records before analysis.",
+        purpose: "Real-world datasets almost always have blank cells; cleaning prevents skewed averages and program crashes.",
+        libs: "pandas (DataFrame missing value detection and imputation).",
+        algo: "1. Load CSV. 2. Print missing count per column using isnull().sum(). 3. Compute mean salary. 4. Fill missing salaries with mean using fillna(). 5. Drop rows where Name is NaN using dropna(subset=['Name']). 6. Print cleaned DataFrame.",
+        code: `import pandas as pd
+
+# 1. Load dataset
+df = pd.read_csv("emp_dirty.csv")
+
+# 2. Identify missing values per column
+print("Missing Values Before Cleaning:\\n", df.isnull().sum())
+
+# 3. Calculate average salary (ignores NaN automatically)
+avg_salary = df["Salary"].mean()
+print(f"\\nAverage Salary: {avg_salary:.2f}")
+
+# 4. Replace missing salaries with average salary
+df["Salary"] = df["Salary"].fillna(avg_salary)
+
+# 5. Remove rows where 'Name' is missing
+df_cleaned = df.dropna(subset=["Name"])
+
+# 6. Display cleaned dataset
+print("\\nCleaned Dataset:\\n", df_cleaned)
+print("\\nMissing Values After Cleaning:\\n", df_cleaned.isnull().sum())`,
+        funcs: "isnull().sum() counts NaNs; .mean() computes average; fillna() replaces NaNs; dropna(subset=['Name']) drops rows only if Name is missing.",
+        out: "Shows missing counts before cleaning, average salary (e.g., 45200.00), cleaned table, and 0 missing values after cleaning.",
+        errors: "KeyError if column name case doesn't match CSV (e.g., 'salary' vs 'Salary').",
+        viva: "Q: Difference between fillna() and dropna()? A: fillna() replaces missing values with a specified value (like mean), whereas dropna() removes rows/columns containing missing values."
+      },
+      {
+        num: 4,
+        title: "Program 4: Duplicate Record Identification",
+        problem: "Import customer data from CSV, identify duplicate records, display the duplicates, remove them, and export the cleaned dataset to a new CSV.",
+        def: "Deduplication utility to ensure data integrity in customer databases.",
+        purpose: "Prevents double-billing, duplicate marketing emails, and inflated customer counts.",
+        libs: "pandas (duplicated, drop_duplicates, to_csv).",
+        algo: "1. Read customers.csv. 2. Find duplicates with df[df.duplicated()]. 3. Print duplicate rows. 4. Remove duplicates with drop_duplicates(). 5. Export to customers_cleaned.csv.",
+        code: `import pandas as pd
+
+# 1. Import customer data
+df = pd.read_csv("customers.csv")
+print("Total rows before:", len(df))
+
+# 2. Identify duplicate records
+duplicates = df[df.duplicated(keep=False)]
+print("\\nDuplicate Records Found:\\n", duplicates)
+
+# 3. Remove duplicate records (keeps first occurrence)
+df_clean = df.drop_duplicates()
+print("\\nTotal rows after removing duplicates:", len(df_clean))
+
+# 4. Export cleaned CSV
+df_clean.to_csv("customers_cleaned.csv", index=False)
+print("Cleaned data exported to 'customers_cleaned.csv'.")`,
+        funcs: "df.duplicated(keep=False) marks all copies of duplicated rows so you can inspect them; drop_duplicates() keeps the first occurrence and deletes extras.",
+        out: "Total rows before: 25\nDuplicate Records Found: [lists repeated rows]\nTotal rows after removing duplicates: 21\nCleaned data exported to 'customers_cleaned.csv'.",
+        errors: "Forgetting index=False in to_csv() adds an unnamed index column to the exported file.",
+        viva: "Q: What does keep='first' vs keep=False mean in duplicated()? A: keep='first' marks only subsequent copies as True; keep=False marks all copies (including the first) as True."
+      },
+      {
+        num: 5,
+        title: "Program 5: Student Result Analysis",
+        problem: "Load student marks from CSV, calculate total marks and percentage, assign grades (A, B, C, D, Fail), and export the result to CSV and Excel.",
+        def: "Automated academic grading and report generation script.",
+        purpose: "Eliminates manual calculation errors when processing hundreds of university exam results.",
+        libs: "pandas (calculations & export), openpyxl (engine required by Pandas for .xlsx Excel export).",
+        algo: "1. Read marks CSV. 2. Sum subject columns for Total. 3. Compute Percentage = (Total / Max) * 100. 4. Apply grading function. 5. Export to CSV and Excel.",
+        code: `import pandas as pd
+
+# 1. Load student marks
+df = pd.read_csv("student_marks.csv")
+
+# 2. Calculate Total and Percentage (assuming 3 subjects of 100 marks each)
+df["Total"] = df["Python"] + df["GIS"] + df["SQLite"]
+df["Percentage"] = (df["Total"] / 300) * 100
+
+# 3. Grade assignment function
+def assign_grade(pct):
+    if pct >= 80:
+        return "A"
+    elif pct >= 65:
+        return "B"
+    elif pct >= 50:
+        return "C"
+    elif pct >= 35:
+        return "D"
+    else:
+        return "Fail"
+
+df["Grade"] = df["Percentage"].apply(assign_grade)
+
+print(df)
+
+# 4. Export to CSV and Excel
+df.to_csv("student_results.csv", index=False)
+df.to_excel("student_results.xlsx", index=False)
+print("Results exported to CSV and Excel successfully.")`,
+        funcs: "df['Percentage'].apply(assign_grade) runs our custom Python function on every row; to_excel() writes an .xlsx workbook.",
+        out: "Displays DataFrame with Total, Percentage, and Grade columns, and creates student_results.csv & student_results.xlsx.",
+        errors: "ModuleNotFoundError: No module named 'openpyxl' when calling to_excel()—fix with 'pip install openpyxl'.",
+        viva: "Q: What does the .apply() method do in Pandas? A: It applies a custom function along every element of a Series (column) or every row of a DataFrame."
+      },
+      {
+        num: 6,
+        title: "Program 6: GIS Analysis using GeoPandas (World, Asia & India)",
+        problem: "Load Natural Earth country data, display a world map, filter Asian countries, highlight India in a distinct color, and display country name labels.",
+        def: "Vector GIS mapping and region-highlighting program using GeoPandas and Matplotlib.",
+        purpose: "Teaches reading shapefiles, spatial filtering, layered plotting, and map annotation.",
+        libs: "geopandas (spatial DataFrame & plotting), matplotlib.pyplot (figure display & annotations).",
+        algo: "1. Read Natural Earth shapefile. 2. Plot World map. 3. Filter CONTINENT == 'Asia'. 4. Filter NAME == 'India'. 5. Plot Asia, overlay India in orange, annotate country names using representative_point().",
+        code: `import geopandas as gpd
+import matplotlib.pyplot as plt
+
+# 1. Load Natural Earth country shapefile
+world = gpd.read_file("ne_110m_admin_0_countries.shp")
+
+# 2. Display World Map
+world.plot(figsize=(10, 5), color="lightgrey", edgecolor="black")
+plt.title("World Map")
+plt.show()
+
+# 3. Filter Asian countries and India
+asia = world[world["CONTINENT"] == "Asia"]
+india = asia[asia["NAME"] == "India"]
+
+# 4. Plot Asia and highlight India
+fig, ax = plt.subplots(figsize=(10, 8))
+asia.plot(ax=ax, color="#DCE8DD", edgecolor="black")
+india.plot(ax=ax, color="#E07A5F", edgecolor="darkred", linewidth=1.5)
+
+# 5. Display country labels
+for idx, row in asia.iterrows():
+    pt = row.geometry.representative_point()
+    ax.annotate(text=row["NAME"], xy=(pt.x, pt.y), ha="center", fontsize=6)
+
+plt.title("Asian Countries (India Highlighted)")
+plt.axis("off")
+plt.show()`,
+        funcs: "gpd.read_file() loads Shapefile; ax=ax layers India on top of Asia; representative_point() guarantees the label sits inside the country's polygon.",
+        out: "Window 1: Full grey world map. Window 2: Map of Asia in soft green with India highlighted in terracotta/orange and country names labeled.",
+        errors: "Note: In GeoPandas 1.0+, gpd.datasets.get_path('naturalearth_lowres') was removed—always download and pass the local .shp file path directly!",
+        viva: "Q: Why use representative_point() instead of centroid for labels? A: For curved/C-shaped countries, a centroid can fall outside the country's border, whereas representative_point() is guaranteed to be inside."
+      },
+      {
+        num: 7,
+        title: "Program 7: SQLite Database Backup & Restore Utility",
+        problem: "Connect to SQLite, create a sample database, generate a complete SQL dump using iterdump() saved with current date & time in the filename, and restore the database into a new file.",
+        def: "Automated database disaster-recovery utility using SQLite dumps.",
+        purpose: "Protects critical institutional data against corruption or accidental deletion via timestamped backups.",
+        libs: "sqlite3 (iterdump, executescript), datetime (timestamped filename).",
+        algo: "1. Create sample DB & insert rows. 2. Build filename with datetime.now().strftime(). 3. Write conn.iterdump() lines to .sql file. 4. Connect to new DB, read .sql file, run executescript() to restore.",
+        code: `import sqlite3
+from datetime import datetime
+
+# 1. Create sample database
+conn = sqlite3.connect("college.db")
+cur = conn.cursor()
+cur.execute("CREATE TABLE IF NOT EXISTS courses (id INTEGER PRIMARY KEY, title TEXT)")
+cur.execute("INSERT OR IGNORE INTO courses VALUES (1, 'Advanced Python')")
+cur.execute("INSERT OR IGNORE INTO courses VALUES (2, 'GIS Mapping')")
+conn.commit()
+
+# 2. Generate timestamped backup filename
+timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+backup_file = f"college_backup_{timestamp}.sql"
+
+# 3. Create complete database dump using iterdump()
+with open(backup_file, "w", encoding="utf-8") as f:
+    for line in conn.iterdump():
+        f.write(f"{line}\\n")
+conn.close()
+print("Backup created successfully:", backup_file)
+
+# 4. Restore database into a new SQLite file
+restore_conn = sqlite3.connect("college_restored.db")
+with open(backup_file, "r", encoding="utf-8") as f:
+    sql_script = f.read()
+
+restore_conn.executescript(sql_script)
+print("Restored Records:", restore_conn.execute("SELECT * FROM courses").fetchall())
+restore_conn.close()`,
+        funcs: "conn.iterdump() exports schema + data as SQL text; restore_conn.executescript() executes the entire multi-statement SQL file in one call.",
+        out: "Backup created successfully: college_backup_20261206_203500.sql\nRestored Records: [(1, 'Advanced Python'), (2, 'GIS Mapping')]",
+        errors: "Using execute() instead of executescript() raises sqlite3.Warning because execute() only runs one SQL statement at a time.",
+        viva: "Q: What does a SQLite dump file contain? A: Plain-text SQL commands (BEGIN TRANSACTION, CREATE TABLE, INSERT INTO, COMMIT) that recreate the database."
+      },
+      {
+        num: 8,
+        title: "Program 8: Sales Data Transformation & Summary Report",
+        problem: "Load a sales dataset, calculate Sales = Quantity * Price, filter sales greater than ₹10,000, group by Category, calculate total sales per category, and export a summary report.",
+        def: "Business intelligence transformation script using Pandas vector math and groupby aggregation.",
+        purpose: "Used by retail/e-commerce managers to identify top-performing product categories.",
+        libs: "pandas (calculated columns, boolean filtering, groupby, to_csv).",
+        algo: "1. Read sales.csv. 2. Create Sales = Quantity * Price. 3. Filter Sales > 10000. 4. Group by Category and sum Sales. 5. Export summary to CSV.",
+        code: `import pandas as pd
+
+# 1. Load sales dataset
+df = pd.read_csv("sales.csv")
+
+# 2. Calculate Sales = Quantity * Price
+df["Sales"] = df["Quantity"] * df["Price"]
+
+# 3. Filter sales greater than Rs. 10,000
+high_sales = df[df["Sales"] > 10000]
+print("High Value Sales (> 10,000):\\n", high_sales)
+
+# 4. Group by Category and calculate total sales
+summary = high_sales.groupby("Category", as_index=False)["Sales"].sum()
+summary.rename(columns={"Sales": "Total_Sales"}, inplace=True)
+print("\\nCategory Sales Summary:\\n", summary)
+
+# 5. Export summary report
+summary.to_csv("sales_summary_report.csv", index=False)
+print("Summary report exported to 'sales_summary_report.csv'.")`,
+        funcs: "df['Quantity'] * df['Price'] multiplies entire columns element-wise; groupby('Category')['Sales'].sum() aggregates totals per category.",
+        out: "Displays filtered high-value transactions, grouped category totals, and saves sales_summary_report.csv.",
+        errors: "TypeError if Price or Quantity contains currency symbols like '₹500'—ensure numeric columns are clean integers/floats.",
+        viva: "Q: What does as_index=False do in groupby()? A: It keeps 'Category' as a normal column instead of turning it into the DataFrame's row index."
+      },
+      {
+        num: 9,
+        title: "Program 9: Tkinter CRUD Application with SQLite Transactions",
+        problem: "Build a Tkinter GUI for Employee management connected to SQLite supporting Insert, Search, Update, and Delete with explicit commit() and rollback() transaction handling.",
+        def: "Full-stack desktop application combining Unit 1 (Tkinter GUI) and Unit 3 (SQLite database).",
+        purpose: "Demonstrates real-world desktop software with ACID-compliant error recovery.",
+        libs: "tkinter (GUI & messagebox), sqlite3 (database & transactions).",
+        algo: "1. Connect to SQLite & create employees table. 2. Build Entry fields (ID, Name, Salary) & 4 CRUD buttons. 3. Wrap write queries in try/except calling conn.commit() on success and conn.rollback() on error.",
+        code: `import tkinter as tk
+from tkinter import messagebox
+import sqlite3
+
+conn = sqlite3.connect("emp_crud.db")
+cur = conn.cursor()
+cur.execute("CREATE TABLE IF NOT EXISTS emp (id INTEGER PRIMARY KEY, name TEXT, salary REAL)")
+conn.commit()
+
+def insert_emp():
+    try:
+        cur.execute("INSERT INTO emp VALUES (?, ?, ?)", (int(e_id.get()), e_name.get(), float(e_sal.get())))
+        conn.commit()
+        messagebox.showinfo("Success", "Employee Inserted!")
+    except Exception as e:
+        conn.rollback()
+        messagebox.showerror("Rollback", f"Insert failed: {e}")
+
+def search_emp():
+    cur.execute("SELECT name, salary FROM emp WHERE id = ?", (int(e_id.get()),))
+    row = cur.fetchone()
+    if row:
+        e_name.delete(0, tk.END); e_name.insert(0, row[0])
+        e_sal.delete(0, tk.END); e_sal.insert(0, row[1])
+    else:
+        messagebox.showinfo("Not Found", "No employee with that ID.")
+
+def update_emp():
+    try:
+        cur.execute("UPDATE emp SET name=?, salary=? WHERE id=?", (e_name.get(), float(e_sal.get()), int(e_id.get())))
+        conn.commit()
+        messagebox.showinfo("Updated", "Employee Updated!")
+    except Exception as e:
+        conn.rollback()
+        messagebox.showerror("Rollback", f"Update failed: {e}")
+
+def delete_emp():
+    try:
+        cur.execute("DELETE FROM emp WHERE id=?", (int(e_id.get()),))
+        conn.commit()
+        e_name.delete(0, tk.END); e_sal.delete(0, tk.END)
+        messagebox.showinfo("Deleted", "Employee Deleted!")
+    except Exception as e:
+        conn.rollback()
+        messagebox.showerror("Rollback", f"Delete failed: {e}")
+
+root = tk.Tk()
+root.title("Assignment 2 - Employee CRUD (Tkinter + SQLite)")
+root.geometry("360x220")
+
+tk.Label(root, text="Emp ID:").grid(row=0, column=0, padx=10, pady=8)
+e_id = tk.Entry(root); e_id.grid(row=0, column=1)
+
+tk.Label(root, text="Name:").grid(row=1, column=0, padx=10, pady=8)
+e_name = tk.Entry(root); e_name.grid(row=1, column=1)
+
+tk.Label(root, text="Salary:").grid(row=2, column=0, padx=10, pady=8)
+e_sal = tk.Entry(root); e_sal.grid(row=2, column=1)
+
+frm = tk.Frame(root)
+frm.grid(row=3, column=0, columnspan=2, pady=15)
+tk.Button(frm, text="Insert", command=insert_emp, bg="#5F7A61", fg="white").pack(side="left", padx=4)
+tk.Button(frm, text="Search", command=search_emp).pack(side="left", padx=4)
+tk.Button(frm, text="Update", command=update_emp).pack(side="left", padx=4)
+tk.Button(frm, text="Delete", command=delete_emp).pack(side="left", padx=4)
+
+root.mainloop()
+conn.close()`,
+        funcs: "conn.commit() permanently saves the transaction; conn.rollback() undoes any partial changes if an error occurs (Atomicity).",
+        out: "A desktop form with Insert, Search, Update, and Delete buttons persisting data to emp_crud.db.",
+        errors: "ValueError if ID or Salary is left blank when clicking Insert (caught safely by try/except + rollback).",
+        viva: "Q: Why is conn.rollback() important? A: If an error occurs midway through a transaction, rollback() restores the database to its previous consistent state."
+      },
+      {
+        num: 10,
+        title: "Program 10: District Demographic GIS Dashboard",
+        problem: "Load a district demographic CSV, calculate literacy rate, load GeoJSON boundaries, standardize district names, merge data, filter literacy > 80%, plot a thematic map highlighting >80% districts, and export as PNG.",
+        def: "Complete thematic choropleth GIS dashboard integrating Pandas census analytics with GeoPandas mapping.",
+        purpose: "Used by government planners and NGOs to visualize regional education/literacy disparities.",
+        libs: "pandas (CSV & math), geopandas (GeoJSON & merging), matplotlib.pyplot (plotting & PNG export).",
+        algo: "1. Read CSV & compute Literacy_Rate. 2. Read GeoJSON. 3. Standardize district names (.str.strip().str.upper()). 4. Merge GeoDataFrame + CSV. 5. Filter Literacy_Rate > 80. 6. Plot choropleth + highlight >80% + savefig().",
+        code: `import pandas as pd
+import geopandas as gpd
+import matplotlib.pyplot as plt
+
+# 1. Load demographic CSV and calculate Literacy Rate
+demo = pd.read_csv("district_demographics.csv")
+demo["Literacy_Rate"] = (demo["Literate"] / demo["Population"]) * 100
+
+# 2. Load GeoJSON district boundaries
+geo = gpd.read_file("districts.geojson")
+
+# 3. Standardize district names in both datasets to ensure clean merge
+demo["DISTRICT_KEY"] = demo["District"].str.strip().str.upper()
+geo["DISTRICT_KEY"] = geo["DISTRICT"].str.strip().str.upper()
+
+# 4. Merge geographic boundaries with demographic data
+merged = geo.merge(demo, on="DISTRICT_KEY", how="left")
+
+# 5. Filter districts with Literacy Rate > 80%
+high_lit = merged[merged["Literacy_Rate"] > 80]
+
+# 6. Generate thematic choropleth map
+fig, ax = plt.subplots(figsize=(10, 8))
+merged.plot(column="Literacy_Rate", ax=ax, legend=True, cmap="YlGn", edgecolor="grey")
+
+# 7. Highlight >80% literacy districts with bold dark-red outline
+high_lit.plot(ax=ax, facecolor="none", edgecolor="darkred", linewidth=2.2)
+
+plt.title("District Literacy Rate Dashboard (Highlighted: > 80%)")
+plt.axis("off")
+
+# 8. Export final map as high-res PNG image
+plt.savefig("district_literacy_dashboard.png", dpi=300, bbox_inches="tight")
+print("Map exported as 'district_literacy_dashboard.png'.")
+plt.show()`,
+        funcs: ".str.strip().str.upper() removes spaces and fixes case mismatches before merging; cmap='YlGn' colors districts from yellow to green; plt.savefig() exports the PNG.",
+        out: "A color-coded choropleth map with a literacy colorbar legend, districts >80% outlined in dark red, saved as district_literacy_dashboard.png.",
+        errors: "Empty merged map if district names don't match (e.g., 'Kachchh ' vs 'KACHCHH')—standardization fixes this!",
+        viva: "Q: Why must we standardize district names before merging CSV and GeoJSON? A: Even a single extra space or uppercase/lowercase difference causes merge() to fail to match the district."
+      }
+    ];
+
+    document.getElementById("assign2-toc").innerHTML = assign2Programs.map(p =>
+      `<a class="toc-pill" href="#a2-p${p.num}">Prog ${p.num}</a>`
+    ).join("");
+
+    document.getElementById("assign2-container").innerHTML = assign2Programs.map((p, i) =>
+      makeAccordion(`a2-p${p.num}`, p.title, `
+        <p><strong>1. Problem Statement:</strong> ${p.problem}</p>
+        <p style="margin-top:6px;"><strong>2. Definition &amp; Real-World Purpose:</strong> ${p.def} ${p.purpose}</p>
+        <p style="margin-top:6px;"><strong>3. Libraries Required:</strong> ${p.libs}</p>
+        <p style="margin-top:6px;"><strong>4. Step-by-Step Algorithm:</strong> ${p.algo}</p>
+        <div class="mini-h">5. Complete Commented Python Code</div>
+        ${makeCodeBlock(p.code)}
+        <p><strong>6. Important Functions &amp; Statements:</strong> ${p.funcs}</p>
+        <div class="output-box"><span class="output-label">7. Expected Output</span>${escapeHtml(p.out)}</div>
+        <p><strong>8. Common Errors &amp; Solutions:</strong> ${p.errors}</p>
+        <p style="margin-top:6px;"><strong>9. Practical Exam &amp; Viva Q&amp;A:</strong> ${p.viva}</p>
+      `, i === 0)
+    ).join("");
+
+    /* =====================================================================
+       SECTION 7: EXAMINATION PREPARATION HUB
+       ===================================================================== */
+    document.getElementById("exam-prep-container").innerHTML = `
+      <!-- 5-Mark Questions -->
+      <div id="ex-5m">
+        <h2 class="sub-h">📝 Expected 5-Mark Questions (Model Exam Answers)</h2>
+        ${makeAccordion("ex-5m-1", "1. Explain the three Geometry Managers in Tkinter with syntax. (Unit 1)", `
+          <p>Tkinter uses Geometry Managers to position widgets inside a window:</p>
+          <ol>
+            <li><strong>pack():</strong> Stacks widgets in blocks (top, bottom, left, right). Syntax: <code>w.pack(side='left', padx=5, fill='x')</code>. Best for simple layouts.</li>
+            <li><strong>grid():</strong> Places widgets in a 2D table of rows and columns. Syntax: <code>w.grid(row=0, column=1, sticky='w')</code>. Best for forms.</li>
+            <li><strong>place():</strong> Places widgets at exact x, y pixel or relative coordinates. Syntax: <code>w.place(x=50, y=100)</code>.</li>
+          </ol>
+          <p><em>Rule:</em> Never mix <code>pack()</code> and <code>grid()</code> in the same parent container.</p>
+        `, true)}
+        ${makeAccordion("ex-5m-2", "2. Explain the 5 Components of GIS with a neat diagram. (Unit 2)", `
+          <p>A Geographic Information System (GIS) integrates five core components: <strong>(1) Hardware</strong> (computers, GPS receivers, servers), <strong>(2) Software</strong> (QGIS, Python with GeoPandas/Shapely), <strong>(3) Data</strong> (Spatial shapes + Attribute tables), <strong>(4) People</strong> (GIS analysts, urban planners), and <strong>(5) Methods</strong> (standardized workflows, geoprocessing rules).</p>
+        `)}
+        ${makeAccordion("ex-5m-3", "3. Explain the LEGB Rule for Namespaces in Python with an example. (Unit 3)", `
+          <p>A Namespace maps variable names to objects. Python resolves variable names using the <strong>LEGB</strong> order: <strong>Local</strong> (inside current function) → <strong>Enclosing</strong> (outer nested function) → <strong>Global</strong> (module level) → <strong>Built-in</strong> (Python's preloaded names like <code>len</code>, <code>print</code>). Use <code>global</code> or <code>nonlocal</code> keywords to modify outer variables.</p>
+        `)}
+        ${makeAccordion("ex-5m-4", "4. What is SQLite? Explain its key features and ACID properties. (Unit 3)", `
+          <p>SQLite is a serverless, self-contained, zero-configuration RDBMS stored in a single <code>.db</code> file and built into Python via <code>sqlite3</code>. It guarantees <strong>ACID</strong>: <strong>Atomicity</strong> (all-or-nothing transactions), <strong>Consistency</strong> (valid database state), <strong>Isolation</strong> (independent transactions), and <strong>Durability</strong> (committed data survives crashes).</p>
+        `)}
+      </div>
+
+      <!-- 10-Mark Questions -->
+      <div id="ex-10m">
+        <h2 class="sub-h">📚 Expected 10-Mark Questions (Structured Long Answers)</h2>
+        ${makeAccordion("ex-10m-1", "1. Explain any 6 Tkinter widgets in detail with syntax and a complete form example. (Unit 1)", `
+          <p><strong>Exam Structure:</strong> Start with a 2-line definition of Tkinter &amp; GUI. Then describe 6 widgets (e.g., Label, Entry, Button, Radiobutton, Checkbutton, Combobox) with their purpose, key attributes, and syntax. Conclude with the complete Student Registration Form code (from Assignment 1, Program 1) and a neat hand-drawn box diagram of the output window.</p>
+        `)}
+        ${makeAccordion("ex-10m-2", "2. Explain GIS Spatial Data types (Vector vs Raster), Geoprocessing, and any 6 Python GIS libraries. (Unit 2)", `
+          <p><strong>Exam Structure:</strong> Define GIS → Compare Spatial vs Attribute data → Compare Vector (Point, Line, Polygon) vs Raster (Pixel grid) → Explain Geoprocessing (Buffer, Clip, Intersect, Dissolve, Merge) → Explain 6 libraries (GeoPandas, Shapely, Fiona, PyProj, Matplotlib, Rasterio) with 2-line purpose and snippet each.</p>
+        `)}
+        ${makeAccordion("ex-10m-3", "3. Explain SQLite CRUD operations, Database Dump (iterdump), and Restore (executescript) with Python code. (Unit 3)", `
+          <p><strong>Exam Structure:</strong> Draw the 5-step <code>sqlite3</code> workflow (connect → cursor → execute → commit → close) → Explain parameterized queries (<code>?</code>) &amp; <code>fetchone()</code>/<code>fetchall()</code> → Explain database dump purpose → Write the timestamped <code>iterdump()</code> backup and <code>executescript()</code> restore code (Assignment 2, Program 7).</p>
+        `)}
+      </div>
+
+      <!-- Short Definitions -->
+      <div id="ex-defs" class="card">
+        <h2 class="sub-h" style="margin-top:0;">⚡ Important Short Definitions (1–2 Marks)</h2>
+        <ul>
+          <li><strong>Tkinter:</strong> Python's standard built-in GUI library wrapping Tcl/Tk.</li>
+          <li><strong>mainloop():</strong> Infinite event loop that keeps a Tkinter window open and responsive.</li>
+          <li><strong>GeoDataFrame:</strong> A Pandas DataFrame with a special <code>geometry</code> column and CRS.</li>
+          <li><strong>CRS:</strong> Coordinate Reference System (e.g., EPSG:4326) defining how coordinates map to Earth.</li>
+          <li><strong>Shapefile:</strong> Multi-file ESRI vector format (<code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, <code>.prj</code>).</li>
+          <li><strong>PYTHONPATH:</strong> Environment variable specifying extra folders Python searches when importing modules.</li>
+          <li><strong>iterdump():</strong> SQLite connection method that generates SQL statements to back up a database.</li>
+          <li><strong>MVT:</strong> Django's Model–View–Template web architecture (Supplementary).</li>
+        </ul>
+      </div>
+
+      <!-- High-Yield Difference Tables -->
+      <div id="ex-diff" class="card">
+        <h2 class="sub-h" style="margin-top:0;">⚖️ High-Yield Difference-Based Questions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Comparison</th><th>Option A</th><th>Option B</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Module vs Package</strong></td><td>Single <code>.py</code> file.</td><td>Folder of modules with <code>__init__.py</code>.</td></tr>
+              <tr><td><strong>Local vs Global Namespace</strong></td><td>Created inside a function; destroyed on return.</td><td>Created at script level; lasts until program ends.</td></tr>
+              <tr><td><strong>fetchone() vs fetchall()</strong></td><td>Returns 1 row as a tuple (or None).</td><td>Returns all remaining rows as a list of tuples.</td></tr>
+              <tr><td><strong>Vector vs Raster Data</strong></td><td>Points, Lines, Polygons (boundaries/roads).</td><td>Grid of pixels (satellite images/elevation).</td></tr>
+              <tr><td><strong>Shapefile vs GeoJSON</strong></td><td>Multiple binary files (.shp, .dbf, .shx).</td><td>Single human-readable JSON text file.</td></tr>
+              <tr><td><strong>dropna() vs fillna()</strong></td><td>Deletes rows/columns with NaN.</td><td>Replaces NaN with mean/median/default value.</td></tr>
+              <tr><td><strong>Flask vs Django (Supp.)</strong></td><td>Micro-framework; flexible; no built-in ORM.</td><td>Full-stack MVT; built-in ORM &amp; Admin panel.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Syntax Cheat Sheet -->
+      <div id="ex-cheat" class="card">
+        <h2 class="sub-h" style="margin-top:0;">🛠️ Quick Python Syntax &amp; Function Cheat Sheet</h2>
+        ${makeCodeBlock(`# TKINTER
+root = tk.Tk(); root.title("App"); root.geometry("400x300")
+val = entry.get()                  # Read Entry
+txt = text.get("1.0", tk.END)      # Read Text
+widget.bind("<Return>", callback)  # Bind key
+
+# SQLITE3
+conn = sqlite3.connect("app.db"); cur = conn.cursor()
+cur.execute("SELECT * FROM tbl WHERE id=?", (1,))
+row = cur.fetchone(); rows = cur.fetchall()
+conn.commit(); conn.rollback(); conn.close()
+
+# PANDAS
+df = pd.read_csv("file.csv")
+df["Col"].fillna(df["Col"].mean(), inplace=True)
+df.drop_duplicates(inplace=True)
+df.groupby("Cat")["Sales"].sum()
+df.to_csv("out.csv", index=False)
+
+# GEOPANDAS
+gdf = gpd.read_file("map.geojson")
+merged = gdf.merge(df, on="KEY")
+merged.plot(column="Rate", cmap="YlGn", legend=True)
+plt.savefig("map.png", dpi=300, bbox_inches="tight")`)}
+      </div>
+
+      <!-- Top 25 Practical & Viva Questions -->
+      <div id="ex-viva" class="card">
+        <h2 class="sub-h" style="margin-top:0;">🎤 Top 25 Practical &amp; Viva Questions with Crisp Answers</h2>
+        <ol style="font-size:0.93rem;">
+          <li><strong>What is Tkinter?</strong> Python's built-in standard GUI library based on Tcl/Tk.</li>
+          <li><strong>Why is mainloop() required?</strong> It runs the event loop so the window stays open and reacts to clicks/keys.</li>
+          <li><strong>Can we mix pack() and grid() in the same Frame?</strong> No, it causes a TclError or freezes the GUI.</li>
+          <li><strong>What is ttk in Tkinter?</strong> Themed Tkinter—provides modern widgets like Combobox, Treeview, Progressbar, Notebook.</li>
+          <li><strong>How do you pass arguments to a Button command?</strong> Using a lambda: <code>command=lambda: fn(arg)</code>.</li>
+          <li><strong>What is GIS?</strong> Geographic Information System for capturing, analyzing, and visualizing spatial data.</li>
+          <li><strong>Difference between Spatial and Attribute data?</strong> Spatial = location/shape; Attribute = descriptive info (name, population).</li>
+          <li><strong>What are the 3 Vector geometry types?</strong> Point, LineString, and Polygon.</li>
+          <li><strong>What is GeoPandas?</strong> A library extending Pandas DataFrames with geometric operations and mapping.</li>
+          <li><strong>Which library powers GeoPandas geometries?</strong> Shapely.</li>
+          <li><strong>Why use representative_point() for map labels?</strong> It guarantees the label point lies inside the polygon.</li>
+          <li><strong>How do you export a Matplotlib/GeoPandas map?</strong> Using <code>plt.savefig("map.png", dpi=300)</code>.</li>
+          <li><strong>What is a Python Module?</strong> A single <code>.py</code> file containing reusable code.</li>
+          <li><strong>What is the purpose of __init__.py?</strong> It marks a directory as a Python package.</li>
+          <li><strong>What does LEGB stand for?</strong> Local, Enclosing, Global, Built-in.</li>
+          <li><strong>What is PYTHONPATH?</strong> An environment variable listing extra folders for Python's module search path.</li>
+          <li><strong>Why is SQLite called serverless?</strong> It reads/writes directly to a single <code>.db</code> file without a database server process.</li>
+          <li><strong>What does ACID stand for?</strong> Atomicity, Consistency, Isolation, Durability.</li>
+          <li><strong>Why use ? placeholders in SQLite queries?</strong> To prevent SQL injection attacks and handle data types safely.</li>
+          <li><strong>Difference between commit() and rollback()?</strong> commit() saves changes permanently; rollback() undoes uncommitted changes on error.</li>
+          <li><strong>What does iterdump() do?</strong> Yields SQL statements to create a complete text backup of a SQLite database.</li>
+          <li><strong>Why use executescript() during restore?</strong> Because it executes multiple SQL statements from a dump file at once.</li>
+          <li><strong>How do you import a Pandas DataFrame into SQLite?</strong> Using <code>df.to_sql("table", conn, if_exists="replace", index=False)</code>.</li>
+          <li><strong>Why standardize text before merging CSV and GeoJSON?</strong> To prevent mismatches caused by extra spaces or case differences.</li>
+          <li><strong>(Supplementary) Key difference between Flask and Django?</strong> Flask is a lightweight micro-framework; Django is a full-stack MVT framework with built-in ORM &amp; Admin.</li>
+        </ol>
+      </div>
+
+      <!-- Common Lab Errors -->
+      <div id="ex-errors" class="card">
+        <h2 class="sub-h" style="margin-top:0;">🐞 Common Programming Errors &amp; Quick Lab Fixes</h2>
+        <ul>
+          <li><strong>TclError: cannot use geometry manager grid inside . which already has slaves managed by pack</strong> → Separate them into different <code>Frame</code> containers.</li>
+          <li><strong>Changes not saved in SQLite</strong> → You forgot <code>conn.commit()</code> after INSERT/UPDATE/DELETE.</li>
+          <li><strong>ModuleNotFoundError: openpyxl</strong> → Install with <code>pip install openpyxl</code> before calling <code>df.to_excel()</code>.</li>
+          <li><strong>Empty map after merging CSV &amp; GeoJSON</strong> → Apply <code>.str.strip().str.upper()</code> to the join column in both tables.</li>
+          <li><strong>Button function runs immediately on startup</strong> → Remove parentheses! Use <code>command=my_func</code> instead of <code>command=my_func()</code>.</li>
+        </ul>
+      </div>
+
+      <!-- 15-Minute Revision Notes -->
+      <div id="ex-15min" class="card">
+        <h2 class="sub-h" style="margin-top:0;">⏱️ Last-Minute 15-Minute Revision Notes</h2>
+        <div class="grid-3">
+          <div style="background:var(--bg-main); padding:14px; border-radius:8px; border:1px solid var(--border);">
+            <h4>Unit 1 (5 Mins)</h4>
+            <p style="font-size:0.86rem; margin-top:6px;">Tk() → title/geometry → Widgets (18) → pack/grid/place → .get() &amp; validation → .bind() &amp; command → mainloop().</p>
+          </div>
+          <div style="background:var(--bg-main); padding:14px; border-radius:8px; border:1px solid var(--border);">
+            <h4>Unit 2 (5 Mins)</h4>
+            <p style="font-size:0.86rem; margin-top:6px;">5 GIS Components → Vector (Point/Line/Poly) vs Raster → 14 Libraries → gpd.read_file() → filter → merge → plot() → savefig().</p>
+          </div>
+          <div style="background:var(--bg-main); padding:14px; border-radius:8px; border:1px solid var(--border);">
+            <h4>Unit 3 (5 Mins)</h4>
+            <p style="font-size:0.86rem; margin-top:6px;">Module vs Package (__init__.py) → LEGB → PYTHONPATH → SQLite ACID → connect/cursor/execute/commit → iterdump/executescript → Pandas clean/groupby.</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    /* =====================================================================
+       NAVIGATION, MOBILE SIDEBAR, PROGRESS TRACKER & GLOBAL SEARCH
+       ===================================================================== */
+    const navItems = document.querySelectorAll(".nav-item");
+    const sections = document.querySelectorAll(".section-view");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    function navigateTo(targetId) {
+      sections.forEach(s => s.classList.remove("active"));
+      navItems.forEach(n => n.classList.remove("active"));
+      const targetSec = document.getElementById(targetId);
+      if (targetSec) targetSec.classList.add("active");
+      const activeNav = document.querySelector(`.nav-item[data-target="${targetId}"]`);
+      if (activeNav) activeNav.classList.add("active");
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navItems.forEach(item => {
+      item.addEventListener("click", () => navigateTo(item.dataset.target));
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("open");
+    });
+    overlay.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+    });
+
+    // Progress Tracker with localStorage
+    const checkboxes = document.querySelectorAll('#progressChecklist input[type="checkbox"]');
+    function updateProgress() {
+      let checked = 0;
+      const state = {};
+      checkboxes.forEach(cb => {
+        state[cb.dataset.key] = cb.checked;
+        if (cb.checked) checked++;
+      });
+      const pct = Math.round((checked / checkboxes.length) * 100);
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `${pct}% Completed (${checked} / ${checkboxes.length} sections)`;
+      try { localStorage.setItem("kskvku_py_progress", JSON.stringify(state)); } catch (e) {}
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("kskvku_py_progress") || "{}");
+      checkboxes.forEach(cb => { if (saved[cb.dataset.key]) cb.checked = true; });
+    } catch (e) {}
+    checkboxes.forEach(cb => cb.addEventListener("change", updateProgress));
+    updateProgress();
+
+    // Global Search across all sections & accordions
+    const searchInput = document.getElementById("globalSearch");
+    const searchClearBtn = document.getElementById("searchClear");
+    const resultsPanel = document.getElementById("searchResultsPanel");
+    const resultsList = document.getElementById("searchResultsList");
+    const resultsTitle = document.getElementById("searchResultsTitle");
+
+    function clearSearch() {
+      searchInput.value = "";
+      searchClearBtn.style.display = "none";
+      resultsPanel.style.display = "none";
+    }
+    searchClearBtn.addEventListener("click", clearSearch);
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClearBtn.style.display = q ? "block" : "none";
+      if (q.length < 2) {
+        resultsPanel.style.display = "none";
+        return;
+      }
+
+      const hits = [];
+      document.querySelectorAll(".section-view").forEach(sec => {
+        if (sec.id === "sec-home") return;
+        const secName = sec.querySelector("h1") ? sec.querySelector("h1").innerText : sec.id;
+        sec.querySelectorAll(".accordion-item, .card").forEach(el => {
+          const text = el.innerText;
+          if (text.toLowerCase().includes(q)) {
+            const headingEl = el.querySelector(".accordion-header span, h2, h3");
+            const title = headingEl ? headingEl.innerText : secName;
+            const idx = text.toLowerCase().indexOf(q);
+            const snippet = text.substring(Math.max(0, idx - 45), Math.min(text.length, idx + 95)).replace(/\s+/g, " ");
+            hits.push({ secId: sec.id, secName, elId: el.id, title, snippet, isAcc: el.classList.contains("accordion-item") });
+          }
+        });
+      });
+
+      resultsTitle.textContent = `Search Results for "${searchInput.value}" (${hits.length} matches)`;
+      if (hits.length === 0) {
+        resultsList.innerHTML = `<p style="color:var(--text-muted);">No matching topics found. Try keywords like <code>Treeview</code>, <code>GeoPandas</code>, <code>iterdump</code>, <code>LEGB</code>, or <code>Flask</code>.</p>`;
+      } else {
+        resultsList.innerHTML = hits.slice(0, 15).map(h => `
+          <div class="search-hit" onclick="jumpToHit('${h.secId}', '${h.elId}', ${h.isAcc})">
+            <div style="font-size:0.75rem; color:var(--primary-dark); font-weight:700;">${escapeHtml(h.secName)}</div>
+            <div style="font-weight:700; margin:2px 0;">${escapeHtml(h.title)}</div>
+            <div style="font-size:0.84rem; color:var(--text-muted);">...${escapeHtml(h.snippet)}...</div>
+          </div>
+        `).join("");
+      }
+      resultsPanel.style.display = "block";
+    });
+
+    function jumpToHit(secId, elId, isAcc) {
+      navigateTo(secId);
+      resultsPanel.style.display = "none";
+      if (elId) {
+        const el = document.getElementById(elId);
+        if (el) {
+          if (isAcc) el.classList.add("open");
+          setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+        }
+      }
+    }
+
+    // Back to Top Button
+    const backBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backBtn.style.display = window.scrollY > 300 ? "block" : "none";
+    });
+    backBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  </script>
+</body>
+</html>
