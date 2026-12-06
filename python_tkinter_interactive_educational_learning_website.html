@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Tkinter – Cosmic Learning Hub</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosmos: {
+              950: '#050816',
+              900: '#0b1026',
+              800: '#111834',
+              700: '#1b254b'
+            },
+            nebula: {
+              violet: '#7c3aed',
+              indigo: '#6366f1',
+              lavender: '#c4b5fd',
+              cyan: '#22d3ee'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #050816;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(34, 211, 238, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.15) 0%, transparent 45%),
+        radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1px 1px at 90px 80px, rgba(196,181,253,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 160px 120px, rgba(34,211,238,0.35), transparent);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 220px 220px, 260px 260px, 300px 300px;
+      background-attachment: fixed;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Glassmorphic Cards */
+    .glass-card {
+      background: rgba(17, 24, 52, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(139, 92, 246, 0.24);
+      box-shadow: 0 8px 32px rgba(5, 8, 22, 0.55);
+    }
+    .glass-sub {
+      background: rgba(11, 16, 38, 0.68);
+      border: 1px solid rgba(99, 102, 241, 0.22);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #050816; }
+    ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+
+    /* Code & Output Blocks */
+    pre.code-box {
+      background-color: #070b1a;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      line-height: 1.62;
+      overflow-x: auto;
+      border-radius: 0 0 0.75rem 0.75rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      border-top: none;
+    }
+    pre.output-box {
+      background: rgba(34, 211, 238, 0.08);
+      color: #cffafe;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-left: 4px solid #22d3ee;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      border-radius: 0.6rem;
+      padding: 0.8rem 1rem;
+    }
+
+    .accordion-content { display: none; }
+    .accordion-content.open { display: block; }
+
+    /* Print-friendly styles for study notes */
+    @media print {
+      body { background: #ffffff !important; background-image: none !important; color: #000000 !important; }
+      #sidebar, #mobile-header, #back-to-top, .no-print, .copy-btn { display: none !important; }
+      #main-wrapper { margin-left: 0 !important; width: 100% !important; }
+      .glass-card, .glass-sub {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        break-inside: avoid-page;
+      }
+      .accordion-content { display: block !important; }
+      pre.code-box, pre.output-box {
+        background: #f6f6f6 !important;
+        color: #000000 !important;
+        border: 1px solid #bbbbbb !important;
+        white-space: pre-wrap !important;
+      }
+      h1, h2, h3, h4, h5, p, li, td, th, span, code { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-nebula-violet/40 selection:text-white">
+
+  <!-- Mobile Header -->
+  <header id="mobile-header" class="lg:hidden sticky top-0 z-40 bg-cosmos-900/95 backdrop-blur-md border-b border-nebula-violet/30 px-4 py-3 flex items-center justify-between no-print">
+    <div class="flex items-center gap-3">
+      <button id="open-sidebar-btn" aria-label="Open Menu" class="p-2 rounded-xl bg-nebula-violet/25 border border-nebula-violet/40 text-nebula-lavender">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <div>
+        <h1 class="font-extrabold text-sm text-white">Python Tkinter Hub</h1>
+        <p class="text-[11px] text-nebula-cyan">16 Widgets • Layouts • Notepad • Exam</p>
+      </div>
+    </div>
+    <button onclick="window.print()" class="text-xs font-bold px-3 py-2 rounded-xl bg-gradient-to-r from-nebula-violet to-nebula-indigo text-white">
+      Print PDF
+    </button>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/65 z-40 hidden lg:hidden no-print"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-screen w-80 bg-cosmos-900/95 backdrop-blur-xl border-r border-nebula-violet/25 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out no-print">
+    <!-- Brand -->
+    <div class="p-5 border-b border-nebula-violet/25 bg-gradient-to-br from-nebula-violet/25 via-cosmos-900 to-cosmos-950">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="inline-block text-[10px] uppercase tracking-widest font-bold text-nebula-cyan bg-nebula-cyan/10 border border-nebula-cyan/30 px-2.5 py-0.5 rounded-full mb-1.5">University GUI Syllabus</span>
+          <h2 class="text-xl font-extrabold text-white tracking-tight">Python Tkinter</h2>
+          <p class="text-xs text-slate-300 mt-0.5">Cosmic Educational Dashboard</p>
+        </div>
+        <button id="close-sidebar-btn" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-white/10" aria-label="Close Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-4 p-3 rounded-xl bg-cosmos-950/70 border border-nebula-indigo/30">
+        <div class="flex justify-between text-xs font-semibold mb-1.5">
+          <span class="text-nebula-lavender">Topic Progress</span>
+          <span id="progress-text" class="text-nebula-cyan">0 / 28 Completed</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-nebula-violet via-nebula-indigo to-nebula-cyan rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Controls -->
+    <div class="p-3.5 border-b border-nebula-violet/20 bg-cosmos-950/50">
+      <div class="relative">
+        <input id="topic-search" type="text" placeholder="Search widgets, relief, grid, notepad..."
+          class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl bg-cosmos-900 border border-nebula-indigo/35 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nebula-cyan/60" />
+        <svg class="w-4 h-4 text-nebula-cyan absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+      </div>
+      <div class="flex gap-2 mt-2.5">
+        <button id="expand-all-btn" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-lg bg-nebula-violet/80 hover:bg-nebula-violet text-white transition">Expand All</button>
+        <button id="collapse-all-btn" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Collapse All</button>
+      </div>
+    </div>
+
+    <!-- Nav Links -->
+    <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3.5 space-y-4 text-sm"></nav>
+
+    <!-- Print Button -->
+    <div class="p-3 border-t border-nebula-violet/25 bg-cosmos-950/70">
+      <button onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-nebula-violet to-nebula-indigo hover:opacity-95 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-nebula-violet/20 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+        </svg>
+        Print / Save Revision Notes (PDF)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div id="main-wrapper" class="lg:ml-80 min-h-screen">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+      <!-- HOME / HERO SECTION -->
+      <section id="home" class="glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-nebula-violet to-nebula-indigo text-white">Beginner to Exam Ready</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-nebula-cyan/15 text-nebula-cyan border border-nebula-cyan/30">16 Tkinter Widgets</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-nebula-violet/15 text-nebula-lavender border border-nebula-violet/30">12-Step Notepad App</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-nebula-indigo/15 text-indigo-300 border border-indigo-400/30">7 Practical Programs</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-nebula-lavender to-nebula-cyan tracking-tight">
+          Python Tkinter – Complete Educational Learning Hub
+        </h1>
+        <p class="mt-3 text-slate-300 leading-relaxed text-sm sm:text-base">
+          <strong>Tkinter</strong> is Python’s standard, built-in library for creating <strong>Graphical User Interfaces (GUI)</strong>—windows, buttons, text boxes, menus, tables, and canvases. Because it comes pre-installed with Python, you do not need any external installation to build desktop applications.
+        </p>
+
+        <!-- SVG: 4-Step Tkinter Lifecycle -->
+        <div class="mt-6 p-4 rounded-xl glass-sub">
+          <div class="text-xs font-bold uppercase tracking-widest text-nebula-cyan text-center mb-3">The 4-Step Lifecycle of Every Python Tkinter Program</div>
+          <svg viewBox="0 0 780 112" class="w-full h-auto max-w-3xl mx-auto" role="img" aria-label="Tkinter 4-Step App Lifecycle">
+            <defs>
+              <marker id="cyanArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+              </marker>
+            </defs>
+            <rect x="8" y="18" width="165" height="76" rx="12" fill="#1e1b4b" stroke="#7c3aed" stroke-width="2"/>
+            <text x="90" y="47" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13">1. Import Tkinter</text>
+            <text x="90" y="69" text-anchor="middle" fill="#c4b5fd" font-size="11">import tkinter as tk</text>
+            <line x1="173" y1="56" x2="205" y2="56" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#cyanArrow)"/>
+
+            <rect x="208" y="18" width="165" height="76" rx="12" fill="#1e1b4b" stroke="#6366f1" stroke-width="2"/>
+            <text x="290" y="47" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13">2. Create Window</text>
+            <text x="290" y="69" text-anchor="middle" fill="#c4b5fd" font-size="11">root = tk.Tk()</text>
+            <line x1="373" y1="56" x2="405" y2="56" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#cyanArrow)"/>
+
+            <rect x="408" y="18" width="165" height="76" rx="12" fill="#1e1b4b" stroke="#7c3aed" stroke-width="2"/>
+            <text x="490" y="47" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13">3. Add Widgets</text>
+            <text x="490" y="69" text-anchor="middle" fill="#c4b5fd" font-size="11">Label, Button, pack()</text>
+            <line x1="573" y1="56" x2="605" y2="56" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#cyanArrow)"/>
+
+            <rect x="608" y="18" width="164" height="76" rx="12" fill="#0e7490" fill-opacity="0.35" stroke="#22d3ee" stroke-width="2"/>
+            <text x="690" y="47" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13">4. Event Loop</text>
+            <text x="690" y="69" text-anchor="middle" fill="#a5f3fc" font-size="11">root.mainloop()</text>
+          </svg>
+        </div>
+
+        <!-- Quick Jump Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 no-print">
+          <a href="#section-a" class="p-3.5 rounded-xl glass-sub hover:border-nebula-cyan/60 transition">
+            <div class="text-[11px] font-bold text-nebula-cyan uppercase">Section A</div>
+            <div class="font-bold text-white text-sm mt-0.5">16 Core Widgets</div>
+          </a>
+          <a href="#section-b" class="p-3.5 rounded-xl glass-sub hover:border-nebula-cyan/60 transition">
+            <div class="text-[11px] font-bold text-nebula-lavender uppercase">Section B</div>
+            <div class="font-bold text-white text-sm mt-0.5">Attributes &amp; Relief</div>
+          </a>
+          <a href="#notepad-practical" class="p-3.5 rounded-xl glass-sub hover:border-nebula-cyan/60 transition">
+            <div class="text-[11px] font-bold text-nebula-cyan uppercase">Practical</div>
+            <div class="font-bold text-white text-sm mt-0.5">12-Step Notepad</div>
+          </a>
+          <a href="#exam-prep" class="p-3.5 rounded-xl bg-gradient-to-r from-nebula-violet/40 to-nebula-indigo/40 border border-nebula-violet/50 hover:border-nebula-cyan transition">
+            <div class="text-[11px] font-bold text-nebula-cyan uppercase">Revision</div>
+            <div class="font-bold text-white text-sm mt-0.5">Exam Prep Hub</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION A: 16 WIDGETS -->
+      <section id="section-a" class="space-y-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-nebula-violet/30 via-cosmos-800 to-nebula-indigo/25 border border-nebula-violet/40">
+          <span class="text-xs font-bold uppercase tracking-widest text-nebula-cyan">Section A</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Introduction to Tkinter Widgets (All 16 Widgets)</h2>
+          <p class="text-sm text-slate-300 mt-1">Every widget explained with meaning, purpose, syntax, parameters, runnable code, line-by-line explanation, expected GUI output, and real-world use case.</p>
+        </div>
+        <div id="section-a-container" class="space-y-5"></div>
+      </section>
+
+      <!-- SECTION B: WIDGET ATTRIBUTES & RELIEF -->
+      <section id="section-b" class="space-y-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-nebula-indigo/30 via-cosmos-800 to-nebula-violet/25 border border-nebula-indigo/40">
+          <span class="text-xs font-bold uppercase tracking-widest text-nebula-cyan">Section B</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Tkinter Widget Attributes &amp; Relief Styles</h2>
+          <p class="text-sm text-slate-300 mt-1">Configuring widget appearance using creation options, <code>.config()</code>, all 6 <code>relief</code> border styles, and common styling attributes.</p>
+        </div>
+        <div id="section-b-container" class="space-y-5"></div>
+      </section>
+
+      <!-- SECTION C: ADVANCED WIDGETS & APPLICATIONS -->
+      <section id="section-c" class="space-y-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-nebula-violet/30 via-cosmos-800 to-cyan-900/30 border border-nebula-cyan/35">
+          <span class="text-xs font-bold uppercase tracking-widest text-nebula-cyan">Section C</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Advanced Tkinter Widgets and Applications</h2>
+          <p class="text-sm text-slate-300 mt-1">In-depth real-application coverage of Progress Bar, Treeview, Notepad Architecture, Menubutton, and Canvas.</p>
+        </div>
+        <div id="section-c-container" class="space-y-5"></div>
+      </section>
+
+      <!-- COMPLETE PRACTICAL: 12-STEP NOTEPAD -->
+      <section id="notepad-practical" class="space-y-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-nebula-violet/35 via-cosmos-800 to-nebula-indigo/35 border border-nebula-lavender/40">
+          <span class="text-xs font-bold uppercase tracking-widest text-nebula-cyan">Complete Practical</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Creating a Notepad Application (12-Step Guide)</h2>
+          <p class="text-sm text-slate-300 mt-1">Build a complete, exam-ready desktop Notepad with New, Save (file handling), and Exit commands using simple Python functions.</p>
+        </div>
+        <div id="notepad-container" class="space-y-5"></div>
+      </section>
+
+      <!-- MENUBUTTON AND OPTIONMENU -->
+      <section id="menubutton-optionmenu" class="space-y-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-nebula-indigo/30 via-cosmos-800 to-nebula-violet/30 border border-nebula-indigo/40">
+          <span class="text-xs font-bold uppercase tracking-widest text-nebula-cyan">Dropdown Widgets</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Menubutton and OptionMenu</h2>
+          <p class="text-sm text-slate-300 mt-1">Separate tutorials for <code>Menubutton</code> and <code>OptionMenu</code> with <code>StringVar()</code>, plus a clear comparison table.</p>
+        </div>
+        <div id="menu-option-container" class="space-y-5"></div>
+      </section>
+
+      <!-- GEOMETRY MANAGEMENT -->
+      <section id="geometry-management" class="space-y-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-cyan-900/35 via-cosmos-800 to-nebula-violet/30 border border-nebula-cyan/40">
+          <span class="text-xs font-bold uppercase tracking-widest text-nebula-cyan">Layout Systems</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Geometry Management in Tkinter (Pack, Grid &amp; Place)</h2>
+          <p class="text-sm text-slate-300 mt-1">Master how Tkinter arranges widgets using <code>pack()</code>, <code>grid()</code>, and <code>place()</code>, plus layout rules and safe Frame mixing.</p>
+        </div>
+        <div id="geometry-container" class="space-y-5"></div>
+      </section>
+
+      <!-- ADDITIONAL 7 PRACTICAL EXAMPLES -->
+      <section id="additional-practicals" class="space-y-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-nebula-violet/30 via-cosmos-800 to-nebula-indigo/30 border border-nebula-violet/40">
+          <span class="text-xs font-bold uppercase tracking-widest text-nebula-cyan">Hands-On Practice</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">7 Additional Practical Tkinter Programs</h2>
+          <p class="text-sm text-slate-300 mt-1">Complete, commented, beginner-friendly programs combining multiple widgets for practical exam preparation.</p>
+        </div>
+        <div id="practicals-container" class="space-y-5"></div>
+      </section>
+
+      <!-- EXAM PREPARATION HUB -->
+      <section id="exam-prep" class="space-y-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-nebula-violet/40 via-cosmos-800 to-cyan-900/35 border border-nebula-cyan/45">
+          <span class="text-xs font-bold uppercase tracking-widest text-nebula-cyan">External Theory &amp; Practical</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">University Examination Preparation Hub</h2>
+          <p class="text-sm text-slate-300 mt-1">Definitions, syntax tables, widget differences, 5-mark &amp; 10-mark theory questions, practical programs, viva Q&amp;A, and common coding errors.</p>
+        </div>
+        <div id="exam-container" class="space-y-6"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center text-xs text-slate-400 py-6 border-t border-nebula-violet/20">
+        <p class="font-semibold text-nebula-lavender">Python Tkinter – Cosmic Educational Learning Hub</p>
+        <p class="mt-1">All code examples use standard Python 3 Tkinter. Use Print PDF in the sidebar for clean white-paper study notes.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to Top"
+    class="fixed bottom-6 right-6 z-40 hidden p-3 rounded-full bg-gradient-to-r from-nebula-violet to-nebula-indigo text-white shadow-lg shadow-nebula-violet/40 hover:scale-105 transition no-print">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- Toast -->
+  <div id="copy-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-nebula-cyan text-cosmos-950 font-bold text-xs shadow-lg">
+    Code copied to clipboard!
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT CONTENT & INTERACTIVE ENGINE
+  ========================================================== -->
+  <script>
+    function escapeHTML(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function copyCodeBlock(btn) {
+      const pre = btn.closest('.code-wrapper').querySelector('pre.code-box');
+      const ta = document.createElement('textarea');
+      ta.value = pre.innerText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const old = btn.innerHTML;
+        btn.innerHTML = '✓ Copied';
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => { btn.innerHTML = old; toast.classList.add('hidden'); }, 1800);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function codeBlock(code, output) {
+      return `
+        <div class="code-wrapper my-3">
+          <div class="flex items-center justify-between px-3.5 py-2 rounded-t-xl bg-cosmos-900 border border-nebula-indigo/30 text-xs">
+            <span class="font-mono font-semibold text-nebula-cyan">Python 3 (Tkinter)</span>
+            <button onclick="copyCodeBlock(this)" class="copy-btn no-print px-2.5 py-1 rounded-lg bg-nebula-violet/80 hover:bg-nebula-violet text-white font-semibold transition cursor-pointer">Copy Code</button>
+          </div>
+          <pre class="code-box"><code>${escapeHTML(code)}</code></pre>
+        </div>
+        ${output ? `
+          <div class="mt-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-nebula-cyan mb-1">Expected Output / GUI Description</div>
+            <pre class="output-box">${escapeHTML(output)}</pre>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    /* ---------------- SECTION A: ALL 16 WIDGETS ---------------- */
+    const WIDGETS_A = [
+      {
+        id: 'w1', num: 1, name: 'Label',
+        meaning: 'A <strong>Label</strong> is a display-only widget used to show static text or an image inside a Tkinter window. The user cannot type into or edit a Label.',
+        purpose: 'Provides titles, headings, instructions, field names (like "Username:"), or dynamic status messages.',
+        when: 'Whenever you need to display information or describe another input widget on the screen.',
+        syntax: 'lbl = tk.Label(parent, text="Hello", font=("Arial", 12), fg="blue", bg="white")',
+        params: '<code>text</code> (displayed text), <code>font</code> (family &amp; size), <code>fg</code> (text color), <code>bg</code> (background color), <code>padx/pady</code> (padding), <code>relief</code> (border style).',
+        working: 'You create a <code>Label</code> object attached to a parent window or Frame, pass its text/styling options, and place it on screen using <code>pack()</code>, <code>grid()</code>, or <code>place()</code>.',
+        code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Label Example")
+root.geometry("320x120")
+
+# Create a Label widget
+lbl = tk.Label(root, text="Welcome to Python Tkinter!", font=("Arial", 14, "bold"), fg="navy")
+lbl.pack(pady=35)  # Place the label in the window
+
+root.mainloop()`,
+        explain: [
+          '<code>import tkinter as tk</code> imports the Tkinter library with alias <code>tk</code>.',
+          '<code>root = tk.Tk()</code> creates the main application window.',
+          '<code>tk.Label(...)</code> creates a text label with bold Arial font and navy text color.',
+          '<code>lbl.pack(pady=35)</code> displays the label with 35px vertical margin.',
+          '<code>root.mainloop()</code> keeps the window open and responsive.'
+        ],
+        output: 'A 320x120 window titled "Label Example" displaying bold navy text "Welcome to Python Tkinter!" centered vertically.',
+        useCase: 'Displaying form headings ("Student Registration Form"), field captions ("Enter Marks:"), or live clock readouts.'
+      },
+      {
+        id: 'w2', num: 2, name: 'Button',
+        meaning: 'A <strong>Button</strong> is a clickable widget that triggers a specific Python function (action) when pressed by the user.',
+        purpose: 'Allows users to interact with the application—submitting forms, saving files, calculating results, or closing windows.',
+        when: 'Any time an action should happen on a mouse click.',
+        syntax: 'btn = tk.Button(parent, text="Click Me", command=my_function)',
+        params: '<code>text</code> (button label), <code>command</code> (function name to run on click—without parentheses!), <code>bg</code>, <code>fg</code>, <code>width</code>, <code>state</code> (<code>NORMAL</code> / <code>DISABLED</code>).',
+        working: 'When the user clicks the button, Tkinter automatically calls the Python function assigned to the <code>command</code> parameter.',
+        code: `import tkinter as tk
+
+def on_click():
+    lbl.config(text="Button was clicked!")
+
+root = tk.Tk()
+root.title("Button Example")
+root.geometry("300x150")
+
+lbl = tk.Label(root, text="Waiting for click...", font=("Arial", 12))
+lbl.pack(pady=15)
+
+# Attach function 'on_click' using command parameter
+btn = tk.Button(root, text="Click Me", bg="purple", fg="white", command=on_click)
+btn.pack(pady=10)
+
+root.mainloop()`,
+        explain: [
+          '<code>def on_click():</code> defines the event handler function.',
+          '<code>lbl.config(text=...)</code> updates the Label text dynamically when clicked.',
+          '<code>command=on_click</code> links the button to the function (never write <code>on_click()</code> here!).'
+        ],
+        output: 'A window showing "Waiting for click..." and a purple "Click Me" button. Clicking the button changes the text to "Button was clicked!".',
+        useCase: 'Login, Submit, Save, Delete, and Calculate buttons in desktop software.'
+      },
+      {
+        id: 'w3', num: 3, name: 'Entry',
+        meaning: 'An <strong>Entry</strong> widget is a single-line text input box that lets the user type short text such as a name, email, or password.',
+        purpose: 'Collects single-line string input from the user inside forms and dialogs.',
+        when: 'When you need one line of user input (for multi-line input, use the <code>Text</code> widget instead).',
+        syntax: 'ent = tk.Entry(parent, width=25, show="*")',
+        params: '<code>width</code> (character width), <code>show</code> (e.g., <code>"*"</code> to hide passwords), <code>font</code>, <code>textvariable</code>, <code>state</code>.',
+        working: 'The user types into the box. Your Python code reads the text using <code>ent.get()</code> and clears it using <code>ent.delete(0, tk.END)</code>.',
+        code: `import tkinter as tk
+
+def greet():
+    name = entry.get()  # Read text from Entry box
+    result.config(text="Hello, " + name + "!")
+
+root = tk.Tk()
+root.title("Entry Example")
+root.geometry("320x160")
+
+tk.Label(root, text="Enter your name:").pack(pady=5)
+entry = tk.Entry(root, width=25)
+entry.pack(pady=5)
+
+tk.Button(root, text="Greet", command=greet).pack(pady=5)
+result = tk.Label(root, text="", font=("Arial", 11, "bold"))
+result.pack(pady=5)
+
+root.mainloop()`,
+        explain: [
+          '<code>entry = tk.Entry(root, width=25)</code> creates a 25-character wide input box.',
+          '<code>entry.get()</code> retrieves whatever text the user typed.',
+          '<code>result.config(...)</code> displays the personalized greeting.'
+        ],
+        output: 'A window with a text box and a "Greet" button. Typing "Aarav" and clicking "Greet" displays "Hello, Aarav!".',
+        useCase: 'Username/password fields, search bars, and numeric input boxes.'
+      },
+      {
+        id: 'w4', num: 4, name: 'Checkbutton',
+        meaning: 'A <strong>Checkbutton</strong> (checkbox) is a toggle box that can be either checked (ON) or unchecked (OFF). Multiple Checkbuttons can be selected at the same time.',
+        purpose: 'Lets users choose zero, one, or multiple independent options.',
+        when: 'Selecting hobbies, agreeing to terms &amp; conditions, or toggling settings (like "Remember Me").',
+        syntax: 'chk = tk.Checkbutton(parent, text="Python", variable=var)',
+        params: '<code>text</code>, <code>variable</code> (linked <code>tk.IntVar()</code> or <code>tk.BooleanVar()</code>), <code>onvalue</code> (default 1), <code>offvalue</code> (default 0), <code>command</code>.',
+        working: 'You link an <code>IntVar()</code> to the Checkbutton. When checked, <code>var.get()</code> returns <code>1</code>; when unchecked, it returns <code>0</code>.',
+        code: `import tkinter as tk
+
+def show_choice():
+    status = "Selected" if var.get() == 1 else "Not Selected"
+    lbl.config(text="Python Course: " + status)
+
+root = tk.Tk()
+root.title("Checkbutton Example")
+root.geometry("300x150")
+
+var = tk.IntVar()  # Stores 1 (checked) or 0 (unchecked)
+chk = tk.Checkbutton(root, text="I like Python", variable=var, command=show_choice)
+chk.pack(pady=20)
+
+lbl = tk.Label(root, text="Python Course: Not Selected")
+lbl.pack()
+
+root.mainloop()`,
+        explain: [
+          '<code>var = tk.IntVar()</code> creates a Tkinter integer variable to track checkbox state.',
+          '<code>variable=var</code> binds the checkbox to <code>var</code>.',
+          '<code>var.get()</code> checks whether the box is ticked (1) or unticked (0).'
+        ],
+        output: 'A window with a checkbox "I like Python". Checking it updates the label to "Python Course: Selected".',
+        useCase: 'Selecting multiple subjects in a registration form or enabling "Dark Mode" in settings.'
+      },
+      {
+        id: 'w5', num: 5, name: 'Radiobutton',
+        meaning: 'A <strong>Radiobutton</strong> lets the user choose <strong>only ONE</strong> option from a group of mutually exclusive choices.',
+        purpose: 'Enforces single-choice selection where selecting one option automatically deselects the others.',
+        when: 'Selecting gender, payment method (UPI / Card / Cash), or quiz multiple-choice answers.',
+        syntax: 'rb = tk.Radiobutton(parent, text="Male", variable=var, value="Male")',
+        params: '<code>text</code>, <code>variable</code> (shared <code>StringVar</code> or <code>IntVar</code> across the group), <code>value</code> (unique value for each button), <code>command</code>.',
+        working: 'All Radiobuttons in the same group share the <strong>same</strong> <code>variable</code>, but each has a <strong>different</strong> <code>value</code>.',
+        code: `import tkinter as tk
+
+def show_gender():
+    lbl.config(text="Selected: " + gender.get())
+
+root = tk.Tk()
+root.title("Radiobutton Example")
+root.geometry("300x160")
+
+gender = tk.StringVar(value="Male")  # Shared variable with default
+
+tk.Radiobutton(root, text="Male", variable=gender, value="Male", command=show_gender).pack()
+tk.Radiobutton(root, text="Female", variable=gender, value="Female", command=show_gender).pack()
+
+lbl = tk.Label(root, text="Selected: Male")
+lbl.pack(pady=15)
+
+root.mainloop()`,
+        explain: [
+          '<code>gender = tk.StringVar(value="Male")</code> creates a shared string variable.',
+          'Both Radiobuttons share <code>variable=gender</code> so only one can be active at a time.',
+          '<code>gender.get()</code> reads the currently selected radio button’s <code>value</code>.'
+        ],
+        output: 'Two radio buttons ("Male" and "Female"). Clicking "Female" deselects "Male" and updates the label to "Selected: Female".',
+        useCase: 'Exam MCQ forms, shipping speed selection, and gender fields.'
+      },
+      {
+        id: 'w6', num: 6, name: 'Combobox (using tkinter.ttk)',
+        meaning: 'A <strong>Combobox</strong> is a modern dropdown list combined with a text box. It is part of the <strong><code>tkinter.ttk</code></strong> (Themed Tkinter) module—not basic <code>tkinter</code>—because <code>ttk</code> provides modern, native OS-styled widgets.',
+        purpose: 'Lets users pick one item from a compact dropdown list without taking up lots of window space.',
+        when: 'Choosing a country, state, course name, or font size from a long list.',
+        syntax: 'from tkinter import ttk\ncb = ttk.Combobox(parent, values=["BCA", "BSc IT", "MCA"], state="readonly")',
+        params: '<code>values</code> (list/tuple of choices), <code>state</code> (<code>"readonly"</code> prevents typing custom text), <code>width</code>, <code>textvariable</code>.',
+        working: 'You pass a Python list to <code>values</code>, optionally set a default using <code>cb.current(0)</code>, and read the selected choice with <code>cb.get()</code>.',
+        code: `import tkinter as tk
+from tkinter import ttk  # ttk is required for modern Combobox widget
+
+def show_course():
+    lbl.config(text="Course: " + combo.get())
+
+root = tk.Tk()
+root.title("Combobox Example")
+root.geometry("300x160")
+
+combo = ttk.Combobox(root, values=["BCA", "BSc IT", "MCA"], state="readonly")
+combo.current(0)  # Select first item by default
+combo.pack(pady=15)
+
+tk.Button(root, text="Show Selection", command=show_course).pack(pady=5)
+lbl = tk.Label(root, text="Course: BCA")
+lbl.pack(pady=10)
+
+root.mainloop()`,
+        explain: [
+          '<code>from tkinter import ttk</code> imports the Themed Tkinter module where <code>Combobox</code> lives.',
+          '<code>state="readonly"</code> ensures the user selects only from the given list.',
+          '<code>combo.current(0)</code> sets "BCA" as the default visible choice.',
+          '<code>combo.get()</code> returns the currently selected item.'
+        ],
+        output: 'A modern dropdown box showing "BCA" with options BCA, BSc IT, MCA. Clicking "Show Selection" displays the chosen course.',
+        useCase: 'Selecting a city, university course, or month in a booking form.'
+      },
+      {
+        id: 'w7', num: 7, name: 'Spinbox',
+        meaning: 'A <strong>Spinbox</strong> is an input box with small up/down arrow buttons that let the user step through a fixed range of numbers or predefined values.',
+        purpose: 'Prevents invalid numeric entry by letting users increment or decrement values easily.',
+        when: 'Selecting age, quantity of items, year, or font size.',
+        syntax: 'sb = tk.Spinbox(parent, from_=1, to=10)',
+        params: '<code>from_</code> (start number—note the underscore because <code>from</code> is a Python keyword!), <code>to</code> (end number), <code>increment</code> (step size), <code>values</code> (custom tuple).',
+        working: 'Clicking the up/down arrows changes the value within the specified range. Call <code>sb.get()</code> to read the value.',
+        code: `import tkinter as tk
+
+def show_qty():
+    lbl.config(text="Quantity: " + spin.get())
+
+root = tk.Tk()
+root.title("Spinbox Example")
+root.geometry("280x150")
+
+spin = tk.Spinbox(root, from_=1, to=10, width=10)
+spin.pack(pady=15)
+
+tk.Button(root, text="Confirm", command=show_qty).pack(pady=5)
+lbl = tk.Label(root, text="Quantity: 1")
+lbl.pack(pady=5)
+
+root.mainloop()`,
+        explain: [
+          '<code>from_=1, to=10</code> sets the allowed range from 1 to 10.',
+          '<code>spin.get()</code> fetches the selected number as a string.'
+        ],
+        output: 'A numeric box with up/down arrows (1 to 10). Clicking Confirm displays the chosen quantity.',
+        useCase: 'Shopping cart item quantity selector or alarm clock hour/minute picker.'
+      },
+      {
+        id: 'w8', num: 8, name: 'Scale',
+        meaning: 'A <strong>Scale</strong> is a graphical slider widget that lets users select a numeric value by dragging a handle along a bar.',
+        purpose: 'Provides an intuitive, visual way to pick a number within a continuous range.',
+        when: 'Adjusting volume, brightness, zoom level, or price filters.',
+        syntax: 'sc = tk.Scale(parent, from_=0, to=100, orient=tk.HORIZONTAL)',
+        params: '<code>from_</code>, <code>to</code>, <code>orient</code> (<code>HORIZONTAL</code> or <code>VERTICAL</code>), <code>length</code>, <code>command</code> (automatically passes current value).',
+        working: 'Dragging the slider updates its numeric value and can immediately call a <code>command</code> function.',
+        code: `import tkinter as tk
+
+def update_val(val):
+    lbl.config(text="Volume: " + val + "%")
+
+root = tk.Tk()
+root.title("Scale Example")
+root.geometry("300x150")
+
+slider = tk.Scale(root, from_=0, to=100, orient=tk.HORIZONTAL, command=update_val)
+slider.pack(pady=15)
+
+lbl = tk.Label(root, text="Volume: 0%")
+lbl.pack()
+
+root.mainloop()`,
+        explain: [
+          '<code>orient=tk.HORIZONTAL</code> makes the slider horizontal.',
+          '<code>update_val(val)</code> receives the slider’s current value automatically whenever moved.'
+        ],
+        output: 'A horizontal slider from 0 to 100. Dragging it updates the "Volume: X%" label in real time.',
+        useCase: 'Media player volume control or image brightness adjustment.'
+      },
+      {
+        id: 'w9', num: 9, name: 'Canvas',
+        meaning: 'A <strong>Canvas</strong> is a rectangular drawing area where you can draw shapes (lines, rectangles, ovals, polygons), display images, or create custom graphics and animations.',
+        purpose: 'Enables custom 2D graphics, diagrams, charts, and interactive drawing tools.',
+        when: 'Building paint apps, simple games, flowcharts, or data visualizations.',
+        syntax: 'cv = tk.Canvas(parent, width=300, height=200, bg="white")',
+        params: '<code>width</code>, <code>height</code>, <code>bg</code>. Methods: <code>create_line()</code>, <code>create_rectangle()</code>, <code>create_oval()</code>, <code>create_text()</code>.',
+        working: 'Uses an (x, y) coordinate system where (0, 0) is the top-left corner. Calling shape methods draws graphics directly onto the Canvas.',
+        code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Canvas Example")
+
+canvas = tk.Canvas(root, width=300, height=180, bg="white")
+canvas.pack(pady=10, padx=10)
+
+# Draw a blue rectangle and a green oval
+canvas.create_rectangle(30, 30, 140, 110, fill="skyblue", outline="navy", width=2)
+canvas.create_oval(160, 30, 270, 140, fill="lightgreen", outline="darkgreen", width=2)
+
+root.mainloop()`,
+        explain: [
+          '<code>tk.Canvas(..., width=300, height=180)</code> creates a white drawing area.',
+          '<code>create_rectangle(x1, y1, x2, y2)</code> draws a rectangle from top-left (30,30) to bottom-right (140,110).',
+          '<code>create_oval(...)</code> draws a circle/oval inside the given bounding box.'
+        ],
+        output: 'A white 300x180 canvas showing a sky-blue rectangle on the left and a light-green circle on the right.',
+        useCase: 'Drawing applications, signature pads, and 2D games.'
+      },
+      {
+        id: 'w10', num: 10, name: 'Frame',
+        meaning: 'A <strong>Frame</strong> is an invisible (or bordered) rectangular container used to group and organize other widgets together.',
+        purpose: 'Divides complex windows into clean sections (like a Header Frame, Form Frame, and Button Frame) and lets you safely use different geometry managers in separate frames.',
+        when: 'Whenever a GUI has more than a few widgets and needs clean structure.',
+        syntax: 'frm = tk.Frame(parent, bg="lightgray", bd=2, relief="groove")',
+        params: '<code>bg</code>, <code>bd</code> (borderwidth), <code>relief</code>, <code>padx</code>, <code>pady</code>, <code>width</code>, <code>height</code>.',
+        working: 'You pack/grid the Frame inside <code>root</code>, then pass the Frame as the parent when creating child widgets.',
+        code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Frame Example")
+root.geometry("300x150")
+
+top_frame = tk.Frame(root, bg="lightblue", bd=2, relief="ridge")
+top_frame.pack(fill="x", padx=10, pady=10)
+
+tk.Label(top_frame, text="Inside Top Frame", bg="lightblue").pack(pady=10)
+tk.Button(root, text="Outside Frame").pack(pady=10)
+
+root.mainloop()`,
+        explain: [
+          '<code>top_frame = tk.Frame(...)</code> creates a bordered container.',
+          '<code>tk.Label(top_frame, ...)</code> places the label inside <code>top_frame</code> instead of <code>root</code>.'
+        ],
+        output: 'A window with a light-blue bordered box at the top containing a label, and a button below it.',
+        useCase: 'Grouping toolbar buttons, form rows, or sidebar navigation panels.'
+      },
+      {
+        id: 'w11', num: 11, name: 'Message',
+        meaning: 'A <strong>Message</strong> widget is similar to a Label, but it automatically wraps long multi-line text to fit within a specified width.',
+        purpose: 'Displays short paragraphs, notices, or instructions cleanly across multiple lines without manual <code>\\n</code> breaks.',
+        when: 'Showing a multi-line description, warning notice, or help tip.',
+        syntax: 'msg = tk.Message(parent, text="Long text...", width=200)',
+        params: '<code>text</code>, <code>width</code> (in pixels for wrapping), <code>bg</code>, <code>fg</code>, <code>font</code>, <code>justify</code>.',
+        working: 'Automatically breaks text into multiple lines whenever a line exceeds the given pixel <code>width</code>.',
+        code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Message Example")
+root.geometry("300x150")
+
+info = "Tkinter makes it easy to build desktop GUI apps in Python with minimal code."
+msg = tk.Message(root, text=info, width=220, bg="lightyellow", font=("Arial", 10))
+msg.pack(pady=20)
+
+root.mainloop()`,
+        explain: [
+          '<code>width=220</code> tells Tkinter to wrap the text automatically at 220 pixels.',
+          'Unlike <code>Label</code>, you do not need to manually insert newline characters.'
+        ],
+        output: 'A window showing a light-yellow box with the sentence neatly wrapped across 3 lines.',
+        useCase: 'About dialogs, instruction boxes, and license notices.'
+      },
+      {
+        id: 'w12', num: 12, name: 'Scrollbar',
+        meaning: 'A <strong>Scrollbar</strong> widget lets the user scroll vertically or horizontally through content that is larger than the visible area of a widget (like <code>Text</code>, <code>Listbox</code>, or <code>Canvas</code>).',
+        purpose: 'Makes large lists or long documents navigable inside a fixed-size window.',
+        when: 'Displaying long text files, chat logs, or tables with dozens of rows.',
+        syntax: 'sb = tk.Scrollbar(parent, orient=tk.VERTICAL, command=widget.yview)',
+        params: '<code>orient</code> (<code>VERTICAL</code> / <code>HORIZONTAL</code>), <code>command</code> (linked to target widget’s <code>yview</code> or <code>xview</code>).',
+        working: 'Uses a two-way connection: the Scrollbar’s <code>command</code> calls <code>listbox.yview</code>, and the Listbox’s <code>yscrollcommand</code> calls <code>sb.set</code>.',
+        code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Scrollbar Example")
+root.geometry("260x180")
+
+sb = tk.Scrollbar(root)
+sb.pack(side=tk.RIGHT, fill=tk.Y)
+
+lb = tk.Listbox(root, yscrollcommand=sb.set)
+for i in range(1, 31):
+    lb.insert(tk.END, f"Student Record #{i}")
+lb.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+
+sb.config(command=lb.yview)  # Connect scrollbar to listbox
+root.mainloop()`,
+        explain: [
+          '<code>sb.pack(side=tk.RIGHT, fill=tk.Y)</code> attaches the scrollbar to the right edge.',
+          '<code>yscrollcommand=sb.set</code> updates the scrollbar thumb when scrolling with the mouse.',
+          '<code>sb.config(command=lb.yview)</code> scrolls the Listbox when dragging the scrollbar.'
+        ],
+        output: 'A Listbox with 30 student records and a working vertical scrollbar on the right.',
+        useCase: 'Text editors (Notepad), log viewers, and student record lists.'
+      },
+      {
+        id: 'w13', num: 13, name: 'Text',
+        meaning: 'A <strong>Text</strong> widget is a powerful multi-line text editor box that supports typing, editing, copying, and styling multiple paragraphs of text.',
+        purpose: 'Allows users to write and edit long multi-line content (unlike <code>Entry</code>, which is single-line only).',
+        when: 'Building a Notepad, feedback/comment box, or code editor.',
+        syntax: 'txt = tk.Text(parent, width=40, height=10)',
+        params: '<code>width</code> (characters), <code>height</code> (lines), <code>wrap</code> (<code>tk.WORD</code>), <code>font</code>. Methods: <code>get("1.0", tk.END)</code>, <code>delete("1.0", tk.END)</code>, <code>insert()</code>.',
+        working: 'Uses <code>"line.column"</code> indexing where <code>"1.0"</code> means Line 1, Character 0 (the very beginning).',
+        code: `import tkinter as tk
+
+def show_text():
+    content = txt.get("1.0", tk.END)  # Read from line 1, char 0 to END
+    print("User typed:", content.strip())
+
+root = tk.Tk()
+root.title("Text Widget Example")
+
+txt = tk.Text(root, width=35, height=6, wrap=tk.WORD)
+txt.pack(padx=10, pady=10)
+txt.insert("1.0", "Type multiple lines here...")
+
+tk.Button(root, text="Print to Console", command=show_text).pack(pady=5)
+root.mainloop()`,
+        explain: [
+          '<code>width=35, height=6</code> creates a 6-line tall text area.',
+          '<code>txt.insert("1.0", ...)</code> inserts starter text at Line 1, Column 0.',
+          '<code>txt.get("1.0", tk.END)</code> reads all text inside the box.'
+        ],
+        output: 'A multi-line text box pre-filled with text and a button that prints the content to the Python console.',
+        useCase: 'Notepad editors, address fields, and email compose boxes.'
+      },
+      {
+        id: 'w14', num: 14, name: 'Menu',
+        meaning: 'A <strong>Menu</strong> widget creates a top menu bar (like File, Edit, Help) with dropdown commands at the top of a desktop window.',
+        purpose: 'Organizes application commands cleanly without cluttering the main window with too many buttons.',
+        when: 'Building desktop apps like Notepad, calculators, or management systems.',
+        syntax: 'menubar = tk.Menu(root)\nroot.config(menu=menubar)',
+        params: '<code>tearoff=0</code> (removes the dashed tear-off line). Methods: <code>add_cascade()</code>, <code>add_command()</code>, <code>add_separator()</code>.',
+        working: 'You create a main <code>menubar</code>, attach it using <code>root.config(menu=menubar)</code>, create sub-menus (like <code>file_menu</code>), and attach them with <code>add_cascade()</code>.',
+        code: `import tkinter as tk
+from tkinter import messagebox
+
+def say_hello():
+    messagebox.showinfo("Menu", "Hello from File Menu!")
+
+root = tk.Tk()
+root.title("Menu Example")
+root.geometry("300x150")
+
+menubar = tk.Menu(root)
+file_menu = tk.Menu(menubar, tearoff=0)
+file_menu.add_command(label="Greet", command=say_hello)
+file_menu.add_separator()
+file_menu.add_command(label="Exit", command=root.destroy)
+
+menubar.add_cascade(label="File", menu=file_menu)
+root.config(menu=menubar)
+root.mainloop()`,
+        explain: [
+          '<code>tearoff=0</code> keeps the dropdown menu neatly attached to the menu bar.',
+          '<code>add_command()</code> adds clickable menu items.',
+          '<code>add_cascade()</code> attaches the "File" dropdown to the main menu bar.'
+        ],
+        output: 'A window with a top "File" menu containing "Greet", a divider line, and "Exit".',
+        useCase: 'Every standard desktop program (Notepad, MS Word, VS Code).'
+      },
+      {
+        id: 'w15', num: 15, name: 'Treeview (using tkinter.ttk)',
+        meaning: 'A <strong>Treeview</strong> (from <code>tkinter.ttk</code>) displays data in a structured <strong>table</strong> (rows and columns) or hierarchical tree format.',
+        purpose: 'Presents tabular records—like student marks, employee lists, or database rows—cleanly with column headings.',
+        when: 'Displaying SQLite/CSV records or multi-column lists.',
+        syntax: 'tree = ttk.Treeview(parent, columns=("ID", "Name"), show="headings")',
+        params: '<code>columns</code> (tuple of column IDs), <code>show="headings"</code> (hides the empty default tree column). Methods: <code>heading()</code>, <code>column()</code>, <code>insert()</code>.',
+        working: 'Define columns, set heading text with <code>tree.heading()</code>, and insert rows using <code>tree.insert("", tk.END, values=(...))</code>.',
+        code: `import tkinter as tk
+from tkinter import ttk
+
+root = tk.Tk()
+root.title("Treeview Table Example")
+
+tree = ttk.Treeview(root, columns=("ID", "Name", "Marks"), show="headings", height=4)
+tree.heading("ID", text="ID")
+tree.heading("Name", text="Student Name")
+tree.heading("Marks", text="Marks")
+
+tree.insert("", tk.END, values=(101, "Aarav", 88))
+tree.insert("", tk.END, values=(102, "Diya", 94))
+tree.pack(padx=10, pady=10)
+
+root.mainloop()`,
+        explain: [
+          '<code>show="headings"</code> makes Treeview look like a clean spreadsheet table.',
+          '<code>tree.heading()</code> sets the visible header title for each column.',
+          '<code>tree.insert("", tk.END, values=(...))</code> adds each student row.'
+        ],
+        output: 'A clean 3-column table displaying ID, Student Name, and Marks for Aarav and Diya.',
+        useCase: 'Student Management Systems, inventory tables, and file explorers.'
+      },
+      {
+        id: 'w16', num: 16, name: 'Progress Bar (using tkinter.ttk)',
+        meaning: 'A <strong>Progressbar</strong> (from <code>tkinter.ttk</code>) visually shows the completion progress of a task using a filling bar. It requires <code>ttk</code> because basic Tkinter does not include a progress bar widget.',
+        purpose: 'Gives users visual feedback during downloads, file saves, or long computations so the app does not look frozen.',
+        when: 'Showing percentage completion (0% to 100%) or an ongoing loading state.',
+        syntax: 'pb = ttk.Progressbar(parent, orient="horizontal", length=250, mode="determinate")',
+        params: '<code>orient</code>, <code>length</code> (pixels), <code>mode</code> (<code>"determinate"</code> for known % or <code>"indeterminate"</code> for bouncing loader), <code>maximum</code> (default 100), <code>value</code>.',
+        working: 'In <code>determinate</code> mode, you increase <code>pb["value"]</code> from 0 to 100. In <code>indeterminate</code> mode, call <code>pb.start()</code> and <code>pb.stop()</code>.',
+        code: `import tkinter as tk
+from tkinter import ttk  # ttk provides Progressbar
+
+def step_up():
+    if pb["value"] < 100:
+        pb["value"] += 20
+
+root = tk.Tk()
+root.title("Progress Bar Example")
+root.geometry("320x140")
+
+pb = ttk.Progressbar(root, orient="horizontal", length=240, mode="determinate")
+pb.pack(pady=20)
+
+tk.Button(root, text="Add +20%", command=step_up).pack()
+root.mainloop()`,
+        explain: [
+          '<code>ttk.Progressbar(...)</code> creates a 240px horizontal progress bar.',
+          '<code>pb["value"] += 20</code> fills the bar by 20% on every button click until it reaches 100%.'
+        ],
+        output: 'A window with an empty progress bar and an "Add +20%" button. Each click fills 20% of the bar.',
+        useCase: 'File uploaders, software installers, and quiz completion bars.'
+      }
+    ];
+
+    function renderSectionA() {
+      document.getElementById('section-a-container').innerHTML = WIDGETS_A.map(w => `
+        <article id="${w.id}" data-search="${(w.name + ' ' + w.meaning + ' ' + w.useCase).toLowerCase()}" class="topic-card glass-card rounded-2xl overflow-hidden">
+          <div class="p-4 sm:p-5 bg-cosmos-900/60 border-b border-nebula-violet/25 flex flex-wrap items-center justify-between gap-3 cursor-pointer" onclick="toggleAcc('body-${w.id}')">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-nebula-violet to-nebula-indigo text-white font-extrabold text-sm flex items-center justify-center shrink-0">${w.num}</span>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-nebula-cyan">Section A • Widget ${w.num} of 16</div>
+                <h3 class="text-lg font-extrabold text-white">${w.name}</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 no-print" onclick="event.stopPropagation()">
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 bg-cosmos-950/70 px-2.5 py-1.5 rounded-lg border border-nebula-indigo/30 cursor-pointer">
+                <input type="checkbox" class="progress-check accent-cyan-400 w-4 h-4" data-id="${w.id}" onchange="saveProgress()" /> Done
+              </label>
+              <button onclick="toggleAcc('body-${w.id}')" class="px-3 py-1.5 rounded-lg bg-nebula-violet/25 text-nebula-lavender hover:bg-nebula-violet hover:text-white text-xs font-bold transition">Toggle</button>
+            </div>
+          </div>
+
+          <div id="body-${w.id}" class="accordion-content open p-5 space-y-4 text-sm text-slate-200 leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-xl glass-sub"><h4 class="font-bold text-nebula-cyan text-xs uppercase mb-1">Meaning &amp; Definition</h4><p>${w.meaning}</p></div>
+              <div class="p-3.5 rounded-xl glass-sub"><h4 class="font-bold text-nebula-cyan text-xs uppercase mb-1">Purpose (Why It Is Used)</h4><p>${w.purpose}</p></div>
+              <div class="p-3.5 rounded-xl glass-sub"><h4 class="font-bold text-nebula-lavender text-xs uppercase mb-1">Where &amp; When Useful</h4><p>${w.when}</p></div>
+              <div class="p-3.5 rounded-xl glass-sub"><h4 class="font-bold text-nebula-lavender text-xs uppercase mb-1">How It Works</h4><p>${w.working}</p></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl glass-sub">
+              <h4 class="font-bold text-nebula-cyan text-xs uppercase mb-1">Syntax</h4>
+              <pre class="bg-cosmos-950 text-nebula-lavender font-mono text-xs p-2.5 rounded-lg overflow-x-auto">${escapeHTML(w.syntax)}</pre>
+              <h4 class="font-bold text-nebula-lavender text-xs uppercase mt-3 mb-1">Important Parameters &amp; Attributes</h4>
+              <p>${w.params}</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl glass-sub">
+              <h4 class="font-bold text-nebula-cyan text-xs uppercase mb-1">Simple Python Code Example</h4>
+              ${codeBlock(w.code, w.output)}
+              <h4 class="font-bold text-nebula-lavender text-xs uppercase mt-3 mb-1">Line-by-Line Code Explanation</h4>
+              <ul class="list-disc pl-5 space-y-1 text-slate-300">
+                ${w.explain.map(e => `<li>${e}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-nebula-cyan/10 border border-nebula-cyan/30">
+              <span class="font-bold text-nebula-cyan text-xs uppercase">Practical Real-World Use Case: </span>
+              <span class="text-slate-100">${w.useCase}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ---------------- SECTION B: ATTRIBUTES & RELIEF ---------------- */
+    function renderSectionB() {
+      const reliefs = [
+        { name: 'FLAT', css: 'border: 3px solid transparent; background:#1e293b;', desc: 'No 3D border at all; blends smoothly with the background.', use: 'Modern clean labels or borderless toolbar buttons.' },
+        { name: 'RAISED', css: 'border: 4px outset #94a3b8; background:#1e293b;', desc: 'Appears lifted or popped out above the window surface.', use: 'Default style for clickable Buttons.' },
+        { name: 'SUNKEN', css: 'border: 4px inset #94a3b8; background:#0f172a;', desc: 'Appears pressed inward or recessed into the screen.', use: 'Default style for Entry text boxes and status bars.' },
+        { name: 'GROOVE', css: 'border: 4px groove #94a3b8; background:#1e293b;', desc: 'A carved, indented 3D outline around the widget.', use: 'Grouping Frames and form sections neatly.' },
+        { name: 'RIDGE', css: 'border: 4px ridge #94a3b8; background:#1e293b;', desc: 'A raised 3D rim/frame surrounding the widget.', use: 'Highlighting header banners or decorative panels.' },
+        { name: 'SOLID', css: 'border: 3px solid #22d3ee; background:#1e293b;', desc: 'A crisp, flat, single-color solid line border.', use: 'Clear box outlines for cards and simple tables.' }
+      ];
+
+      document.getElementById('section-b-container').innerHTML = `
+        <article id="b-config" data-search="widget attributes config bg fg font width height borderwidth padx pady" class="topic-card glass-card rounded-2xl p-5 sm:p-6 space-y-5 text-sm text-slate-200">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-extrabold text-white">1. Introduction to Widget Attributes &amp; Configuration</h3>
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 bg-cosmos-950/70 px-2.5 py-1.5 rounded-lg border border-nebula-indigo/30 cursor-pointer no-print">
+              <input type="checkbox" class="progress-check accent-cyan-400 w-4 h-4" data-id="b-config" onchange="saveProgress()" /> Done
+            </label>
+          </div>
+          <p><strong>Widget Attributes</strong> (also called <em>options</em>) control how a widget looks and behaves—such as its colors, text font, size, padding, and border style. You can set attributes in two ways: (1) <strong>At creation time</strong> inside the constructor, or (2) <strong>Later at runtime</strong> using the <code>.config()</code> method.</p>
+
+          <div class="overflow-x-auto rounded-xl border border-nebula-indigo/30">
+            <table class="w-full text-left text-xs sm:text-sm bg-cosmos-950/70">
+              <thead class="bg-nebula-violet/30 text-nebula-cyan">
+                <tr><th class="p-3">Attribute</th><th class="p-3">Meaning</th><th class="p-3">Example</th></tr>
+              </thead>
+              <tbody class="divide-y divide-nebula-indigo/20">
+                <tr><td class="p-3 font-mono font-bold text-nebula-lavender">bg</td><td class="p-3">Background color of the widget</td><td class="p-3 font-mono">bg="navy"</td></tr>
+                <tr><td class="p-3 font-mono font-bold text-nebula-lavender">fg</td><td class="p-3">Foreground (text) color</td><td class="p-3 font-mono">fg="white"</td></tr>
+                <tr><td class="p-3 font-mono font-bold text-nebula-lavender">font</td><td class="p-3">Font family, size, and style tuple</td><td class="p-3 font-mono">font=("Arial", 14, "bold")</td></tr>
+                <tr><td class="p-3 font-mono font-bold text-nebula-lavender">width / height</td><td class="p-3">Size of widget (characters/lines or pixels)</td><td class="p-3 font-mono">width=20, height=2</td></tr>
+                <tr><td class="p-3 font-mono font-bold text-nebula-lavender">borderwidth (bd)</td><td class="p-3">Thickness of the border in pixels</td><td class="p-3 font-mono">borderwidth=4</td></tr>
+                <tr><td class="p-3 font-mono font-bold text-nebula-lavender">relief</td><td class="p-3">3D border style (flat, raised, sunken, groove, ridge, solid)</td><td class="p-3 font-mono">relief="ridge"</td></tr>
+                <tr><td class="p-3 font-mono font-bold text-nebula-lavender">padx / pady</td><td class="p-3">Internal horizontal / vertical space around text</td><td class="p-3 font-mono">padx=12, pady=8</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${codeBlock(`import tkinter as tk
+
+root = tk.Tk()
+root.title("Common Attributes Demo")
+root.geometry("360x160")
+
+# Setting attributes at creation time
+lbl = tk.Label(
+    root, text="Styled Tkinter Label",
+    bg="#1e1b4b", fg="#22d3ee",
+    font=("Arial", 13, "bold"),
+    width=24, height=2,
+    borderwidth=4, relief="ridge",
+    padx=10, pady=6
+)
+lbl.pack(pady=25)
+
+# Changing an attribute later using .config()
+# lbl.config(bg="darkgreen", fg="white")
+
+root.mainloop()`, 'Displays a styled dark-indigo box with cyan bold text, a 4px 3D ridge border, and comfortable internal padding.')}
+        </article>
+
+        <article id="b-relief" data-search="relief flat raised sunken groove ridge solid border style" class="topic-card glass-card rounded-2xl p-5 sm:p-6 space-y-5 text-sm text-slate-200">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-extrabold text-white">2. The <code>relief</code> Attribute — All 6 Border Styles</h3>
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 bg-cosmos-950/70 px-2.5 py-1.5 rounded-lg border border-nebula-indigo/30 cursor-pointer no-print">
+              <input type="checkbox" class="progress-check accent-cyan-400 w-4 h-4" data-id="b-relief" onchange="saveProgress()" /> Done
+            </label>
+          </div>
+          <p>The <code>relief</code> attribute defines the 3D simulated border appearance around a widget. Always pair it with <code>borderwidth</code> (e.g., <code>bd=4</code>) so the 3D effect is clearly visible.</p>
+
+          <!-- Visual CSS Preview of all 6 Reliefs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${reliefs.map(r => `
+              <div class="p-4 rounded-xl glass-sub space-y-2">
+                <div class="text-center py-2.5 rounded font-mono text-xs font-bold text-white" style="${r.css}">relief="${r.name.toLowerCase()}"</div>
+                <div class="font-bold text-nebula-cyan">${r.name}</div>
+                <p class="text-xs text-slate-300"><strong>Appearance:</strong> ${r.desc}</p>
+                <p class="text-xs text-slate-400"><strong>Use:</strong> ${r.use}</p>
+                <code class="block text-[11px] bg-cosmos-950 p-1.5 rounded text-nebula-lavender">tk.Label(root, text="${r.name}", bd=4, relief=tk.${r.name})</code>
+              </div>
+            `).join('')}
+          </div>
+
+          ${codeBlock(`import tkinter as tk
+
+root = tk.Tk()
+root.title("All 6 Relief Styles")
+root.geometry("300x310")
+
+styles = ["flat", "raised", "sunken", "groove", "ridge", "solid"]
+
+for style in styles:
+    lbl = tk.Label(root, text=f"Relief: {style.upper()}", width=22, bd=4, relief=style)
+    lbl.pack(pady=6)
+
+root.mainloop()`, 'Displays 6 stacked labels, each clearly demonstrating one of the 6 border styles (FLAT, RAISED, SUNKEN, GROOVE, RIDGE, SOLID).')}
+        </article>
+      `;
+    }
+
+    /* ---------------- SECTION C: ADVANCED WIDGETS ---------------- */
+    function renderSectionC() {
+      const adv = [
+        {
+          id: 'c1', title: '1. Progress Bar (Determinate & Indeterminate Modes)',
+          meaning: 'In real applications, <code>ttk.Progressbar</code> runs in two modes: <strong>Determinate</strong> (shows exact % progress from 0 to <code>maximum</code>) and <strong>Indeterminate</strong> (bounces back and forth when total time is unknown).',
+          syntax: 'pb = ttk.Progressbar(root, mode="determinate", maximum=100, length=250)',
+          working: 'We use <code>root.update_idletasks()</code> inside loops so Tkinter redraws the bar smoothly after each step.',
+          code: `import tkinter as tk
+from tkinter import ttk
+import time
+
+def start_download():
+    for i in range(0, 101, 20):
+        pb["value"] = i
+        status.config(text=f"Downloading... {i}%")
+        root.update_idletasks()  # Refresh GUI immediately
+        time.sleep(0.3)
+    status.config(text="Download Complete!")
+
+root = tk.Tk()
+root.title("Download Progress")
+root.geometry("320x150")
+
+pb = ttk.Progressbar(root, length=240, mode="determinate", maximum=100)
+pb.pack(pady=15)
+status = tk.Label(root, text="Ready")
+status.pack()
+tk.Button(root, text="Start Download", command=start_download).pack(pady=10)
+root.mainloop()`,
+          output: 'Clicking "Start Download" smoothly fills the bar 0% -> 20% -> 40% -> 60% -> 80% -> 100% and shows "Download Complete!".',
+          apps: 'File installers, database backup progress dialogs, and data import tools.'
+        },
+        {
+          id: 'c2', title: '2. Treeview (Interactive Tabular Data & Selection)',
+          meaning: 'Beyond displaying static rows, <code>ttk.Treeview</code> supports row selection events (<code>&lt;&lt;TreeviewSelect&gt;&gt;</code>), deleting selected rows, and binding directly to SQLite queries.',
+          syntax: 'tree.bind("<<TreeviewSelect>>", on_select)\nselected = tree.selection()',
+          working: 'When a user clicks a row, <code>tree.item(selected_id)["values"]</code> returns the tuple of values in that row.',
+          code: `import tkinter as tk
+from tkinter import ttk
+
+def show_selected(event):
+    sel = tree.selection()
+    if sel:
+        vals = tree.item(sel[0])["values"]
+        lbl.config(text=f"Selected: {vals[1]} (Marks: {vals[2]})")
+
+root = tk.Tk()
+root.title("Interactive Treeview")
+
+tree = ttk.Treeview(root, columns=("ID", "Name", "Marks"), show="headings", height=4)
+for col in ("ID", "Name", "Marks"):
+    tree.heading(col, text=col)
+    tree.column(col, width=100, anchor="center")
+
+tree.insert("", tk.END, values=(1, "Aarav", 88))
+tree.insert("", tk.END, values=(2, "Diya", 94))
+tree.bind("<<TreeviewSelect>>", show_selected)
+tree.pack(padx=10, pady=10)
+
+lbl = tk.Label(root, text="Click any row above")
+lbl.pack(pady=5)
+root.mainloop()`,
+          output: 'A centered 3-column table. Clicking "Diya" updates the label below to "Selected: Diya (Marks: 94)".',
+          apps: 'Admin dashboards, Student Management Systems, and billing tables.'
+        },
+        {
+          id: 'c3', title: '3. Notepad Application Architecture',
+          meaning: 'A Tkinter Notepad combines three core components: a full-window <code>Text</code> widget for typing, a top <code>Menu</code> bar for File commands, and Python’s <code>filedialog</code> + <code>open()</code> for saving files.',
+          syntax: 'from tkinter import filedialog\npath = filedialog.asksaveasfilename(defaultextension=".txt")',
+          working: 'The Menu triggers functions that either clear the Text widget (<code>delete("1.0", tk.END)</code>) or write its contents (<code>get("1.0", tk.END)</code>) to a file on disk. See the complete 12-Step Practical right below!',
+          code: `# Quick preview of how filedialog saves Text widget content:
+# file_path = filedialog.asksaveasfilename(defaultextension=".txt")
+# if file_path:
+#     with open(file_path, "w") as f:
+#         f.write(text_area.get("1.0", tk.END))`,
+          output: 'Opens the native OS Save As dialog and writes all typed text into a .txt file.',
+          apps: 'Text editors, note-taking apps, and simple code editors.'
+        },
+        {
+          id: 'c4', title: '4. Menubutton (Dropdown Action Button)',
+          meaning: 'A <strong>Menubutton</strong> is a standalone button placed anywhere inside a window that opens a dropdown <code>Menu</code> when clicked.',
+          syntax: 'mb = tk.Menubutton(root, text="Options", relief="raised")',
+          working: 'You create a <code>Menu</code> attached to the Menubutton, add commands with <code>add_command()</code>, and link it via <code>mb.config(menu=menu)</code>. Full tutorial in the next section!',
+          code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Menubutton Quick App")
+root.geometry("260x140")
+
+mb = tk.Menubutton(root, text="Theme Actions", relief="raised", bg="indigo", fg="white")
+menu = tk.Menu(mb, tearoff=0)
+menu.add_command(label="Dark Mode", command=lambda: root.config(bg="#111827"))
+menu.add_command(label="Light Mode", command=lambda: root.config(bg="#f8fafc"))
+mb.config(menu=menu)
+mb.pack(pady=40)
+
+root.mainloop()`,
+          output: 'An indigo button "Theme Actions" that drops down Dark Mode / Light Mode options to recolor the window.',
+          apps: 'Settings buttons, export format buttons, and compact toolbars.'
+        },
+        {
+          id: 'c5', title: '5. Canvas and Its Applications',
+          meaning: 'The <code>Canvas</code> widget supports mouse event bindings (<code>&lt;B1-Motion&gt;</code> for dragging), item tags, and coordinate-based drawing.',
+          syntax: 'canvas.bind("<B1-Motion>", draw_function)',
+          working: 'Whenever the user drags the mouse with the left button held down, Tkinter passes an <code>event</code> object containing <code>event.x</code> and <code>event.y</code> coordinates.',
+          code: `import tkinter as tk
+
+def paint(event):
+    x, y = event.x, event.y
+    canvas.create_oval(x-3, y-3, x+3, y+3, fill="purple", outline="purple")
+
+root = tk.Tk()
+root.title("Canvas Freehand Drawing")
+
+canvas = tk.Canvas(root, width=320, height=200, bg="white")
+canvas.pack(padx=10, pady=10)
+canvas.bind("<B1-Motion>", paint)  # Left mouse drag
+
+tk.Label(root, text="Hold left mouse button and drag to draw!").pack(pady=5)
+root.mainloop()`,
+          output: 'A white drawing pad where dragging the mouse draws smooth purple strokes.',
+          apps: 'Paint programs, signature capture, bar charts, and 2D games.'
+        }
+      ];
+
+      document.getElementById('section-c-container').innerHTML = adv.map(a => `
+        <article id="${a.id}" data-search="${(a.title + ' ' + a.meaning).toLowerCase()}" class="topic-card glass-card rounded-2xl p-5 sm:p-6 space-y-3 text-sm text-slate-200">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-white">${a.title}</h3>
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 bg-cosmos-950/70 px-2.5 py-1.5 rounded-lg border border-nebula-indigo/30 cursor-pointer no-print">
+              <input type="checkbox" class="progress-check accent-cyan-400 w-4 h-4" data-id="${a.id}" onchange="saveProgress()" /> Done
+            </label>
+          </div>
+          <p><strong>Meaning &amp; Purpose:</strong> ${a.meaning}</p>
+          <p><strong>Working:</strong> ${a.working}</p>
+          <pre class="bg-cosmos-950 text-nebula-lavender font-mono text-xs p-2.5 rounded-lg overflow-x-auto">${escapeHTML(a.syntax)}</pre>
+          ${codeBlock(a.code, a.output)}
+          <div class="p-3 rounded-xl bg-nebula-violet/15 border border-nebula-violet/30 text-xs">
+            <strong class="text-nebula-cyan">Practical Applications:</strong> ${a.apps}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ---------------- 12-STEP NOTEPAD PRACTICAL ---------------- */
+    function renderNotepad() {
+      const steps = [
+        'Import <code>tkinter as tk</code> along with <code>filedialog</code> and <code>messagebox</code>.',
+        'Create the main application window: <code>root = tk.Tk()</code>.',
+        'Set the window title: <code>root.title("Simple Python Notepad")</code>.',
+        'Set the window size: <code>root.geometry("600x400")</code>.',
+        'Create a multi-line text area using <code>tk.Text(root, wrap=tk.WORD)</code> and pack it to fill the window.',
+        'Create a top menu bar using <code>menubar = tk.Menu(root)</code>.',
+        'Create a File dropdown menu: <code>file_menu = tk.Menu(menubar, tearoff=0)</code>.',
+        'Add <strong>New</strong>, <strong>Save</strong>, and <strong>Exit</strong> commands using <code>add_command()</code>.',
+        'Implement <code>new_file()</code> to clear the text area with <code>text_area.delete("1.0", tk.END)</code>.',
+        'Implement <code>save_file()</code> using <code>filedialog.asksaveasfilename()</code> and Python <code>open(path, "w")</code>.',
+        'Implement Exit directly using <code>command=root.destroy</code>.',
+        'Start the GUI event loop using <code>root.mainloop()</code>.'
+      ];
+
+      const notepadCode = `# Complete Simple Notepad Application in Python Tkinter (Exam-Ready)
+import tkinter as tk
+from tkinter import filedialog, messagebox
+
+# Step 9: New File function (clears the Text widget)
+def new_file():
+    text_area.delete("1.0", tk.END)
+    root.title("Untitled - Simple Notepad")
+
+# Step 10: Save File function (uses Python file handling)
+def save_file():
+    file_path = filedialog.asksaveasfilename(
+        defaultextension=".txt",
+        filetypes=[("Text Files", "*.txt"), ("All Files", "*.*")]
+    )
+    if file_path:
+        with open(file_path, "w", encoding="utf-8") as file:
+            file.write(text_area.get("1.0", tk.END))
+        messagebox.showinfo("Saved", "File saved successfully!")
+
+# Step 2, 3, 4: Create main window, title, and geometry
+root = tk.Tk()
+root.title("Simple Python Notepad")
+root.geometry("600x400")
+
+# Step 5: Create Text widget filling the entire window
+text_area = tk.Text(root, font=("Arial", 12), wrap=tk.WORD)
+text_area.pack(fill=tk.BOTH, expand=True)
+
+# Step 6 & 7: Create Menu bar and File menu
+menubar = tk.Menu(root)
+file_menu = tk.Menu(menubar, tearoff=0)
+
+# Step 8 & 11: Add New, Save, and Exit commands
+file_menu.add_command(label="New", command=new_file)
+file_menu.add_command(label="Save", command=save_file)
+file_menu.add_separator()
+file_menu.add_command(label="Exit", command=root.destroy)
+
+menubar.add_cascade(label="File", menu=file_menu)
+root.config(menu=menubar)
+
+# Step 12: Run the application
+root.mainloop()`;
+
+      document.getElementById('notepad-container').innerHTML = `
+        <article id="notepad-app" data-search="notepad text menu new save exit filedialog practical" class="topic-card glass-card rounded-2xl p-5 sm:p-6 space-y-5 text-sm text-slate-200">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-extrabold text-white">12-Step Implementation Plan</h3>
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 bg-cosmos-950/70 px-2.5 py-1.5 rounded-lg border border-nebula-indigo/30 cursor-pointer no-print">
+              <input type="checkbox" class="progress-check accent-cyan-400 w-4 h-4" data-id="notepad-app" onchange="saveProgress()" /> Done
+            </label>
+          </div>
+          <ol class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            ${steps.map((s, i) => `
+              <li class="p-3 rounded-xl glass-sub flex gap-2.5">
+                <span class="font-extrabold text-nebula-cyan shrink-0">Step ${i+1}:</span>
+                <span>${s}</span>
+              </li>
+            `).join('')}
+          </ol>
+
+          <div>
+            <h4 class="font-bold text-nebula-cyan text-sm uppercase mb-1">Complete Runnable Notepad Code (<code>notepad.py</code>)</h4>
+            ${codeBlock(notepadCode, 'Opens a 600x400 desktop window titled "Simple Python Notepad" with a top "File" menu (New, Save, Exit) and a full-window multi-line white text editor. Clicking File -> Save opens a Save As dialog and writes your notes to a .txt file.')}
+          </div>
+        </article>
+      `;
+    }
+
+    /* ---------------- MENUBUTTON & OPTIONMENU ---------------- */
+    function renderMenuOption() {
+      document.getElementById('menu-option-container').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <article id="mb-topic" data-search="menubutton menu add_command dropdown" class="topic-card glass-card rounded-2xl p-5 space-y-3 text-sm text-slate-200">
+            <div class="flex justify-between items-center">
+              <h3 class="text-lg font-extrabold text-nebula-cyan">A. Menubutton</h3>
+              <label class="text-xs flex items-center gap-1 no-print"><input type="checkbox" class="progress-check accent-cyan-400" data-id="mb-topic" onchange="saveProgress()" /> Done</label>
+            </div>
+            <p><strong>Definition:</strong> A standalone button widget that pops open a dropdown <code>Menu</code> of action commands when clicked.</p>
+            <p><strong>Purpose:</strong> Groups related actions (like Export PDF / Export CSV / Print) under a single button anywhere inside the window.</p>
+            ${codeBlock(`import tkinter as tk
+
+def action(msg):
+    lbl.config(text="Action: " + msg)
+
+root = tk.Tk()
+root.title("Menubutton Demo")
+root.geometry("280x160")
+
+mb = tk.Menubutton(root, text="Actions", relief="raised")
+menu = tk.Menu(mb, tearoff=0)
+menu.add_command(label="Save", command=lambda: action("Saved!"))
+menu.add_command(label="Print", command=lambda: action("Printing..."))
+mb.config(menu=menu)
+mb.pack(pady=20)
+
+lbl = tk.Label(root, text="Choose an action")
+lbl.pack()
+root.mainloop()`, 'Shows an "Actions" button. Clicking it opens a menu with Save and Print; clicking either updates the label.')}
+          </article>
+
+          <article id="om-topic" data-search="optionmenu stringvar dropdown get selected value" class="topic-card glass-card rounded-2xl p-5 space-y-3 text-sm text-slate-200">
+            <div class="flex justify-between items-center">
+              <h3 class="text-lg font-extrabold text-nebula-lavender">B. OptionMenu</h3>
+              <label class="text-xs flex items-center gap-1 no-print"><input type="checkbox" class="progress-check accent-cyan-400" data-id="om-topic" onchange="saveProgress()" /> Done</label>
+            </div>
+            <p><strong>Definition:</strong> A built-in dropdown selector widget that lets the user pick one value from a list and displays the selected value on the button.</p>
+            <p><strong>Purpose:</strong> Stores the user's chosen option inside a <code>tk.StringVar()</code> so you can easily read it using <code>.get()</code>.</p>
+            ${codeBlock(`import tkinter as tk
+
+def show_city():
+    lbl.config(text="Selected City: " + city_var.get())
+
+root = tk.Tk()
+root.title("OptionMenu Demo")
+root.geometry("280x160")
+
+city_var = tk.StringVar(value="Rajkot")  # Default selection
+cities = ["Rajkot", "Bhuj", "Ahmedabad", "Surat"]
+
+om = tk.OptionMenu(root, city_var, *cities)
+om.pack(pady=15)
+
+tk.Button(root, text="Confirm", command=show_city).pack(pady=5)
+lbl = tk.Label(root, text="Selected City: Rajkot")
+lbl.pack()
+root.mainloop()`, 'Shows a dropdown currently displaying "Rajkot". Selecting "Bhuj" and clicking Confirm updates the label to "Selected City: Bhuj".')}
+          </article>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="glass-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="text-lg font-extrabold text-white mb-3">C. Difference Between Menubutton and OptionMenu</h3>
+          <table class="w-full text-left text-xs sm:text-sm bg-cosmos-950/70 rounded-xl overflow-hidden">
+            <thead class="bg-nebula-violet/30 text-nebula-cyan">
+              <tr><th class="p-3">Feature</th><th class="p-3">Menubutton</th><th class="p-3">OptionMenu</th></tr>
+            </thead>
+            <tbody class="divide-y divide-nebula-indigo/20 text-slate-200">
+              <tr><td class="p-3 font-bold">Main Purpose</td><td class="p-3">Triggers action commands (like a mini File menu)</td><td class="p-3">Selects and stores a single value from a list</td></tr>
+              <tr><td class="p-3 font-bold">Variable Required?</td><td class="p-3">No (uses <code>Menu</code> + <code>add_command()</code>)</td><td class="p-3">Yes (requires <code>tk.StringVar()</code>)</td></tr>
+              <tr><td class="p-3 font-bold">Button Label Behavior</td><td class="p-3">Stays fixed (e.g., always says "Actions")</td><td class="p-3">Automatically updates to show the selected item</td></tr>
+              <tr><td class="p-3 font-bold">Common Use</td><td class="p-3">Settings/Export action menus</td><td class="p-3">Choosing a city, course, or country in forms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ---------------- GEOMETRY MANAGEMENT ---------------- */
+    function renderGeometry() {
+      document.getElementById('geometry-container').innerHTML = `
+        <article id="geo-intro" data-search="geometry management pack grid place side fill expand row column sticky x y relx rely anchor" class="topic-card glass-card rounded-2xl p-5 sm:p-6 space-y-4 text-sm text-slate-200">
+          <div class="flex justify-between items-center">
+            <h3 class="text-xl font-extrabold text-white">What is Geometry Management?</h3>
+            <label class="text-xs flex items-center gap-1 no-print"><input type="checkbox" class="progress-check accent-cyan-400" data-id="geo-intro" onchange="saveProgress()" /> Done</label>
+          </div>
+          <p><strong>Geometry Management</strong> is the system Tkinter uses to decide <em>where</em> each widget is positioned and <em>how much space</em> it occupies inside a window. Creating a widget alone does not make it visible—you must call one of Tkinter’s three <strong>Geometry Managers</strong>: <code>pack()</code>, <code>grid()</code>, or <code>place()</code>.</p>
+
+          <!-- SVG Visualizer for Pack, Grid, Place -->
+          <div class="p-4 rounded-xl glass-sub">
+            <div class="text-xs font-bold uppercase tracking-wider text-nebula-cyan text-center mb-3">Visual Comparison: Pack vs Grid vs Place</div>
+            <svg viewBox="0 0 760 140" class="w-full h-auto max-w-3xl mx-auto">
+              <!-- Pack -->
+              <rect x="10" y="10" width="225" height="120" rx="10" fill="#0b1026" stroke="#7c3aed" stroke-width="2"/>
+              <text x="122" y="30" text-anchor="middle" fill="#c4b5fd" font-weight="700" font-size="12">PACK (Block Stacking)</text>
+              <rect x="26" y="40" width="193" height="22" rx="4" fill="#7c3aed"/>
+              <text x="122" y="55" text-anchor="middle" fill="#fff" font-size="10">side="top", fill="x"</text>
+              <rect x="26" y="68" width="90" height="50" rx="4" fill="#6366f1"/>
+              <text x="71" y="97" text-anchor="middle" fill="#fff" font-size="10">side="left"</text>
+              <rect x="124" y="68" width="95" height="50" rx="4" fill="#0891b2"/>
+              <text x="171" y="97" text-anchor="middle" fill="#fff" font-size="10">side="right"</text>
+
+              <!-- Grid -->
+              <rect x="267" y="10" width="225" height="120" rx="10" fill="#0b1026" stroke="#22d3ee" stroke-width="2"/>
+              <text x="380" y="30" text-anchor="middle" fill="#22d3ee" font-weight="700" font-size="12">GRID (Rows &amp; Columns)</text>
+              <rect x="283" y="40" width="92" height="34" rx="4" fill="#1e3a8a"/>
+              <text x="329" y="61" text-anchor="middle" fill="#fff" font-size="10">row=0, col=0</text>
+              <rect x="383" y="40" width="92" height="34" rx="4" fill="#1e3a8a"/>
+              <text x="429" y="61" text-anchor="middle" fill="#fff" font-size="10">row=0, col=1</text>
+              <rect x="283" y="82" width="192" height="34" rx="4" fill="#0e7490"/>
+              <text x="379" y="103" text-anchor="middle" fill="#fff" font-size="10">row=1, columnspan=2</text>
+
+              <!-- Place -->
+              <rect x="524" y="10" width="225" height="120" rx="10" fill="#0b1026" stroke="#a855f7" stroke-width="2"/>
+              <text x="636" y="30" text-anchor="middle" fill="#e9d5ff" font-weight="700" font-size="12">PLACE (Exact X, Y)</text>
+              <rect x="542" y="42" width="90" height="28" rx="4" fill="#7c3aed"/>
+              <text x="587" y="60" text-anchor="middle" fill="#fff" font-size="10">x=20, y=30</text>
+              <rect x="615" y="82" width="115" height="32" rx="4" fill="#4f46e5"/>
+              <text x="672" y="102" text-anchor="middle" fill="#fff" font-size="10">relx=0.5, rely=0.7</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- A. PACK -->
+        <article id="geo-pack" data-search="pack side fill expand padx pady" class="topic-card glass-card rounded-2xl p-5 sm:p-6 space-y-3 text-sm text-slate-200">
+          <div class="flex justify-between items-center">
+            <h3 class="text-lg font-extrabold text-nebula-cyan">A. Pack Geometry Manager — <code>pack()</code></h3>
+            <label class="text-xs flex items-center gap-1 no-print"><input type="checkbox" class="progress-check accent-cyan-400" data-id="geo-pack" onchange="saveProgress()" /> Done</label>
+          </div>
+          <p><code>pack()</code> stacks widgets in blocks along the edges of the window (top, bottom, left, right).</p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-300">
+            <li><code>side</code>: <code>"top"</code> (default), <code>"bottom"</code>, <code>"left"</code>, or <code>"right"</code>.</li>
+            <li><code>fill</code>: Stretches widget — <code>"x"</code> (horizontally), <code>"y"</code> (vertically), or <code>"both"</code>.</li>
+            <li><code>expand</code>: <code>True</code> lets the widget claim any extra free space when the window is resized.</li>
+            <li><code>padx / pady</code>: External horizontal / vertical margin around the widget.</li>
+          </ul>
+          ${codeBlock(`import tkinter as tk
+
+root = tk.Tk()
+root.title("Pack Demo")
+root.geometry("300x160")
+
+tk.Label(root, text="Header (TOP, fill=X)", bg="purple", fg="white").pack(side="top", fill="x", padx=5, pady=5)
+tk.Label(root, text="Left Box", bg="teal", fg="white").pack(side="left", fill="both", expand=True, padx=5, pady=5)
+tk.Label(root, text="Right Box", bg="indigo", fg="white").pack(side="right", fill="both", expand=True, padx=5, pady=5)
+
+root.mainloop()`, 'A purple header stretches across the top, while teal (Left) and indigo (Right) boxes share the space below equally.')}
+        </article>
+
+        <!-- B. GRID -->
+        <article id="geo-grid" data-search="grid row column rowspan columnspan sticky padx pady" class="topic-card glass-card rounded-2xl p-5 sm:p-6 space-y-3 text-sm text-slate-200">
+          <div class="flex justify-between items-center">
+            <h3 class="text-lg font-extrabold text-nebula-cyan">B. Grid Geometry Manager — <code>grid()</code></h3>
+            <label class="text-xs flex items-center gap-1 no-print"><input type="checkbox" class="progress-check accent-cyan-400" data-id="geo-grid" onchange="saveProgress()" /> Done</label>
+          </div>
+          <p><code>grid()</code> arranges widgets in a 2D spreadsheet-like table of rows and columns (starting from index <code>0</code>). It is the <strong>best choice for forms</strong> (Login, Registration).</p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-300">
+            <li><code>row</code> &amp; <code>column</code>: Cell coordinates (e.g., <code>row=0, column=1</code>).</li>
+            <li><code>rowspan</code> &amp; <code>columnspan</code>: Merges multiple rows or columns into one widget.</li>
+            <li><code>sticky</code>: Aligns widget inside its cell using compass directions: <code>"n"</code>, <code>"s"</code>, <code>"e"</code>, <code>"w"</code>, or <code>"ew"</code> (stretch left-to-right).</li>
+            <li><code>padx / pady</code>: Spacing between grid cells.</li>
+          </ul>
+          ${codeBlock(`import tkinter as tk
+
+root = tk.Tk()
+root.title("Grid Form Demo")
+
+tk.Label(root, text="Username:").grid(row=0, column=0, padx=8, pady=6, sticky="e")
+tk.Entry(root).grid(row=0, column=1, padx=8, pady=6)
+
+tk.Label(root, text="Password:").grid(row=1, column=0, padx=8, pady=6, sticky="e")
+tk.Entry(root, show="*").grid(row=1, column=1, padx=8, pady=6)
+
+# Button spans across both columns (columnspan=2)
+tk.Button(root, text="Login", bg="purple", fg="white").grid(row=2, column=0, columnspan=2, pady=10, sticky="ew", padx=8)
+
+root.mainloop()`, 'A neat 2-column login form with right-aligned labels and a full-width Login button spanning both columns.')}
+        </article>
+
+        <!-- C. PLACE -->
+        <article id="geo-place" data-search="place x y width height relx rely relwidth relheight anchor" class="topic-card glass-card rounded-2xl p-5 sm:p-6 space-y-3 text-sm text-slate-200">
+          <div class="flex justify-between items-center">
+            <h3 class="text-lg font-extrabold text-nebula-cyan">C. Place Geometry Manager — <code>place()</code></h3>
+            <label class="text-xs flex items-center gap-1 no-print"><input type="checkbox" class="progress-check accent-cyan-400" data-id="geo-place" onchange="saveProgress()" /> Done</label>
+          </div>
+          <p><code>place()</code> positions widgets at exact coordinates. It supports <strong>Absolute Positioning</strong> (fixed pixels: <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>) and <strong>Relative Positioning</strong> (percentage from <code>0.0</code> to <code>1.0</code>: <code>relx</code>, <code>rely</code>, <code>relwidth</code>, <code>relheight</code>), plus <code>anchor</code> (e.g., <code>"center"</code>, <code>"nw"</code>).</p>
+          ${codeBlock(`import tkinter as tk
+
+root = tk.Tk()
+root.title("Place Demo")
+root.geometry("320x180")
+
+# Absolute positioning in pixels
+tk.Label(root, text="Absolute (x=20, y=20)", bg="teal", fg="white").place(x=20, y=20, width=160, height=30)
+
+# Relative positioning (always stays centered even if resized!)
+tk.Button(root, text="Centered (relx=0.5, rely=0.65)").place(relx=0.5, rely=0.65, anchor="center", relwidth=0.7)
+
+root.mainloop()`, 'A teal label fixed at (20, 20) pixels and a button that stays centered at 65% height even when resizing the window.')}
+        </article>
+
+        <!-- D. COMPARISON & RULES -->
+        <article id="geo-rules" data-search="pack vs grid vs place rules mix frame tclerror" class="topic-card glass-card rounded-2xl p-5 sm:p-6 space-y-4 text-sm text-slate-200">
+          <h3 class="text-lg font-extrabold text-white">D. Comparison &amp; Golden Rules of Geometry Management</h3>
+          <div class="overflow-x-auto rounded-xl border border-nebula-indigo/30">
+            <table class="w-full text-left text-xs sm:text-sm bg-cosmos-950/70">
+              <thead class="bg-nebula-violet/30 text-nebula-cyan">
+                <tr><th class="p-3">Manager</th><th class="p-3">How It Works</th><th class="p-3">Best Used For</th></tr>
+              </thead>
+              <tbody class="divide-y divide-nebula-indigo/20">
+                <tr><td class="p-3 font-bold text-nebula-lavender">pack()</td><td class="p-3">Stacks widgets top/bottom/left/right</td><td class="p-3">Simple vertical/horizontal toolbars &amp; single-column layouts</td></tr>
+                <tr><td class="p-3 font-bold text-nebula-lavender">grid()</td><td class="p-3">Arranges in rows &amp; columns</td><td class="p-3">Forms, calculators, and structured tables</td></tr>
+                <tr><td class="p-3 font-bold text-nebula-lavender">place()</td><td class="p-3">Exact pixel or relative coordinates</td><td class="p-3">Custom overlapping widgets or fixed-position dashboards</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-500/15 border border-rose-400/40">
+            <strong class="text-rose-300">CRITICAL RULE — Never Mix <code>pack()</code> and <code>grid()</code> in the Same Parent!</strong>
+            <p class="mt-1 text-slate-200">Calling both <code>pack()</code> and <code>grid()</code> on widgets inside the same parent (like <code>root</code>) crashes Python with <code>_tkinter.TclError: cannot use geometry manager grid inside . which already has slaves managed by pack</code>. <strong>Solution:</strong> Put <code>grid()</code> widgets inside one <code>Frame</code>, and <code>pack()</code> that Frame inside <code>root</code>!</p>
+          </div>
+        </article>
+      `;
+    }
+
+    /* ---------------- 7 ADDITIONAL PRACTICAL EXAMPLES ---------------- */
+    function renderPracticals() {
+      const progs = [
+        {
+          id: 'p1', title: '1. Simple Login Form (Label, Entry, Button)',
+          code: `import tkinter as tk
+from tkinter import messagebox
+
+def check_login():
+    if user_ent.get() == "admin" and pass_ent.get() == "1234":
+        messagebox.showinfo("Success", "Login Successful!")
+    else:
+        messagebox.showerror("Failed", "Invalid Username or Password")
+
+root = tk.Tk()
+root.title("Login Form")
+root.geometry("300x160")
+
+tk.Label(root, text="Username:").grid(row=0, column=0, padx=10, pady=10)
+user_ent = tk.Entry(root)
+user_ent.grid(row=0, column=1)
+
+tk.Label(root, text="Password:").grid(row=1, column=0, padx=10, pady=5)
+pass_ent = tk.Entry(root, show="*")
+pass_ent.grid(row=1, column=1)
+
+tk.Button(root, text="Login", bg="purple", fg="white", command=check_login).grid(row=2, column=0, columnspan=2, pady=15)
+root.mainloop()`,
+          output: 'A login window. Entering admin / 1234 shows "Login Successful!"; anything else shows an error popup.'
+        },
+        {
+          id: 'p2', title: '2. Registration Form (Label, Entry, Radiobutton, Checkbutton)',
+          code: `import tkinter as tk
+from tkinter import messagebox
+
+def submit():
+    if agree.get() == 0:
+        messagebox.showwarning("Warning", "Please accept the terms!")
+    else:
+        messagebox.showinfo("Registered", f"Name: {name_ent.get()}\\nGender: {gender.get()}")
+
+root = tk.Tk()
+root.title("Registration Form")
+root.geometry("320x220")
+
+tk.Label(root, text="Full Name:").pack(pady=4)
+name_ent = tk.Entry(root, width=25)
+name_ent.pack()
+
+gender = tk.StringVar(value="Male")
+tk.Radiobutton(root, text="Male", variable=gender, value="Male").pack()
+tk.Radiobutton(root, text="Female", variable=gender, value="Female").pack()
+
+agree = tk.IntVar()
+tk.Checkbutton(root, text="I agree to Terms", variable=agree).pack(pady=8)
+
+tk.Button(root, text="Register", command=submit).pack(pady=5)
+root.mainloop()`,
+          output: 'A registration form that validates the checkbox and displays the entered Name and Gender in a popup.'
+        },
+        {
+          id: 'p3', title: '3. Dropdown Selection (ttk.Combobox)',
+          code: `import tkinter as tk
+from tkinter import ttk
+
+def show():
+    lbl.config(text="You selected: " + cb.get())
+
+root = tk.Tk()
+root.title("Dropdown Selection")
+root.geometry("280x150")
+
+cb = ttk.Combobox(root, values=["Python", "Java", "C++", "JavaScript"], state="readonly")
+cb.current(0)
+cb.pack(pady=15)
+
+tk.Button(root, text="Select", command=show).pack(pady=5)
+lbl = tk.Label(root, text="You selected: Python")
+lbl.pack(pady=5)
+root.mainloop()`,
+          output: 'A readonly dropdown of programming languages; clicking Select updates the label.'
+        },
+        {
+          id: 'p4', title: '4. Student Records Table using Treeview',
+          code: `import tkinter as tk
+from tkinter import ttk
+
+root = tk.Tk()
+root.title("Student Records")
+
+tree = ttk.Treeview(root, columns=("Roll", "Name", "Course", "Marks"), show="headings", height=5)
+for col in ("Roll", "Name", "Course", "Marks"):
+    tree.heading(col, text=col)
+    tree.column(col, width=90, anchor="center")
+
+students = [(1, "Aarav", "BCA", 88), (2, "Diya", "BSc IT", 94), (3, "Kabir", "MCA", 81)]
+for s in students:
+    tree.insert("", tk.END, values=s)
+
+tree.pack(padx=10, pady=10)
+root.mainloop()`,
+          output: 'A clean 4-column table showing Roll, Name, Course, and Marks for 3 students.'
+        },
+        {
+          id: 'p5', title: '5. Progress Bar Demonstration (Start & Reset)',
+          code: `import tkinter as tk
+from tkinter import ttk
+
+def increase():
+    if pb["value"] < 100:
+        pb["value"] += 25
+
+def reset():
+    pb["value"] = 0
+
+root = tk.Tk()
+root.title("Progress Bar Demo")
+root.geometry("300x140")
+
+pb = ttk.Progressbar(root, length=220, mode="determinate")
+pb.pack(pady=20)
+
+tk.Button(root, text="+25%", command=increase).pack(side="left", padx=40)
+tk.Button(root, text="Reset", command=reset).pack(side="right", padx=40)
+root.mainloop()`,
+          output: 'A progress bar with "+25%" and "Reset" buttons to fill or clear the bar.'
+        },
+        {
+          id: 'p6', title: '6. Simple Drawing Application using Canvas',
+          code: `import tkinter as tk
+
+def draw(event):
+    x, y = event.x, event.y
+    cv.create_oval(x-3, y-3, x+3, y+3, fill="blue", outline="blue")
+
+def clear_canvas():
+    cv.delete("all")
+
+root = tk.Tk()
+root.title("Simple Paint App")
+
+cv = tk.Canvas(root, width=340, height=220, bg="white")
+cv.pack(padx=10, pady=10)
+cv.bind("<B1-Motion>", draw)
+
+tk.Button(root, text="Clear Drawing", command=clear_canvas).pack(pady=5)
+root.mainloop()`,
+          output: 'A white drawing board where dragging the mouse draws blue ink, and "Clear Drawing" erases everything.'
+        },
+        {
+          id: 'p7', title: '7. Pack, Grid, and Place Safely Combined Using Separate Frames',
+          code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Safe Frame Mixing")
+root.geometry("340x240")
+
+# Frame 1 uses PACK
+f1 = tk.Frame(root, bg="indigo", height=40)
+f1.pack(fill="x")
+tk.Label(f1, text="Frame 1: PACK Layout", bg="indigo", fg="white").pack(pady=8)
+
+# Frame 2 uses GRID (safe because it's a separate Frame!)
+f2 = tk.Frame(root, pady=10)
+f2.pack()
+tk.Label(f2, text="Name:").grid(row=0, column=0, padx=5)
+tk.Entry(f2).grid(row=0, column=1)
+
+# Frame 3 uses PLACE
+f3 = tk.Frame(root, bg="lightgray", width=300, height=70)
+f3.pack(pady=10)
+tk.Button(f3, text="Placed at Center").place(relx=0.5, rely=0.5, anchor="center")
+
+root.mainloop()`,
+          output: 'Demonstrates all 3 geometry managers working harmoniously inside 3 separate Frames without any TclError.'
+        }
+      ];
+
+      document.getElementById('practicals-container').innerHTML = progs.map(p => `
+        <article id="${p.id}" data-search="${p.title.toLowerCase()}" class="topic-card glass-card rounded-2xl p-5 space-y-2 text-sm text-slate-200">
+          <div class="flex justify-between items-center">
+            <h3 class="text-base sm:text-lg font-extrabold text-white">${p.title}</h3>
+            <label class="text-xs flex items-center gap-1 no-print"><input type="checkbox" class="progress-check accent-cyan-400" data-id="${p.id}" onchange="saveProgress()" /> Done</label>
+          </div>
+          ${codeBlock(p.code, p.output)}
+        </article>
+      `).join('');
+    }
+
+    /* ---------------- EXAM PREPARATION HUB ---------------- */
+    function renderExamPrep() {
+      document.getElementById('exam-container').innerHTML = `
+        <!-- 1. Key Differences Table -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3 overflow-x-auto">
+          <h3 class="text-xl font-extrabold text-nebula-cyan">1. Important Differences Between Related Widgets</h3>
+          <table class="w-full text-left text-xs sm:text-sm bg-cosmos-950/70 rounded-xl overflow-hidden">
+            <thead class="bg-nebula-violet/30 text-nebula-cyan">
+              <tr><th class="p-3">Widget A</th><th class="p-3">Widget B</th><th class="p-3">Key Difference</th></tr>
+            </thead>
+            <tbody class="divide-y divide-nebula-indigo/20 text-slate-200">
+              <tr><td class="p-3 font-bold">Entry</td><td class="p-3 font-bold">Text</td><td class="p-3"><code>Entry</code> accepts only a single line of text; <code>Text</code> supports multi-line paragraphs and formatting.</td></tr>
+              <tr><td class="p-3 font-bold">Checkbutton</td><td class="p-3 font-bold">Radiobutton</td><td class="p-3"><code>Checkbutton</code> allows multiple selections at once; <code>Radiobutton</code> allows only one selection in a group.</td></tr>
+              <tr><td class="p-3 font-bold">Label</td><td class="p-3 font-bold">Message</td><td class="p-3"><code>Label</code> is best for short single-line text; <code>Message</code> automatically wraps multi-line paragraphs.</td></tr>
+              <tr><td class="p-3 font-bold">Menubutton</td><td class="p-3 font-bold">OptionMenu</td><td class="p-3"><code>Menubutton</code> triggers action commands; <code>OptionMenu</code> selects and stores a value in a <code>StringVar</code>.</td></tr>
+              <tr><td class="p-3 font-bold">tkinter</td><td class="p-3 font-bold">tkinter.ttk</td><td class="p-3"><code>ttk</code> provides modern OS-themed widgets including <code>Combobox</code>, <code>Treeview</code>, and <code>Progressbar</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. 5-Mark, 10-Mark, and Practical Questions -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 text-sm text-slate-200">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-nebula-violet text-white">THEORY REVISION</span>
+            <h3 class="text-lg font-extrabold text-white">2. Important 5-Mark &amp; 10-Mark Theory Questions</h3>
+            <div>
+              <h4 class="font-bold text-nebula-cyan mb-1">5-Mark Questions:</h4>
+              <ol class="list-decimal pl-5 space-y-1 text-slate-300">
+                <li>Explain the 6 types of <code>relief</code> attributes in Tkinter with syntax.</li>
+                <li>Differentiate between <code>Entry</code> and <code>Text</code> widgets with examples.</li>
+                <li>Explain <code>Checkbutton</code> and <code>Radiobutton</code> with their control variables.</li>
+                <li>What is <code>tkinter.ttk</code>? Explain <code>Combobox</code> and <code>Progressbar</code>.</li>
+                <li>Differentiate between <code>Menubutton</code> and <code>OptionMenu</code>.</li>
+              </ol>
+            </div>
+            <div>
+              <h4 class="font-bold text-nebula-lavender mb-1">10-Mark Questions:</h4>
+              <ol class="list-decimal pl-5 space-y-1 text-slate-300">
+                <li>Explain Geometry Management in Tkinter. Compare <code>pack()</code>, <code>grid()</code>, and <code>place()</code> with examples and rules.</li>
+                <li>Explain the steps to create a simple Notepad application using <code>Text</code>, <code>Menu</code>, and file handling.</li>
+                <li>Explain <code>Canvas</code> and <code>Treeview</code> widgets with their important methods and complete Python programs.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 text-sm text-slate-200">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-nebula-cyan text-cosmos-950">PRACTICAL EXAM</span>
+            <h3 class="text-lg font-extrabold text-white">3. Practical Examination Programs</h3>
+            <ol class="list-decimal pl-5 space-y-2 text-slate-300">
+              <li>Create a Login Form using <code>Label</code>, <code>Entry</code> (masked password), and <code>Button</code> with <code>grid()</code>.</li>
+              <li>Build a Student Registration Form using <code>Entry</code>, <code>Radiobutton</code>, <code>Checkbutton</code>, and <code>Combobox</code>.</li>
+              <li>Write a Tkinter program to display 5 student records inside a <code>ttk.Treeview</code> table.</li>
+              <li>Create a Simple Notepad application with File &rarr; New, Save, and Exit options.</li>
+              <li>Write a Canvas program that draws shapes or lets the user draw freehand with the mouse.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 4. Viva Q&A -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3 text-sm">
+          <h3 class="text-xl font-extrabold text-nebula-cyan">4. Tkinter Viva Questions with Simple Answers</h3>
+          ${[
+            ['What is the purpose of root.mainloop()?', 'It starts the infinite event loop that keeps the window open and listens for user clicks, key presses, and events.'],
+            ['Why do we write command=my_func instead of command=my_func()?', 'Adding parentheses calls the function immediately when the window loads instead of waiting for the button click.'],
+            ['What happens if you mix pack() and grid() inside the same parent?', 'Tkinter raises a TclError because two layout managers cannot control the same container simultaneously.'],
+            ['What does "1.0" mean in text_area.get("1.0", tk.END)?', 'It means Line 1, Column 0 — the very first character of the Text widget.'],
+            ['Why do we import ttk for Combobox, Treeview, and Progressbar?', 'Because those modern widgets belong to the Themed Tkinter (tkinter.ttk) module, not the basic tkinter module.']
+          ].map((qa, i) => `
+            <details class="p-3.5 rounded-xl glass-sub cursor-pointer">
+              <summary class="font-bold text-white">Q${i+1}: ${qa[0]}</summary>
+              <p class="mt-2 text-slate-300"><strong class="text-nebula-cyan">Answer:</strong> ${qa[1]}</p>
+            </details>
+          `).join('')}
+        </div>
+
+        <!-- 5. Common Coding Errors -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 overflow-x-auto">
+          <h3 class="text-xl font-extrabold text-rose-300 mb-3">5. Common Coding Errors &amp; Solutions</h3>
+          <table class="w-full text-left text-xs sm:text-sm bg-cosmos-950/70 rounded-xl overflow-hidden">
+            <thead class="bg-rose-500/20 text-rose-200">
+              <tr><th class="p-3">Common Error</th><th class="p-3">Why It Happens</th><th class="p-3">Correct Fix</th></tr>
+            </thead>
+            <tbody class="divide-y divide-nebula-indigo/20 text-slate-200">
+              <tr><td class="p-3 font-semibold">Window opens and closes instantly</td><td class="p-3">Forgot <code>root.mainloop()</code> at the end.</td><td class="p-3">Always end with <code>root.mainloop()</code>.</td></tr>
+              <tr><td class="p-3 font-semibold">Button runs immediately on startup</td><td class="p-3">Wrote <code>command=my_func()</code> with brackets.</td><td class="p-3">Remove brackets: <code>command=my_func</code>.</td></tr>
+              <tr><td class="p-3 font-semibold"><code>TclError</code> on layout</td><td class="p-3">Mixed <code>pack()</code> and <code>grid()</code> in the same parent.</td><td class="p-3">Use one manager per parent, or separate <code>Frame</code>s.</td></tr>
+              <tr><td class="p-3 font-semibold"><code>AttributeError: module 'tkinter' has no attribute 'Combobox'</code></td><td class="p-3">Used <code>tk.Combobox</code> instead of <code>ttk.Combobox</code>.</td><td class="p-3">Add <code>from tkinter import ttk</code> and use <code>ttk.Combobox</code>.</td></tr>
+              <tr><td class="p-3 font-semibold">Widget returns <code>None</code> when calling <code>.get()</code></td><td class="p-3">Wrote <code>e = tk.Entry(root).pack()</code> on one line.</td><td class="p-3">Split into two lines: <code>e = tk.Entry(root)</code> then <code>e.pack()</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ---------------- SIDEBAR, PROGRESS, SEARCH & INIT ---------------- */
+    function buildSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = `
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-nebula-cyan mb-1.5 px-2">Section A: 16 Widgets</div>
+          <ul class="space-y-0.5">
+            ${WIDGETS_A.map(w => `
+              <li><a href="#${w.id}" data-nav="${w.name.toLowerCase()}" onclick="closeMobile()" class="nav-link flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-300 hover:bg-nebula-violet/25 hover:text-white transition">
+                <span class="text-xs font-bold text-nebula-cyan w-5">${w.num}.</span><span class="truncate">${w.name}</span>
+              </a></li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="pt-2 border-t border-nebula-violet/20">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-nebula-lavender mb-1.5 px-2">Core Modules</div>
+          <ul class="space-y-1">
+            <li><a href="#section-b" onclick="closeMobile()" class="block px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-nebula-violet/25">B. Attributes &amp; 6 Reliefs</a></li>
+            <li><a href="#section-c" onclick="closeMobile()" class="block px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-nebula-violet/25">C. Advanced Widgets</a></li>
+            <li><a href="#notepad-practical" onclick="closeMobile()" class="block px-2.5 py-1.5 rounded-lg font-semibold text-nebula-cyan bg-nebula-cyan/10 hover:bg-nebula-cyan/20">12-Step Notepad App</a></li>
+            <li><a href="#menubutton-optionmenu" onclick="closeMobile()" class="block px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-nebula-violet/25">Menubutton &amp; OptionMenu</a></li>
+            <li><a href="#geometry-management" onclick="closeMobile()" class="block px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-nebula-violet/25">Pack, Grid &amp; Place</a></li>
+            <li><a href="#additional-practicals" onclick="closeMobile()" class="block px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-nebula-violet/25">7 Practical Programs</a></li>
+            <li><a href="#exam-prep" onclick="closeMobile()" class="block px-2.5 py-1.5 rounded-lg font-semibold text-white bg-gradient-to-r from-nebula-violet/40 to-nebula-indigo/40 hover:opacity-90">Exam Preparation Hub</a></li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function toggleAcc(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    function saveProgress() {
+      const all = document.querySelectorAll('.progress-check');
+      const done = [];
+      all.forEach(c => { if (c.checked) done.push(c.dataset.id); });
+      localStorage.setItem('tkinter_cosmic_progress', JSON.stringify(done));
+      updateProgress(done.length, all.length);
+    }
+
+    function loadProgress() {
+      const saved = JSON.parse(localStorage.getItem('tkinter_cosmic_progress') || '[]');
+      const all = document.querySelectorAll('.progress-check');
+      all.forEach(c => { if (saved.includes(c.dataset.id)) c.checked = true; });
+      updateProgress(saved.length, all.length);
+    }
+
+    function updateProgress(count, total) {
+      const pct = total ? Math.round((count / total) * 100) : 0;
+      document.getElementById('progress-text').textContent = `${count} / ${total} Completed`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function closeMobile() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSectionA();
+      renderSectionB();
+      renderSectionC();
+      renderNotepad();
+      renderMenuOption();
+      renderGeometry();
+      renderPracticals();
+      renderExamPrep();
+      buildSidebar();
+      loadProgress();
+
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeMobile);
+      document.getElementById('sidebar-backdrop').addEventListener('click', closeMobile);
+
+      document.getElementById('expand-all-btn').addEventListener('click', () => {
+        document.querySelectorAll('.accordion-content').forEach(el => el.classList.add('open'));
+      });
+      document.getElementById('collapse-all-btn').addEventListener('click', () => {
+        document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('open'));
+      });
+
+      document.getElementById('topic-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('.nav-link').forEach(a => {
+          a.parentElement.style.display = a.dataset.nav.includes(q) ? '' : 'none';
+        });
+        document.querySelectorAll('.topic-card').forEach(card => {
+          card.style.display = (card.dataset.search || '').includes(q) ? '' : 'none';
+        });
+      });
+
+      window.addEventListener('scroll', () => {
+        const btn = document.getElementById('back-to-top');
+        if (window.scrollY > 400) btn.classList.remove('hidden');
+        else btn.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
